@@ -116,13 +116,9 @@ La tecla **SUPER** es la tecla Windows (o ⌘ en un teclado de Mac).
 | Atajo | Qué hace |
 | :--- | :--- |
 | `SUPER + Q` | Abrir la terminal |
-| `SUPER + D` | Lanzador (apps / fondos / portapapeles, con `←` `→` cambias de apartado) |
-| `SUPER + W` | Cambiar el fondo de pantalla |
-| `SUPER + T` | Cambiar de tema |
+| `SUPER + D` | Lanzador (apps / fondos / portapapeles, temas,  con `←` `→` cambias de apartado) |
 | `SUPER + C` | Cerrar la ventana actual |
-| `SUPER + V` | Poner la ventana flotante |
-| `SUPER + M` | Play / pausa de la música |
-| `SUPER + R` | Recargar la configuración |
+| `SUPER + M` | Play / pausa de lo que se este reproduciendo |
 | `SUPER + L` | Bloquear la pantalla |
 | `SUPER + SHIFT + X` / `SUPER + SHIFT + E` | Menú de apagado |
 | `SUPER + 1...0` | Ir a un workspace |
@@ -190,8 +186,7 @@ Los archivos acabados en `.template` son plantillas: se rellenan solas al instal
 
 ## Créditos
 
-Hecho con cariño para que montar el escritorio no sea un dolor de cabeza.
-Puedes modificarlo todo: es tuyo.
+Este repositorio es la fusion de los antiguos Totsso-Sway-Dotfiles y Totsso-Hypr-Dotfiles, pronto esos repositorios seran eliminados y solo me enfocare en este
 
 <div align="center">
   <i>No es el mejor dotfile del mundo pero espero que te guste :)</i>
