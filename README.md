@@ -138,14 +138,15 @@ desde el wallpaper, así que cualquier tema hereda la paleta Material You.
 
 | Tema | Idea |
 | :--- | :--- |
-| **Modern** | Barra superior flotante de píldoras con `border-radius: 100px`, cava, cajón animado de Info, tarjetas redondeadas en Rofi/Wlogout/Hyprlock, ventanas con `rounding = 10` y blur activo. |
+| **Modern** | Barra superior flotante de píldoras con `border-radius: 100px`, cava, cajón animado de Info, tarjetas redondeadas en Rofi/Wlogout/Hyprlock, ventanas con `rounding = 10`, blur activo y sin sombra en los bordes. |
 | **Square** | Barra superior flotante de 32 px con esquinas rectas y cero radios; pánel sólido y sin líneas entre módulos, workspaces en celdas rectas con el activo relleno de acento, MPRIS con pista y reloj al centro, y a la derecha Info con su cajón desplegable, volumen con porcentaje, red con SSID, batería con porcentaje y sesión; Rofi compacto con filas de tema sin descripción y selección rellena de acento, Mako con iconos y Hyprland con `rounding = 0`, sin blur ni sombras y atenuando ventanas inactivas. |
 
 Los dos temas comparten la mayoría de los módulos y la barra superior flotante: lo que cambia
 es el envoltorio. En Square todo es recto, el panel es sólido y sin separadores, y el único
 adorno es el relleno del workspace activo; en Modern cada módulo es una píldora con borde.
 Ninguno de los dos usa ya el cajón de Apps: la barra muestra solo lo esencial y el estado
-completo a la derecha.
+completo a la derecha. Los dos comparten los mismos `gaps` de Hyprland (0 / 8), así que cambiar
+de tema no mueve las ventanas, y el buscador de Rofi no muestra texto de ayuda.
 
 ### Cambiar de tema
 
