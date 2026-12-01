@@ -1,0 +1,25 @@
+# Matugen generated files
+sway/colors.conf
+hypr/colors.lua
+hypr/colors.conf
+hypr/hyprlock-colors.conf
+waybar/colors.css
+rofi/colors.rasi
+kitty/colors.conf
+wlogout/style.css
+
+# Installer artifacts
+backup/
+.cache/
+install.log
+
+# Editor / OS noise
+*.bak
+*.backup
+*~
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
