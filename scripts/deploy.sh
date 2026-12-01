@@ -86,6 +86,7 @@ deploy_common_configs() {
     prepare_target "rofi" "$HOME/.config/rofi"
     prepare_target "mako" "$HOME/.config/mako"
     prepare_target "wlogout" "$HOME/.config/wlogout"
+    copy_file "$DOTFILES_DIR/wlogout/layout" "$HOME/.config/wlogout/layout" "wlogout"
     prepare_target "hypr" "$HOME/.config/hypr"
     copy_file "$DOTFILES_DIR/hypr/player.sh" "$HOME/.config/hypr/player.sh" "hypr"
 }

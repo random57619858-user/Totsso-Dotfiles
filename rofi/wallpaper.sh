@@ -4,7 +4,6 @@ CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}"
 . "$CONFIG_DIR/totsso/common.sh" 2>/dev/null || true
 
 CACHE_FILE="$HOME/.cache/current_wallpaper"
-MATUGEN_BIN="$HOME/.cargo/bin/matugen"
 
 CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
 THUMB_DIR="$CACHE_HOME/totsso-wallpapers/thumbs"
@@ -142,11 +141,20 @@ detect_mode() {
     fi
 }
 
-apply_matugen() {
-    local file="$1"
+matugen_bin() {
+    if [ -x "$HOME/.cargo/bin/matugen" ]; then
+        printf '%s' "$HOME/.cargo/bin/matugen"
+    else
+        command -v matugen 2>/dev/null
+    fi
+}
 
-    if [ ! -x "$MATUGEN_BIN" ]; then
-        totsso_notify -a "Wallpaper" "matugen not found at $MATUGEN_BIN"
+apply_matugen() {
+    local file="$1" bin
+    bin="$(matugen_bin)"
+
+    if [ -z "$bin" ]; then
+        totsso_notify -a "Wallpaper" "matugen not found in PATH or ~/.cargo/bin"
         return 1
     fi
 
@@ -155,7 +163,7 @@ apply_matugen() {
     local mode
     mode=$(detect_mode "$file")
 
-    "$MATUGEN_BIN" image "$file" \
+    "$bin" image "$file" \
         --source-color-index 0 \
         --type scheme-tonal-spot \
         --mode "$mode" >/dev/null 2>&1

@@ -1,6 +1,6 @@
 {
     "label" : "logout",
-    "action" : "~/.config/totsso/scripts/totsso-session-exit.sh",
+    "action" : "sh -c '~/.config/totsso/scripts/totsso-session-exit.sh'",
     "text" : "Log out",
     "keybind" : "l"
 }

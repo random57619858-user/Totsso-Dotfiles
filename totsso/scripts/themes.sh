@@ -139,7 +139,7 @@ apply_theme() {
 }
 
 rofi_mode() {
-    local row="${1:-}" retv="${ROFI_RETV:-0}" current dir name icon
+    local row="${1:-}" retv="${ROFI_RETV:-0}" current dir name icon lower
 
     current="$(theme_current)"
 
@@ -150,8 +150,9 @@ rofi_mode() {
         esac
         if ! theme_valid "$row"; then
             row="${1:-}"
+            lower="${row,,}"
             for name in $(theme_list); do
-                case "$row" in
+                case "$lower" in
                     *"$name"*) row="$name"; break ;;
                 esac
             done
@@ -201,7 +202,7 @@ case "${1:-}" in
         apply_theme "$name" "${1:-}"
         ;;
     next)
-        apply_theme "$(next_theme)"
+        apply_theme "$(next_theme)" "${2:-}"
         ;;
     --modi)
         rofi_mode "${2:-}"
