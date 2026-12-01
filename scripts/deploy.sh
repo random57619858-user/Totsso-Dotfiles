@@ -26,13 +26,6 @@ EOF
     esac
 }
 
-waybar_workspaces_module() {
-    case "$COMPOSITOR" in
-        sway) printf 'sway/workspaces' ;;
-        hyprland) printf 'hyprland/workspaces' ;;
-    esac
-}
-
 distro_logo() {
     case "$DISTRO_ID" in
         artix) printf 'artix_small' ;;
@@ -67,11 +60,9 @@ gtk-font-name=Sans 10'
 }
 
 deploy_common_configs() {
+    prepare_target "totsso" "$HOME/.config/totsso"
     copy_tree "$DOTFILES_DIR/totsso" "$HOME/.config/totsso" "totsso"
-    copy_tree "$DOTFILES_DIR/kitty" "$HOME/.config/kitty" "kitty"
     copy_tree "$DOTFILES_DIR/rofi" "$HOME/.config/rofi" "rofi"
-    copy_tree "$DOTFILES_DIR/mako" "$HOME/.config/mako" "mako"
-    copy_tree "$DOTFILES_DIR/wlogout" "$HOME/.config/wlogout" "wlogout"
     prepare_target "matugen" "$HOME/.config/matugen"
     copy_tree "$DOTFILES_DIR/matugen/templates" "$HOME/.config/matugen/templates" "matugen"
 
@@ -90,12 +81,12 @@ deploy_common_configs() {
     for script in cava.sh dnd.sh net.sh temp.sh; do
         copy_file "$DOTFILES_DIR/waybar/$script" "$HOME/.config/waybar/$script" "waybar"
     done
-    copy_file "$DOTFILES_DIR/waybar/style.css" "$HOME/.config/waybar/style.css" "waybar"
-    render_template "$DOTFILES_DIR/waybar/config.template" "$HOME/.config/waybar/config" \
-        "{{WORKSPACES}}" "$(waybar_workspaces_module)"
 
+    prepare_target "kitty" "$HOME/.config/kitty"
+    prepare_target "rofi" "$HOME/.config/rofi"
+    prepare_target "mako" "$HOME/.config/mako"
+    prepare_target "wlogout" "$HOME/.config/wlogout"
     prepare_target "hypr" "$HOME/.config/hypr"
-    copy_file "$DOTFILES_DIR/hypr/hyprlock.conf" "$HOME/.config/hypr/hyprlock.conf" "hypr"
     copy_file "$DOTFILES_DIR/hypr/player.sh" "$HOME/.config/hypr/player.sh" "hypr"
 }
 
@@ -167,6 +158,30 @@ write_compositor_marker() {
     printf '%s\n' "$COMPOSITOR" > "$HOME/.config/totsso/compositor"
 }
 
+available_themes() {
+    local dir
+    for dir in "$DOTFILES_DIR/totsso/themes"/*/; do
+        [ -d "$dir" ] && basename "$dir"
+    done
+}
+
+apply_selected_theme() {
+    local theme="${THEME:-modern}" script
+    script="$HOME/.config/totsso/scripts/themes.sh"
+
+    if ! available_themes | grep -qx "$theme"; then
+        warn "Theme not found: $theme. Falling back to modern."
+        theme="modern"
+    fi
+
+    if [ -x "$script" ]; then
+        "$script" set "$theme" --no-reload || warn "Could not apply the theme: $theme"
+    else
+        bash "$script" set "$theme" --no-reload || warn "Could not apply the theme: $theme"
+    fi
+    ok "Theme applied: $theme"
+}
+
 setup_all_dotfiles() {
     step "Deploying dotfiles"
 
@@ -185,9 +200,10 @@ setup_all_dotfiles() {
 
     deploy_common_configs
     deploy_session_configs
-    deploy_wallpapers "$img_dir"
     write_compositor_marker
     apply_permissions
+    apply_selected_theme
+    deploy_wallpapers "$img_dir"
 
     apply_default_wallpaper "$img_dir"
     ensure_mako_config

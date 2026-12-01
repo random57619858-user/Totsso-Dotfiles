@@ -7,7 +7,8 @@ export SCRIPTS_DIR="$DOTFILES_DIR/scripts"
 
 AUTO_INSTALL=false
 COMPOSITOR=""
-export AUTO_INSTALL COMPOSITOR
+THEME="modern"
+export AUTO_INSTALL COMPOSITOR THEME
 
 usage() {
     cat <<'EOF'
@@ -17,6 +18,7 @@ Options:
   -y, --yes            Unattended mode: accept every prompt and the recommended app
       --sway           Install the Sway session
       --hyprland       Install the Hyprland session
+      --theme <name>   Default theme: modern (default) or square
   -h, --help           Show this help
 
 Without a compositor option the installer asks, suggesting the one that matches
@@ -24,21 +26,31 @@ the detected init system (OpenRC -> Sway, systemd -> Hyprland).
 EOF
 }
 
-for argument in "$@"; do
-    case "$argument" in
+while [ "$#" -gt 0 ]; do
+    case "$1" in
         -y|--yes) AUTO_INSTALL=true ;;
         --sway) COMPOSITOR="sway" ;;
         --hyprland|--hypr) COMPOSITOR="hyprland" ;;
+        --theme)
+            shift
+            THEME="${1:-}"
+            if [ -z "$THEME" ]; then
+                printf 'Missing value for --theme\n\n' >&2
+                usage >&2
+                exit 1
+            fi
+            ;;
         -h|--help) usage; exit 0 ;;
         *)
-            printf 'Unknown option: %s\n\n' "$argument" >&2
+            printf 'Unknown option: %s\n\n' "$1" >&2
             usage >&2
             exit 1
             ;;
     esac
+    shift
 done
 
-export AUTO_INSTALL COMPOSITOR
+export AUTO_INSTALL COMPOSITOR THEME
 
 exec > >(tee -a "$DOTFILES_DIR/install.log") 2>&1
 

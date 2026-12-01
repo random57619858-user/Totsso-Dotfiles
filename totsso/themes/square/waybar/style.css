@@ -1,0 +1,265 @@
+@import url("colors.css");
+
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", sans-serif;
+    font-size: 11px;
+    font-weight: bold;
+    min-height: 0;
+}
+
+window#waybar {
+    background: alpha(@bg, 0.98);
+    border-bottom: 2px solid @primary;
+}
+
+tooltip {
+    background: @bg_alt;
+    border: 1px solid @border_strong;
+    border-radius: 0;
+    padding: 6px 10px;
+}
+
+tooltip label {
+    color: @fg;
+}
+
+#workspaces {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+#workspaces button {
+    padding: 6px 13px;
+    margin: 0;
+    min-width: 14px;
+    background: transparent;
+    color: @fg_dim;
+    border-right: 1px solid @border;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+    transition: background-color 120ms ease, color 120ms ease;
+}
+
+#workspaces button.empty {
+    color: @border_strong;
+}
+
+#workspaces button:hover {
+    background: @bg_high;
+    color: @fg;
+    box-shadow: none;
+}
+
+#workspaces button.active,
+#workspaces button.focused {
+    background: @primary;
+    color: @on_primary;
+    box-shadow: inset 0 -2px 0 @on_primary;
+}
+
+#workspaces button.urgent {
+    background: @error;
+    color: @on_error;
+}
+
+#taskbar {
+    background: transparent;
+    padding: 0 4px;
+    margin: 0;
+}
+
+#taskbar button {
+    padding: 5px 7px;
+    margin: 0;
+    background: transparent;
+    border: 1px solid transparent;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    opacity: 0.65;
+    box-shadow: none;
+    transition: opacity 140ms ease;
+}
+
+#taskbar button:hover {
+    background: @bg_high;
+    opacity: 1;
+}
+
+#taskbar button.active {
+    opacity: 1;
+    border-bottom: 2px solid @primary;
+}
+
+#taskbar button.minimized {
+    opacity: 0.3;
+}
+
+#taskbar button.minimized.active {
+    opacity: 1;
+}
+
+#taskbar button.urgent {
+    background: @error_ctr;
+    border-bottom: 2px solid @error;
+    opacity: 1;
+}
+
+#taskbar.empty {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+#custom-cava {
+    padding: 0 12px;
+    margin: 0;
+    color: @tertiary;
+    font-size: 13px;
+    letter-spacing: 2px;
+    border-right: 1px solid @border;
+}
+
+#custom-cava.silent {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+    font-size: 0;
+}
+
+#mpris {
+    padding: 0 14px;
+    margin: 0;
+    color: @secondary;
+    border-left: 1px solid @border;
+    border-right: 1px solid @border;
+}
+
+#mpris.paused {
+    color: @fg_dim;
+}
+
+#mpris.stopped {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    opacity: 0;
+    min-width: 0;
+    font-size: 0;
+}
+
+#clock {
+    padding: 0 16px;
+    margin: 0;
+    color: @primary;
+    letter-spacing: 1px;
+}
+
+#cpu,
+#memory,
+#custom-temperature,
+#pulseaudio,
+#custom-network,
+#battery,
+#custom-dnd,
+#custom-power {
+    background: transparent;
+    padding: 0 10px;
+    margin: 0;
+    border-left: 1px solid @border;
+    border-radius: 0;
+    transition: background-color 120ms ease, color 120ms ease;
+}
+
+#custom-power {
+    border-right: none;
+    padding: 0 12px;
+}
+
+#cpu {
+    color: @error;
+}
+
+#memory {
+    color: @secondary;
+}
+
+#custom-temperature {
+    color: @tertiary;
+}
+
+#custom-temperature.warm {
+    color: @secondary;
+}
+
+#custom-temperature.hot {
+    color: @error;
+}
+
+#pulseaudio {
+    color: @tertiary;
+}
+
+#pulseaudio.muted {
+    color: @fg_dim;
+}
+
+#custom-network {
+    color: @primary;
+}
+
+#custom-network.disconnected {
+    color: @fg_dim;
+}
+
+#battery {
+    color: @secondary;
+}
+
+#battery.charging {
+    color: @tertiary;
+}
+
+#battery.warning {
+    background: alpha(@error_ctr, 0.55);
+    color: @error;
+}
+
+#battery.critical {
+    background: @error;
+    color: @on_error;
+}
+
+#custom-dnd {
+    color: @primary;
+}
+
+#custom-dnd.active {
+    background: alpha(@error_ctr, 0.55);
+    color: @error;
+}
+
+#custom-power {
+    color: @error;
+}
+
+#cpu:hover,
+#memory:hover,
+#custom-temperature:hover,
+#pulseaudio:hover,
+#custom-network:hover,
+#battery:hover,
+#custom-dnd:hover,
+#custom-power:hover {
+    background: @bg_high;
+    color: @fg;
+}

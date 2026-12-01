@@ -10,6 +10,9 @@ y para **Artix Linux con OpenRC**.
 y se aplica en tiempo real a los bordes del compositor, Waybar, Kitty, Rofi, Mako,
 Wlogout, Hyprlock y a los colores nombrados de GTK3/GTK4.
 
+Además hay **temas de diseño** intercambiables en caliente desde Rofi:
+`Modern` (píldoras redondeadas) y `Square` (bloques rectos, cero esquinas redondeadas).
+
 </div>
 
 ---
@@ -63,11 +66,12 @@ cd Totsso-Dotfiles
 ### Opciones
 
 ```bash
-./install.sh                # menú interactivo (recomendado)
-./install.sh --sway         # sesión Sway sin preguntar
-./install.sh --hyprland     # sesión Hyprland sin preguntar
-./install.sh --yes          # desatendido: acepta todo y la opción recomendada
-./install.sh --help         # ayuda
+./install.sh                    # menú interactivo (recomendado)
+./install.sh --sway             # sesión Sway sin preguntar
+./install.sh --hyprland         # sesión Hyprland sin preguntar
+./install.sh --theme square     # tema inicial (modern por defecto)
+./install.sh --yes              # desatendido: acepta todo y la opción recomendada
+./install.sh --help             # ayuda
 ```
 
 `--yes` sin `--sway`/`--hyprland` elige el compositor recomendado para tu init
@@ -92,6 +96,37 @@ Antes de tocar nada, el script verifica:
   con respaldo opcional de cada una en `backup/`.
 - **Paquetes**: si la instalación en lote falla, reintenta uno a uno, informa los que no
   existen en los repos y los reintenta desde el AUR.
+
+---
+
+## Temas
+
+El diseño vive en `~/.config/totsso/themes/<nombre>/` y cada tema es una carpeta que
+refleja `~/.config`: la geometría de Waybar, Rofi, Mako, Wlogout, Hyprlock, Kitty y del
+propio compositor. Los colores **no** forman parte del tema: los sigue generando Matugen
+desde el wallpaper, así que cualquier tema hereda la paleta Material You.
+
+| Tema | Idea |
+| :--- | :--- |
+| **Modern** | Píldoras con `border-radius: 100px`, cajones animados de Apps e Info, tarjetas redondeadas en Rofi/Wlogout/Hyprlock y blur activo. |
+| **Square** | Barra pegada al borde con borde inferior de acento, celdas de workspace rectas, separadores de 1px, taskbar siempre visible (sin cajones), Rofi con ventana de 2px y Hyprland sin rounding ni blur. |
+
+### Cambiar de tema
+
+- **Rofi:** `SUPER + T` (o `SUPER + D` y flechas hasta *themes*).
+- **CLI:** `~/.config/totsso/scripts/themes.sh set square`
+- **Rotar:** `~/.config/totsso/scripts/themes.sh next`
+
+Al aplicarlo se reescriben los archivos del tema, Waybar se reinicia, Mako recarga,
+Kitty refresca su paleta y el compositor hace `reload` (para `rounding`, `gaps` y blur).
+El tema activo se guarda en `~/.config/totsso/theme`.
+
+### Añadir un tema
+
+1. `cp -r ~/.config/totsso/themes/modern ~/.config/totsso/themes/mi-tema`
+2. Edita `meta.conf` (`name`, `description`, `icon`) y los archivos que quieras.
+3. `themes.sh set mi-tema`. No hay que tocar ningún script: el tema se aplica copiando
+   su árbol sobre `~/.config` y renderizando `waybar/config.template`.
 
 ---
 
@@ -144,6 +179,7 @@ Iguales en ambos compositores:
 | `SUPER + Q` | Terminal (Kitty) |
 | `SUPER + D` | Lanzador unificado: apps / wallpapers / clipboard (`←` `→` cambia de apartado) |
 | `SUPER + W` | Selector de wallpaper |
+| `SUPER + T` | Selector de tema (Modern / Square) |
 | `SUPER + A` | Portapapeles (dentro del lanzador) |
 | `SUPER + C` | Cerrar ventana activa |
 | `SUPER + V` | Alternar flotante |
@@ -174,16 +210,16 @@ Totsso-Dotfiles/
 │   ├── deploy.sh            # despliegue y renderizado de configuraciones
 │   └── optional.sh          # apps opcionales
 ├── sway/                    # solo sesión Sway
-├── hypr/                    # hyprlock + player (ambas) y sesión Hyprland
-├── totsso/                  # ~/.config/totsso: común de sesión y scripts
+├── hypr/                    # player (ambas) y sesión Hyprland
+├── totsso/                  # ~/.config/totsso
 │   ├── common.sh
-│   └── scripts/
-├── waybar/                  # config.template + style + módulos
+│   ├── scripts/             # sesión + themes.sh
+│   └── themes/
+│       ├── modern/          # waybar, rofi, mako, wlogout, hyprlock,
+│       └── square/          # kitty, sway/theme.conf, hypr/theme.lua
+├── waybar/                  # módulos (cava, net, dnd, temp)
 ├── rofi/                    # launcher, clipboard, wallpaper
-├── matugen/                 # config.toml.template + plantillas
-├── mako/
-├── kitty/
-├── wlogout/
+├── matugen/                 # config.toml.template + plantillas de color
 ├── fastfetch/               # config.jsonc.template
 └── wallpapers/
 ```

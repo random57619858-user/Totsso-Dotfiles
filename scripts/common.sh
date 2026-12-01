@@ -371,6 +371,8 @@ ensure_mako_config() {
     warn "mako config is missing; writing a minimal fallback."
     mkdir -p "$(dirname "$conf")"
     cat > "$conf" <<'EOF'
+include=colors.conf
+
 default-timeout=5000
 ignore-timeout=1
 max-visible=3

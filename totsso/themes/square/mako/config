@@ -1,0 +1,17 @@
+include=colors.conf
+
+default-timeout=5000
+ignore-timeout=1
+max-visible=4
+anchor=top-right
+
+width=370
+margin=44
+padding=14
+border-size=2
+border-radius=0
+font=monospace 10
+format=<b>%s</b>\n%b
+
+[mode=do-not-disturb]
+invisible=1

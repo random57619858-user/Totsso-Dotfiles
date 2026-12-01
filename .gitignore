@@ -6,7 +6,8 @@ hypr/hyprlock-colors.conf
 waybar/colors.css
 rofi/colors.rasi
 kitty/colors.conf
-wlogout/style.css
+mako/colors.conf
+wlogout/colors.css
 
 # Installer artifacts
 backup/

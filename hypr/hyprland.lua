@@ -21,12 +21,33 @@ hl.env("XCURSOR_SIZE", "24")
 
 pcall(require, "colors")
 
+local theme_settings = {
+    rounding = 2,
+    border_size = 2,
+    gaps_in = 4,
+    gaps_out = 16,
+    inactive_opacity = 0.8,
+    shadow = true,
+    blur = true,
+}
+
+local home = os.getenv("HOME") or ""
+local theme_chunk = loadfile(home .. "/.config/hypr/theme.lua")
+if theme_chunk then
+    local ok, values = pcall(theme_chunk)
+    if ok and type(values) == "table" then
+        for key, value in pairs(values) do
+            theme_settings[key] = value
+        end
+    end
+end
+
 hl.config({
     general = {
-        gaps_in  = 4,
-        gaps_out = 16,
+        gaps_in  = theme_settings.gaps_in,
+        gaps_out = theme_settings.gaps_out,
 
-        border_size = 2,
+        border_size = theme_settings.border_size,
 
         resize_on_border = false,
         allow_tearing    = false,
@@ -34,20 +55,20 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 2,
+        rounding       = theme_settings.rounding,
         rounding_power = 2,
 
         active_opacity   = 1.0,
-        inactive_opacity = 0.8,
+        inactive_opacity = theme_settings.inactive_opacity,
 
         shadow = {
-            enabled      = true,
+            enabled      = theme_settings.shadow,
             range        = 5,
             render_power = 3,
         },
 
         blur = {
-            enabled        = true,
+            enabled        = theme_settings.blur,
             size           = 3,
             passes         = 4,
             vibrancy       = 0.1,
@@ -129,6 +150,7 @@ local mainMod = "SUPER"
 hl.bind(mainMod .. " + Q",     hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + D",     hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + W",     hl.dsp.exec_cmd(wallpaper))
+hl.bind(mainMod .. " + T",     hl.dsp.exec_cmd(menu .. " -show themes"))
 hl.bind(mainMod .. " + C",     hl.dsp.window.close())
 hl.bind(mainMod .. " + V",     hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + L",     hl.dsp.exec_cmd(scripts .. "/totsso-lock.sh"))
