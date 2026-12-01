@@ -138,8 +138,12 @@ desde el wallpaper, así que cualquier tema hereda la paleta Material You.
 
 | Tema | Idea |
 | :--- | :--- |
-| **Modern** | Píldoras con `border-radius: 100px`, cajones animados de Apps e Info, tarjetas redondeadas en Rofi/Wlogout/Hyprlock y blur activo. |
-| **Square** | Barra pegada al borde con borde inferior de acento, celdas de workspace rectas, separadores de 1px, taskbar siempre visible (sin cajones), Rofi con ventana de 2px y Hyprland sin rounding ni blur. |
+| **Modern** | Píldoras con `border-radius: 100px`, cajones animados de Apps e Info, tarjetas redondeadas en Rofi/Wlogout/Hyprlock, ventanas con `rounding = 10` y blur activo. |
+| **Square** | Barra pegada al borde con bloque de marca en acento, celdas de workspace con separadores de 1px, cajones de Apps e Info con lengüeta propia, Rofi con selección perfilada, Mako con iconos y Hyprland con `rounding = 0`, sin blur ni sombras y atenuando ventanas inactivas. |
+
+Los dos temas comparten los mismos módulos: lo que cambia es el envoltorio. En Square la
+barra no se llena de datos porque `Apps` e `Info` siguen siendo cajones que se despliegan al
+pasar el ratón; solo cambia el acabado (recto, con acentos y separadores duros).
 
 ### Cambiar de tema
 
@@ -161,6 +165,19 @@ sincronizado.
 2. Edita `meta.conf` (`name`, `description`, `icon`) y los archivos que quieras.
 3. `themes.sh set mi-tema`. No hay que tocar ningún script: el tema se aplica copiando
    su árbol sobre `~/.config` y renderizando `waybar/config.template`.
+
+`hypr/theme.lua` acepta estas claves (las que falten usan el valor por defecto):
+
+```lua
+rounding, rounding_power, border_size, gaps_in, gaps_out,
+active_opacity, inactive_opacity, dim_inactive, dim_strength,
+shadow, shadow_range, shadow_render_power,
+blur, blur_size, blur_passes
+```
+
+`sway/theme.conf` acepta las directivas de Sway (`gaps inner/outer`, `smart_gaps`,
+`smart_borders`, `default_border`…). Sway no puede redondear ventanas: eso solo lo hace
+Hyprland desde `theme.lua`.
 
 ---
 

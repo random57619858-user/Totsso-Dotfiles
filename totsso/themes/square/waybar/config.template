@@ -1,13 +1,14 @@
 {
     "layer": "top",
     "position": "top",
-    "height": 30,
+    "height": 32,
     "margin-top": 0,
     "margin-left": 0,
     "margin-right": 0,
     "modules-left": [
+        "custom/brand",
         "{{WORKSPACES}}",
-        "wlr/taskbar#apps",
+        "group/apps",
         "custom/cava"
     ],
     "modules-center": [
@@ -15,18 +16,36 @@
         "clock"
     ],
     "modules-right": [
-        "cpu",
-        "memory",
-        "custom/temperature",
+        "group/info",
         "pulseaudio",
         "custom/network",
         "battery",
-        "custom/dnd",
-        "custom/power"
+        "group/session"
     ],
+    "custom/brand": {
+        "format": "TOTSSO",
+        "tooltip": false,
+        "on-click": "~/.config/rofi/launcher.sh"
+    },
     "{{WORKSPACES}}": {
         "all-outputs": true,
         "format": "{name}"
+    },
+    "group/apps": {
+        "orientation": "horizontal",
+        "drawer": {
+            "transition-duration": 200,
+            "children-class": "drawer-apps",
+            "transition-left-to-right": true
+        },
+        "modules": [
+            "custom/apps",
+            "wlr/taskbar#apps"
+        ]
+    },
+    "custom/apps": {
+        "format": "󰀻  APPS",
+        "tooltip": false
     },
     "wlr/taskbar#apps": {
         "format": "{icon}",
@@ -37,6 +56,32 @@
         "on-click-middle": "close",
         "all-outputs": true
     },
+    "group/info": {
+        "orientation": "horizontal",
+        "drawer": {
+            "transition-duration": 200,
+            "children-class": "drawer-info",
+            "transition-left-to-right": false
+        },
+        "modules": [
+            "custom/info",
+            "cpu",
+            "memory",
+            "custom/temperature"
+        ]
+    },
+    "custom/info": {
+        "format": "󰍛  INFO",
+        "tooltip": false
+    },
+    "group/session": {
+        "orientation": "horizontal",
+        "modules": [
+            "custom/dnd",
+            "custom/power"
+        ],
+        "name": "session"
+    },
     "custom/cava": {
         "exec": "~/.config/waybar/cava.sh",
         "return-type": "json",
@@ -44,9 +89,9 @@
         "tooltip": false
     },
     "mpris": {
-        "format": "󰎆 {artist} - {title}",
-        "format-paused": "󰏤 {artist} - {title}",
-        "max-length": 28,
+        "format": "󰎆  {artist} — {title}",
+        "format-paused": "󰏤  {artist} — {title}",
+        "max-length": 30,
         "tooltip": true,
         "tooltip-format": "{player}\n{title}\n{artist} — {album}\n{length}",
         "tooltip-format-paused": "⏸ {title}\n{artist} — {album}\n{length}",
@@ -55,7 +100,7 @@
         "on-scroll-down": "playerctl previous"
     },
     "clock": {
-        "format": "󰥔 {:%H:%M}  {:%d/%m}",
+        "format": "󰥔  {:%H:%M}   {:%d/%m}",
         "tooltip": true,
         "tooltip-format": "<tt>{calendar}</tt>",
         "calendar": {
@@ -89,7 +134,7 @@
     },
     "pulseaudio": {
         "format": "{icon} {volume}%",
-        "format-muted": "󰝟",
+        "format-muted": "󰝟 0%",
         "format-icons": {
             "default": [
                 "󰕿",

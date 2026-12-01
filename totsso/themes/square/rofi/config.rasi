@@ -26,14 +26,14 @@ configuration {
     normal-foreground:            @fg-main;
     alternate-normal-background:  transparent;
     alternate-normal-foreground:  @fg-main;
-    selected-normal-background:   @bg-selected;
-    selected-normal-foreground:   @fg-selected;
+    selected-normal-background:   @bg-field;
+    selected-normal-foreground:   @fg-bright;
     active-background:            @bg-field;
     active-foreground:            @fg-bright;
     urgent-background:            @accent-alt;
     urgent-foreground:            @bg-base;
-    selected-active-background:   @bg-selected;
-    selected-active-foreground:   @fg-selected;
+    selected-active-background:   @bg-field;
+    selected-active-foreground:   @fg-bright;
     selected-urgent-background:   @accent-alt;
     selected-urgent-foreground:   @bg-base;
 }
@@ -43,7 +43,7 @@ window {
     border:           2px;
     border-color:     @accent;
     border-radius:    0;
-    width:            660px;
+    width:            680px;
     padding:          0;
     location:         center;
     anchor:           center;
@@ -57,28 +57,29 @@ mainbox {
 }
 
 inputbar {
-    background-color: @bg-field;
+    background-color: @bg-surface;
     border:           0;
     border-radius:    0;
     padding:          14px 16px;
-    spacing:          12px;
+    spacing:          14px;
     children:         [ prompt, entry ];
 }
 
 prompt {
-    background-color: transparent;
-    text-color:       @accent;
-    padding:          0 8px 0 0;
-    font:             "JetBrainsMono Nerd Font Medium 13";
+    background-color: @accent;
+    text-color:       @bg-base;
+    padding:          4px 12px;
+    margin:           0;
+    font:             "JetBrainsMono Nerd Font Bold 12";
 }
 
 entry {
     background-color: transparent;
     text-color:       @fg-bright;
-    placeholder:      "Search…";
+    placeholder:      "Search applications…";
     placeholder-color:@fg-muted;
     cursor:           text;
-    font:             "JetBrainsMono Nerd Font Medium 11";
+    font:             "JetBrainsMono Nerd Font Medium 12";
 }
 
 case-indicator {
@@ -110,22 +111,24 @@ listview {
     dynamic:          true;
     scrollbar:        true;
     fixed-height:     true;
-    padding:          0;
+    padding:          6px 0;
     margin:           0;
 }
 
 element {
     background-color: transparent;
     text-color:       @fg-main;
-    border:           0;
+    border:           2px;
+    border-color:     transparent;
     border-radius:    0;
-    padding:          10px 14px;
-    spacing:          12px;
+    padding:          11px 15px;
+    spacing:          14px;
 }
 
 element selected {
-    background-color: @bg-selected;
-    text-color:       @fg-selected;
+    background-color: @bg-field;
+    text-color:       @fg-bright;
+    border-color:     @accent;
 }
 
 element-text {
@@ -144,8 +147,8 @@ element-icon {
 
 scrollbar {
     background-color: transparent;
-    width:            4px;
-    handle-width:     4px;
+    width:            3px;
+    handle-width:     3px;
     handle-color:     @accent;
     border-radius:    0;
     margin:           0;
@@ -162,7 +165,7 @@ button {
     text-color:       @fg-muted;
     border:           0;
     border-radius:    0;
-    padding:          9px 16px;
+    padding:          10px 18px;
 }
 
 button selected {

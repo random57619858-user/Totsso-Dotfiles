@@ -23,12 +23,20 @@ pcall(require, "colors")
 
 local theme_settings = {
     rounding = 2,
+    rounding_power = 2,
     border_size = 2,
     gaps_in = 4,
     gaps_out = 16,
+    active_opacity = 1.0,
     inactive_opacity = 0.8,
+    dim_inactive = true,
+    dim_strength = 0.08,
     shadow = true,
+    shadow_range = 10,
+    shadow_render_power = 3,
     blur = true,
+    blur_size = 4,
+    blur_passes = 3,
 }
 
 local home = os.getenv("HOME") or ""
@@ -56,21 +64,23 @@ hl.config({
 
     decoration = {
         rounding       = theme_settings.rounding,
-        rounding_power = 2,
+        rounding_power = theme_settings.rounding_power,
 
-        active_opacity   = 1.0,
+        active_opacity   = theme_settings.active_opacity,
         inactive_opacity = theme_settings.inactive_opacity,
+        dim_inactive     = theme_settings.dim_inactive,
+        dim_strength     = theme_settings.dim_strength,
 
         shadow = {
             enabled      = theme_settings.shadow,
-            range        = 5,
-            render_power = 3,
+            range        = theme_settings.shadow_range,
+            render_power = theme_settings.shadow_render_power,
         },
 
         blur = {
             enabled        = theme_settings.blur,
-            size           = 3,
-            passes         = 4,
+            size           = theme_settings.blur_size,
+            passes         = theme_settings.blur_passes,
             vibrancy       = 0.1,
             ignore_opacity = true,
         },
