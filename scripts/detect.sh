@@ -183,8 +183,8 @@ validate_compositor() {
     fi
 
     if [ "$COMPOSITOR" = "hyprland" ] && [ "$INIT_SYSTEM" = "openrc" ]; then
-        warn "Hyprland is supported on OpenRC through elogind, but it is not the upstream default."
-        warn "hyprpolkitagent may only exist in the AUR and portals need xdg-desktop-portal-hyprland."
+        warn "Hyprland on OpenRC runs through elogind; it is not the upstream default."
+        warn "The next checks verify PAM, seats, portals and polkit, which are the usual failures."
         if ! confirm "Continue with Hyprland on OpenRC?"; then
             fail "Installation cancelled by user."
             exit 1
@@ -193,16 +193,6 @@ validate_compositor() {
 
     if [ "$COMPOSITOR" = "sway" ] && [ "$INIT_SYSTEM" = "systemd" ]; then
         ok "Sway on systemd is supported; logind handles seats and sessions."
-    fi
-
-    if [ -d /dev/dri ] && compgen -G "/dev/dri/renderD*" >/dev/null 2>&1; then
-        ok "DRM device detected."
-    else
-        warn "No DRM render node found in /dev/dri. The compositor may fall back to software rendering."
-    fi
-
-    if command -v lspci >/dev/null 2>&1 && lspci 2>/dev/null | grep -qi "vga.*nvidia"; then
-        warn "NVIDIA GPU detected. If the session fails to start, set the usual NVIDIA Wayland variables."
     fi
 }
 

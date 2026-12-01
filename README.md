@@ -77,6 +77,24 @@ cd Totsso-Dotfiles
 `--yes` sin `--sway`/`--hyprland` elige el compositor recomendado para tu init
 y, si no quieres apps opcionales, no lo uses.
 
+### Reinstalar y convivencia Sway + Hyprland
+
+El instalador es **idempotente**: puedes ejecutarlo tantas veces como quieras.
+
+- **Mismo compositor:** refresca su configuración (con respaldo previo) y deja el resto igual.
+  El arranque automático no se duplica: hay un bloque marcado
+  (`# >>> totsso session >>>`) que se reescribe entero, y los bloques antiguos sin marcar se
+  eliminan.
+- **Otro compositor:** se **añade** sin borrar el anterior. Los dos conviven porque comparten
+  todo lo que no es sesión (`waybar`, `rofi`, `mako`, `wlogout`, `kitty`, `totsso/scripts`,
+  temas, fuentes, iconos, pipewire, portal y polkit) y cada uno mantiene sus archivos en
+  `~/.config/sway` y `~/.config/hypr`.
+- El arranque automático en tty1 apunta siempre al compositor de la última ejecución; el
+  instalador avisa de a qué apuntaba antes de cambiarlo.
+- `~/.config/totsso/sessions` lista las sesiones instaladas y `~/.config/totsso/compositor`
+  guarda la activa, que es el respaldo que usan los scripts cuando no hay variables de sesión.
+- Los paquetes del otro compositor no se desinstalan nunca (quitarlos es decisión tuya).
+
 ---
 
 ## Comprobaciones del instalador
@@ -87,15 +105,27 @@ Antes de tocar nada, el script verifica:
 - **Distribución**: familia Arch (por `/etc/os-release`), con aviso y confirmación si no lo es.
 - **Init system**: systemd u OpenRC; aborta en runit, s6 o dinit.
 - **Disponibilidad del compositor** en los repos (`pacman -Ssq`); si falta, se pide al AUR.
-- **Aviso específico** al elegir Hyprland sobre OpenRC (necesita `elogind`; el agente polkit
-  y los portals pueden venir del AUR).
-- **DRM** (`/dev/dri`) para descartar render por software y **GPU NVIDIA** (aviso de variables).
+- **Sesión y asientos** (`scripts/checks.sh`): `loginctl`/`seat0`, `XDG_RUNTIME_DIR`, `elogind`
+  instalado y en el runlevel `boot`, `pam_elogind` en `/etc/pam.d/system-login` y
+  `dbus-run-session`. Son los cuatro fallos típicos de Wayland en Artix/OpenRC.
+- **Gráficos**: nodo DRM (`/dev/dri/renderD*`), `mesa`, y el driver Vulkan/VA-API según la GPU
+  (`vulkan-radeon`, `vulkan-intel`, `egl-wayland`). En NVIDIA además comprueba
+  `nvidia_drm.modeset=1` y `nvidia-utils`, y avisa en vez de instalar el módulo del kernel.
+- **Portal**: elige `xdg-desktop-portal-hyprland` para Hyprland y `xdg-desktop-portal-wlr` para
+  Sway; si el del compositor no está en los repos cae al otro backend y lo anota.
+- **Polkit**: busca un agente disponible (`hyprpolkitagent`, `polkit-kde-agent`, `polkit-gnome`,
+  `lxqt-policykit`) y guarda el elegido para el menú de apagado y las apps gráficas.
+- **Extras del compositor**: `qt6-wayland`/`qt5-wayland` y `hyprland-qtutils` en Hyprland,
+  `swaylock` en Sway.
 - **Internet**, **espacio libre** (aviso bajo 4 GiB) y **bloqueo de pacman** (`db.lck`, con
   opción de limpiarlo si es huérfano).
 - **Configuraciones existentes** (`~/.config/sway`, `hypr`, `waybar`, `rofi`, `kitty`),
-  con respaldo opcional de cada una en `backup/`.
+  con respaldo opcional de cada una en `backup/<fecha>/`.
 - **Paquetes**: si la instalación en lote falla, reintenta uno a uno, informa los que no
   existen en los repos y los reintenta desde el AUR.
+
+Al terminar, el resumen muestra compositor, init, tema, sesiones instaladas, portal, agente
+polkit, GPU y las notas pendientes (driver NVIDIA, portal AUR, PAM…).
 
 ---
 
@@ -120,6 +150,10 @@ desde el wallpaper, así que cualquier tema hereda la paleta Material You.
 Al aplicarlo se reescriben los archivos del tema, Waybar se reinicia, Mako recarga,
 Kitty refresca su paleta y el compositor hace `reload` (para `rounding`, `gaps` y blur).
 El tema activo se guarda en `~/.config/totsso/theme`.
+
+Si tienes Sway y Hyprland instalados a la vez, el tema se escribe en **las dos** capas
+(`sway/theme.conf` y `hypr/theme.lua`), así que al cambiar de sesión el diseño ya está
+sincronizado.
 
 ### Añadir un tema
 
@@ -204,9 +238,10 @@ Totsso-Dotfiles/
 ├── install.sh
 ├── scripts/                 # instalador
 │   ├── common.sh            # UI, respaldos, plantillas, matugen, iconos
-│   ├── detect.sh            # detección de distro/init, elección y comprobaciones
+│   ├── detect.sh            # detección de distro/init y elección de compositor
+│   ├── checks.sh            # asientos, PAM, gráficos, portal, polkit, convivencia
 │   ├── packages.sh          # paquetes por compositor e init, AUR
-│   ├── services.sh          # audio, autostart, impresoras, flatpak, portals
+│   ├── services.sh          # audio, sesión, autostart, impresoras, flatpak, portals
 │   ├── deploy.sh            # despliegue y renderizado de configuraciones
 │   └── optional.sh          # apps opcionales
 ├── sway/                    # solo sesión Sway
@@ -231,7 +266,8 @@ Los archivos `*.template` se renderizan al instalar: nunca los copies a mano.
 ## Respaldos y logs
 
 Antes de reemplazar `~/.config/<app>`, el instalador pregunta si quieres respaldarlo en
-`backup/<app>/`. Todo queda registrado en `install.log`; si algo falla se indica la línea
+`backup/<fecha-hora>/<app>/`, así que cada ejecución conserva su propio respaldo y no pisa
+el de la anterior. Todo queda registrado en `install.log`; si algo falla se indica la línea
 exacta del script.
 
 Además, en systemd se respalda `/etc/nsswitch.conf` antes de habilitar mDNS para impresoras.

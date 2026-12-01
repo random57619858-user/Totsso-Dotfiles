@@ -5,22 +5,20 @@ BASE_PACKAGES=(
     mako libnotify wl-clipboard grim slurp ffmpeg cliphist
     playerctl brightnessctl
     imagemagick python dconf
-    xdg-user-dirs xdg-desktop-portal-gtk
+    xdg-user-dirs xdg-desktop-portal xdg-desktop-portal-gtk
+    polkit
     fastfetch noto-fonts-emoji
     git unzip base-devel wget curl
 )
 
 SWAY_PACKAGES=(
     sway swaybg xorg-xwayland
-    xdg-desktop-portal-wlr
-    polkit-kde-agent
     hyprlock wlogout
 )
 
 HYPRLAND_PACKAGES=(
-    hyprland hyprpaper hyprlock hyprpolkitagent
+    hyprland hyprpaper hyprlock
     xorg-xwayland
-    xdg-desktop-portal-hyprland
     wlogout
 )
 
@@ -48,6 +46,16 @@ compositor_package_set() {
         sway) printf '%s\n' "${SWAY_PACKAGES[@]}" ;;
         hyprland) printf '%s\n' "${HYPRLAND_PACKAGES[@]}" ;;
     esac
+    if [ -n "${PORTAL_PACKAGE:-}" ]; then
+        printf '%s\n' "$PORTAL_PACKAGE"
+    fi
+    if [ -n "${POLKIT_PACKAGE:-}" ]; then
+        printf '%s\n' "$POLKIT_PACKAGE"
+    fi
+    if [ "${#COMPOSITOR_EXTRA_PACKAGES[@]}" -gt 0 ]; then
+        printf '%s\n' "${COMPOSITOR_EXTRA_PACKAGES[@]}"
+    fi
+    return 0
 }
 
 repo_install() {
@@ -182,6 +190,17 @@ install_base_packages() {
 
     repo_install "${BASE_PACKAGES[@]}" "${audio[@]}" "${fonts[@]}" "${init[@]}" || true
     ok "Base packages installed."
+}
+
+install_graphics_packages() {
+    [ "${#GRAPHICS_PACKAGES[@]}" -gt 0 ] || return 0
+    step "Installing graphics stack"
+    if repo_install "${GRAPHICS_PACKAGES[@]}"; then
+        ok "Graphics packages installed: ${GRAPHICS_PACKAGES[*]}"
+    else
+        warn "Some graphics packages could not be installed."
+        note "Missing graphics packages: check ${GRAPHICS_PACKAGES[*]} manually."
+    fi
 }
 
 install_compositor_packages() {

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
-matugen_desktop_block() {
-    case "$COMPOSITOR" in
+matugen_block_for() {
+    case "$1" in
         sway)
             cat <<'EOF'
 [templates.sway]
@@ -24,6 +24,13 @@ output_path = "~/.config/hypr/colors.conf"
 EOF
             ;;
     esac
+}
+
+matugen_desktop_block() {
+    local layer
+    while IFS= read -r layer; do
+        matugen_block_for "$layer"
+    done < <(installed_layers)
 }
 
 distro_logo() {
@@ -137,7 +144,7 @@ deploy_wallpapers() {
 
 apply_permissions() {
     local dir
-    for dir in totsso rofi waybar kitty hypr wlogout matugen; do
+    for dir in totsso rofi waybar kitty hypr sway wlogout matugen; do
         [ -d "$HOME/.config/$dir" ] || continue
         find "$HOME/.config/$dir" -type f -name "*.sh" -exec chmod +x {} + 2>/dev/null || true
     done
@@ -154,9 +161,24 @@ apply_permissions() {
     find "$DOTFILES_DIR" -maxdepth 3 -type f -name "*.sh" -exec chmod +x {} + 2>/dev/null || true
 }
 
+write_sessions_file() {
+    local state="$HOME/.config/totsso"
+    mkdir -p "$state"
+    {
+        if [ -f "$HOME/.config/sway/config" ]; then
+            printf 'sway\n'
+        fi
+        if [ -f "$HOME/.config/hypr/hyprland.lua" ]; then
+            printf 'hyprland\n'
+        fi
+    } > "$state/sessions"
+}
+
 write_compositor_marker() {
-    mkdir -p "$HOME/.config/totsso"
-    printf '%s\n' "$COMPOSITOR" > "$HOME/.config/totsso/compositor"
+    local state="$HOME/.config/totsso"
+    mkdir -p "$state"
+    printf '%s\n' "$COMPOSITOR" > "$state/compositor"
+    write_sessions_file
 }
 
 available_themes() {
@@ -180,6 +202,8 @@ apply_selected_theme() {
     else
         bash "$script" set "$theme" --no-reload || warn "Could not apply the theme: $theme"
     fi
+    THEME="$theme"
+    export THEME
     ok "Theme applied: $theme"
 }
 

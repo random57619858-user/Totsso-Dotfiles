@@ -64,8 +64,88 @@ services_audio() {
     esac
 }
 
+AUTOSTART_BEGIN="# >>> totsso session >>>"
+AUTOSTART_END="# <<< totsso session <<<"
+
+strip_session_autostart() {
+    local profile="$1" tmp
+    [ -f "$profile" ] || return 0
+    tmp="$(mktemp_tracked)/autostart"
+    awk -v begin="$AUTOSTART_BEGIN" -v end="$AUTOSTART_END" '
+        $0 == begin { marked = 1; next }
+        $0 == end { marked = 0; next }
+        marked { next }
+        /\[ -z "\$\{WAYLAND_DISPLAY\}" \]/ { legacy = 1; next }
+        legacy { if ($0 ~ /^fi[[:space:]]*$/) legacy = 0; next }
+        { print }
+    ' "$profile" > "$tmp" || return 0
+    mv -f "$tmp" "$profile"
+}
+
+write_session_autostart() {
+    local profile="$1" cmd="$2" desktop
+    case "$COMPOSITOR" in
+        hyprland) desktop="Hyprland" ;;
+        *) desktop="sway" ;;
+    esac
+
+    strip_session_autostart "$profile"
+    {
+        printf '\n%s\n' "$AUTOSTART_BEGIN"
+        printf 'if [ -z "${WAYLAND_DISPLAY}" ] && [ "${XDG_VTNR:-0}" -eq 1 ]; then\n'
+        printf '    export XDG_SESSION_TYPE=wayland\n'
+        printf '    export XDG_CURRENT_DESKTOP=%s\n' "$desktop"
+        printf '    exec %s\n' "$cmd"
+        printf 'fi\n'
+        printf '%s\n' "$AUTOSTART_END"
+    } >> "$profile"
+}
+
 autostart_command() {
     session_command
+}
+
+services_session() {
+    step "Session services"
+
+    case "$INIT_SYSTEM" in
+        openrc)
+            if rc-update show boot 2>/dev/null | grep -q elogind; then
+                ok "elogind is enabled at boot."
+            else
+                sudo rc-update add elogind boot >/dev/null 2>&1 && ok "elogind enabled at boot." ||
+                    warn "Could not enable elogind at boot."
+            fi
+
+            if rc-service elogind status >/dev/null 2>&1; then
+                ok "elogind is running."
+            else
+                sudo rc-service elogind start >/dev/null 2>&1 && ok "elogind started." ||
+                    warn "Could not start elogind; the session may fail to open the DRM device."
+            fi
+
+            if rc-service dbus status >/dev/null 2>&1; then
+                ok "D-Bus is running."
+            else
+                warn "D-Bus is not running."
+                note "Start D-Bus before logging in: sudo rc-service dbus start."
+            fi
+
+            if command -v loginctl >/dev/null 2>&1 && loginctl list-seats 2>/dev/null | grep -q seat0; then
+                ok "seat0 is active."
+            else
+                warn "seat0 is not active yet; it appears after elogind is running and you log in again."
+            fi
+            ;;
+        systemd)
+            if systemctl is-active --quiet polkit.service 2>/dev/null; then
+                ok "polkit is running."
+            else
+                sudo systemctl enable --now polkit.service >/dev/null 2>&1 ||
+                    warn "polkit is not running; authentication dialogs may not appear."
+            fi
+            ;;
+    esac
 }
 
 configure_autostart() {
@@ -95,22 +175,26 @@ configure_autostart() {
             fi
             ;;
         openrc)
-            local profile="$HOME/.bash_profile" cmd
+            local profile="$HOME/.bash_profile" cmd current
             [ -f "$profile" ] || profile="$HOME/.profile"
             cmd="$(autostart_command)"
 
-            if grep -qF "$cmd" "$profile" 2>/dev/null; then
-                ok "Autostart already configured in $profile."
+            current=""
+            if [ -f "$profile" ]; then
+                current="$(sed -n "/^${AUTOSTART_BEGIN}\$/,/^${AUTOSTART_END}\$/p" "$profile" 2>/dev/null | sed -n 's/^[[:space:]]*exec //p')" || current=""
+            fi
+            if [ "$current" = "$cmd" ]; then
+                write_session_autostart "$profile" "$cmd"
+                ok "Autostart already points to $COMPOSITOR in $profile."
                 return 0
             fi
 
+            if [ -n "$current" ]; then
+                info "Autostart currently launches: $current"
+            fi
+
             if confirm "Start $COMPOSITOR automatically on tty1 after login?"; then
-                {
-                    printf '\n'
-                    printf 'if [ -z "${WAYLAND_DISPLAY}" ] && [ "${XDG_VTNR:-0}" -eq 1 ]; then\n'
-                    printf '    exec %s\n' "$cmd"
-                    printf 'fi\n'
-                } >> "$profile"
+                write_session_autostart "$profile" "$cmd"
                 ok "Autostart configured in $profile."
             else
                 warn "Autostart skipped. Start the session with: $cmd"
@@ -181,14 +265,22 @@ install_flatpak() {
 }
 
 services_portal_reload() {
+    local backend=""
+    case "${PORTAL_BACKEND:-}" in
+        hyprland) backend="xdg-desktop-portal-hyprland" ;;
+        wlr) backend="xdg-desktop-portal-wlr" ;;
+    esac
+
     if [ "$INIT_SYSTEM" = "systemd" ]; then
         systemctl --user restart xdg-desktop-portal >/dev/null 2>&1 || true
-        case "$COMPOSITOR" in
-            hyprland) systemctl --user restart xdg-desktop-portal-hyprland >/dev/null 2>&1 || true ;;
-            sway) systemctl --user restart xdg-desktop-portal-wlr >/dev/null 2>&1 || true ;;
-        esac
+        if [ -n "$backend" ]; then
+            systemctl --user restart "$backend" >/dev/null 2>&1 || true
+        fi
     else
         pkill -x xdg-desktop-portal >/dev/null 2>&1 || true
+        if [ -n "$backend" ]; then
+            pkill -f "$backend" >/dev/null 2>&1 || true
+        fi
     fi
     ok "Desktop portal reloaded."
 }

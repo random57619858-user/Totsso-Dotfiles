@@ -27,6 +27,8 @@ LOG_FILE="$DOTFILES_DIR/install.log"
 AUR_QUEUE=()
 AUR_HELPER=""
 PREPARED_TARGETS=()
+INSTALL_NOTES=()
+SESSION_PACKAGES=()
 
 banner() {
     clear 2>/dev/null || true
@@ -48,6 +50,14 @@ info()  { echo -e "\n ${BLUE}${BOLD} ${WHITE}${1}${RESET}"; }
 ok()    { echo -e " ${GREEN} ${WHITE}${1}${RESET}"; }
 warn()  { echo -e " ${YELLOW} ${WHITE}${1}${RESET}"; }
 fail()  { echo -e " ${RED} ${WHITE}${1}${RESET}" >&2; }
+
+note() {
+    local entry
+    for entry in "${INSTALL_NOTES[@]}"; do
+        [ "$entry" = "$1" ] && return 0
+    done
+    INSTALL_NOTES+=("$1")
+}
 
 step() {
     echo -e "\n${MAGENTA}${BOLD} ── ${1} ${RESET}${GRAY}────────────────────────────────────────${RESET}"
@@ -138,8 +148,26 @@ mktemp_tracked() {
     printf '%s' "$d"
 }
 
-BACKUP_ROOT="$DOTFILES_DIR/backup"
-mkdir -p "$BACKUP_ROOT"
+BACKUP_ROOT="$DOTFILES_DIR/backup/$(date +%Y%m%d-%H%M%S)"
+BACKUP_READY=false
+
+ensure_backup_root() {
+    [ "$BACKUP_READY" = true ] && return 0
+    mkdir -p "$BACKUP_ROOT"
+    BACKUP_READY=true
+}
+
+prune_backups() {
+    local keep=5 total remove dir
+    [ -d "$DOTFILES_DIR/backup" ] || return 0
+    total="$(find "$DOTFILES_DIR/backup" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | wc -l)"
+    [ "$total" -gt "$keep" ] || return 0
+    remove=$((total - keep))
+    while IFS= read -r dir; do
+        [ -n "$dir" ] || continue
+        rm -rf "$dir"
+    done < <(find "$DOTFILES_DIR/backup" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | sort | head -n "$remove")
+}
 
 validate_name() {
     case "$1" in
@@ -162,6 +190,7 @@ prepare_target() {
     fi
 
     if confirm "Back up your current $name configuration?"; then
+        ensure_backup_root
         mkdir -p "$BACKUP_ROOT/$name"
         if [ -d "$dest" ]; then
             cp -a "$dest/." "$BACKUP_ROOT/$name/" 2>/dev/null || warn "Could not fully back up $name."
@@ -399,14 +428,46 @@ session_command() {
     esac
 }
 
+installed_sessions() {
+    local found=()
+    [ -f "$HOME/.config/sway/config" ] && found+=(sway)
+    [ -f "$HOME/.config/hypr/hyprland.lua" ] && found+=(hyprland)
+    if [ "${#found[@]}" -eq 0 ]; then
+        printf '%s' "$COMPOSITOR"
+        return 0
+    fi
+    printf '%s' "${found[*]}"
+}
+
 finish_install() {
-    local session_cmd
+    local session_cmd entry
     session_cmd="$(session_command)"
-    echo -e "\n${GRAY}   ──────────────────────────────────────────${RESET}"
-    echo -e "   ${GREEN}${BOLD}  Installation complete${RESET}"
-    echo -e "   ${WHITE}Compositor: ${BOLD}${COMPOSITOR}${RESET} ${DIM}(${INIT_SYSTEM})${RESET}"
-    echo -e "   ${WHITE}Log in or start it with: ${BOLD}${session_cmd}${RESET}"
-    echo -e "${GRAY}   ──────────────────────────────────────────${RESET}"
-    echo -e "   ${CYAN}Backups saved to: ${WHITE}${BOLD}$BACKUP_ROOT${RESET}"
-    echo -e "   ${CYAN}Logs saved to:    ${WHITE}${BOLD}$LOG_FILE${RESET}\n"
+
+    echo -e "\n${GRAY}   ──────────────────────────────────────────────${RESET}"
+    echo -e "   ${GREEN}${BOLD}  Installation complete${RESET}\n"
+    printf '   %b%-11s%b %b%s%b %b(%s)%b\n' "$GRAY" "Compositor" "$RESET" "$BOLD" "$COMPOSITOR" "$RESET" "$DIM" "$INIT_SYSTEM" "$RESET"
+    printf '   %b%-11s%b %b%s%b\n' "$GRAY" "Theme" "$RESET" "$BOLD" "${THEME:-modern}" "$RESET"
+    printf '   %b%-11s%b %b%s%b\n' "$GRAY" "Sessions" "$RESET" "$WHITE" "$(installed_sessions)" "$RESET"
+    printf '   %b%-11s%b %b%s%b\n' "$GRAY" "Portal" "$RESET" "$WHITE" "${PORTAL_BACKEND:-none}" "$RESET"
+    printf '   %b%-11s%b %b%s%b\n' "$GRAY" "Polkit" "$RESET" "$WHITE" "${POLKIT_PACKAGE:-none}" "$RESET"
+    printf '   %b%-11s%b %b%s%b\n' "$GRAY" "GPU" "$RESET" "$WHITE" "${GPU_VENDOR:-unknown}" "$RESET"
+
+    if [ "${#INSTALL_NOTES[@]}" -gt 0 ]; then
+        echo -e "\n   ${YELLOW}${BOLD} Notes${RESET}"
+        for entry in "${INSTALL_NOTES[@]}"; do
+            printf '   %b•%b %s\n' "$YELLOW" "$RESET" "$entry"
+        done
+    fi
+
+    echo -e "\n${GRAY}   ──────────────────────────────────────────────${RESET}"
+    printf '   %bStart the session:%b %b%s%b\n' "$WHITE" "$RESET" "$BOLD" "$session_cmd" "$RESET"
+    printf '   %bSwitch session:%b    %b./install.sh --sway%b or %b./install.sh --hyprland%b\n' "$WHITE" "$RESET" "$BOLD" "$RESET" "$BOLD" "$RESET"
+    printf '   %bChange theme:%b      %bSUPER+T%b or %b%s set <theme>%b\n' "$WHITE" "$RESET" "$BOLD" "$RESET" "$BOLD" "$HOME/.config/totsso/scripts/themes.sh" "$RESET"
+    echo -e "${GRAY}   ──────────────────────────────────────────────${RESET}"
+    if [ -d "$BACKUP_ROOT" ]; then
+        printf '   %bBackups:%b %s\n' "$CYAN" "$RESET" "$BACKUP_ROOT"
+    else
+        printf '   %bBackups:%b nothing had to be replaced\n' "$CYAN" "$RESET"
+    fi
+    printf '   %bLogs:%b    %s\n\n' "$CYAN" "$RESET" "$LOG_FILE"
 }

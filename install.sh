@@ -57,11 +57,14 @@ exec > >(tee -a "$DOTFILES_DIR/install.log") 2>&1
 . "$SCRIPTS_DIR/common.sh"
 . "$SCRIPTS_DIR/detect.sh"
 . "$SCRIPTS_DIR/packages.sh"
+. "$SCRIPTS_DIR/checks.sh"
 . "$SCRIPTS_DIR/services.sh"
 . "$SCRIPTS_DIR/deploy.sh"
 . "$SCRIPTS_DIR/optional.sh"
 
 trap 'fail "Error on line $LINENO. Check $DOTFILES_DIR/install.log for details."' ERR
+
+prune_backups
 
 banner
 
@@ -70,7 +73,14 @@ detect_environment
 environment_summary
 check_environment
 select_compositor
+report_existing_sessions
 validate_compositor
+check_seat_stack
+check_graphics_stack
+select_portal_backend
+select_polkit_agent
+check_compositor_extras
+check_stack_summary
 check_requirements
 ensure_sudo
 ensure_tools
@@ -78,9 +88,11 @@ prepare_multilib
 update_system
 ensure_aur_helper
 install_base_packages
+install_graphics_packages
 install_compositor_packages
 install_matugen || warn "matugen could not be built; wallpaper theming will be unavailable."
 services_audio
+services_session
 install_nerd_font || warn "JetBrainsMono Nerd Font is missing; install it manually to see the icons."
 install_icons || warn "Fluent icons are missing; install them manually to see app icons."
 configure_gtk

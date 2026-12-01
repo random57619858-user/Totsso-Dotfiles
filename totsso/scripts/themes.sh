@@ -100,20 +100,39 @@ reload_clients() {
     totsso_reload >/dev/null 2>&1 || true
 }
 
+theme_layers() {
+    local layers=() fallback
+
+    if [ -f "$CONFIG_DIR/sway/config" ]; then
+        layers+=(sway)
+    fi
+    if [ -f "$CONFIG_DIR/hypr/hyprland.lua" ]; then
+        layers+=(hyprland)
+    fi
+    if [ "${#layers[@]}" -eq 0 ]; then
+        fallback="$(totsso_compositor 2>/dev/null)" || fallback=""
+        [ -n "$fallback" ] || fallback="$(cat "$CONFIG_DIR/totsso/compositor" 2>/dev/null)"
+        [ -n "$fallback" ] || fallback="sway"
+        layers+=("$fallback")
+    fi
+
+    printf '%s\n' "${layers[@]}"
+}
+
 apply_theme() {
     local name="$1" quiet="${2:-}"
-    local src="$THEMES_DIR/$name" compositor file rel dest
+    local src="$THEMES_DIR/$name" layers file rel dest
 
     theme_valid "$name" || return 1
 
-    compositor="$(totsso_compositor 2>/dev/null)" || compositor=""
+    layers="$(theme_layers)"
     while IFS= read -r file; do
         rel="${file#$src/}"
         case "$rel" in
             meta.conf) continue ;;
             waybar/config.template) continue ;;
-            sway/*) [ "$compositor" = "sway" ] || continue ;;
-            hypr/theme.lua) [ "$compositor" = "hyprland" ] || continue ;;
+            sway/*) printf '%s\n' "$layers" | grep -qx sway || continue ;;
+            hypr/theme.lua) printf '%s\n' "$layers" | grep -qx hyprland || continue ;;
         esac
         dest="$CONFIG_DIR/$rel"
         mkdir -p "$(dirname "$dest")"
