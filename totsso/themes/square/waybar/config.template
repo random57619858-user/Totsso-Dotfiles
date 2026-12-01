@@ -1,42 +1,34 @@
 {
     "layer": "top",
-    "position": "top",
-    "height": 32,
+    "position": "left",
+    "width": 48,
     "margin-top": 0,
+    "margin-bottom": 0,
     "margin-left": 0,
-    "margin-right": 0,
     "modules-left": [
-        "custom/brand",
         "{{WORKSPACES}}",
         "group/apps",
-        "custom/cava"
-    ],
-    "modules-center": [
         "mpris",
-        "clock"
+        "clock#hours",
+        "clock#minutes",
+        "group/info"
     ],
     "modules-right": [
-        "group/info",
         "pulseaudio",
-        "custom/network",
+        "network",
         "battery",
         "group/session"
     ],
-    "custom/brand": {
-        "format": "TOTSSO",
-        "tooltip": false,
-        "on-click": "~/.config/rofi/launcher.sh"
-    },
     "{{WORKSPACES}}": {
         "all-outputs": true,
         "format": "{name}"
     },
     "group/apps": {
-        "orientation": "horizontal",
+        "orientation": "vertical",
         "drawer": {
             "transition-duration": 200,
             "children-class": "drawer-apps",
-            "transition-left-to-right": true
+            "transition-left-to-right": false
         },
         "modules": [
             "custom/apps",
@@ -44,12 +36,12 @@
         ]
     },
     "custom/apps": {
-        "format": "󰀻  APPS",
+        "format": "󰀻",
         "tooltip": false
     },
     "wlr/taskbar#apps": {
         "format": "{icon}",
-        "icon-size": 15,
+        "icon-size": 18,
         "tooltip": true,
         "tooltip-format": "{title}",
         "on-click": "activate",
@@ -57,7 +49,7 @@
         "all-outputs": true
     },
     "group/info": {
-        "orientation": "horizontal",
+        "orientation": "vertical",
         "drawer": {
             "transition-duration": 200,
             "children-class": "drawer-info",
@@ -71,27 +63,20 @@
         ]
     },
     "custom/info": {
-        "format": "󰍛  INFO",
+        "format": "󰍛",
         "tooltip": false
     },
     "group/session": {
-        "orientation": "horizontal",
+        "orientation": "vertical",
         "modules": [
             "custom/dnd",
             "custom/power"
-        ],
-        "name": "session"
-    },
-    "custom/cava": {
-        "exec": "~/.config/waybar/cava.sh",
-        "return-type": "json",
-        "format": "{text}",
-        "tooltip": false
+        ]
     },
     "mpris": {
-        "format": "󰎆  {artist} — {title}",
-        "format-paused": "󰏤  {artist} — {title}",
-        "max-length": 24,
+        "format": "󰎆",
+        "format-paused": "󰏤",
+        "format-stopped": "",
         "tooltip": true,
         "tooltip-format": "{player}\n{title}\n{artist} — {album}\n{length}",
         "tooltip-format-paused": "⏸ {title}\n{artist} — {album}\n{length}",
@@ -99,8 +84,8 @@
         "on-scroll-up": "playerctl next",
         "on-scroll-down": "playerctl previous"
     },
-    "clock": {
-        "format": "󰥔  {:%H:%M}   {:%d/%m}",
+    "clock#hours": {
+        "format": "{:%H}",
         "tooltip": true,
         "tooltip-format": "<tt>{calendar}</tt>",
         "calendar": {
@@ -112,6 +97,10 @@
                 "today": "<b><u>{}</u></b>"
             }
         }
+    },
+    "clock#minutes": {
+        "format": "{:%M}",
+        "tooltip": false
     },
     "cpu": {
         "format": "󰍛 {usage}%",
@@ -133,8 +122,8 @@
         "tooltip": true
     },
     "pulseaudio": {
-        "format": "{icon} {volume}%",
-        "format-muted": "󰝟 0%",
+        "format": "{icon}",
+        "format-muted": "󰝟",
         "format-icons": {
             "default": [
                 "󰕿",
@@ -142,24 +131,36 @@
                 "󰕾"
             ]
         },
+        "tooltip": true,
+        "tooltip-format": "Volume: {volume}%",
         "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
         "on-scroll-up": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+",
         "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
     },
-    "custom/network": {
-        "exec": "~/.config/waybar/net.sh",
-        "interval": 5,
-        "return-type": "json",
-        "format": "{}",
-        "tooltip": true
+    "network": {
+        "format-wifi": "{icon}",
+        "format-ethernet": "󰈀",
+        "format-linked": "󰈀",
+        "format-disconnected": "󰤭",
+        "format-icons": [
+            "󰤯",
+            "󰤟",
+            "󰤢",
+            "󰤥",
+            "󰤨"
+        ],
+        "tooltip": true,
+        "tooltip-format-wifi": "{essid}\n{ipaddr}\nSignal: {signalStrength}%",
+        "tooltip-format-ethernet": "Ethernet\n{ipaddr}",
+        "tooltip-format-disconnected": "No connection"
     },
     "battery": {
         "states": {
             "warning": 30,
             "critical": 15
         },
-        "format": "{icon} {capacity}%",
-        "format-charging": "󰂄 {capacity}%",
+        "format": "{icon}",
+        "format-charging": "󰂄",
         "format-icons": [
             "󰂎",
             "󰁺",

@@ -4,59 +4,43 @@
     border: none;
     border-radius: 0;
     font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", sans-serif;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: bold;
     min-height: 0;
+    min-width: 0;
     box-shadow: none;
     text-shadow: none;
 }
 
 window#waybar {
-    background-image: linear-gradient(to bottom, alpha(@bg_alt, 0.55), @bg);
-    border-bottom: 1px solid @border_strong;
-    box-shadow: inset 0 1px 0 alpha(@fg, 0.04);
+    background: @bg;
+    background-image: linear-gradient(180deg, alpha(@primary, 0.06), alpha(@bg, 0) 34%);
+    border-right: 1px solid @border_strong;
 }
 
 tooltip {
     background: @bg_alt;
     border: 2px solid @border_strong;
     border-radius: 0;
-    padding: 7px 11px;
+    padding: 6px 9px;
 }
 
 tooltip label {
     color: @fg;
-}
-
-#custom-brand {
-    background: @primary;
-    color: @on_primary;
-    padding: 0 15px;
-    margin: 0;
     font-size: 11px;
-    border-right: 1px solid @border_strong;
-    transition: background-color 140ms ease, color 140ms ease;
-}
-
-#custom-brand:hover {
-    background: @primary_ctr;
-    color: @on_primary_ctr;
 }
 
 #workspaces {
     background: transparent;
-    border: none;
+    margin: 10px 0 6px 0;
     padding: 0;
-    margin: 0;
 }
 
 #workspaces button {
-    padding: 0 14px;
-    margin: 0;
-    min-width: 14px;
+    padding: 7px 0;
+    margin: 2px 9px;
     background: transparent;
     color: @fg_dim;
-    border-right: 1px solid @border;
     border-radius: 0;
     transition: background-color 140ms ease, color 140ms ease;
 }
@@ -74,58 +58,57 @@ tooltip label {
 #workspaces button.focused {
     background: alpha(@primary, 0.16);
     color: @primary;
-    box-shadow: inset 0 -2px 0 @primary;
+    box-shadow: inset 2px 0 0 @primary;
 }
 
 #workspaces button.urgent {
-    background: alpha(@error, 0.16);
+    background: alpha(@error, 0.18);
     color: @error;
-    box-shadow: inset 0 -2px 0 @error;
+    box-shadow: inset 2px 0 0 @error;
 }
 
 #apps,
 #info,
 #session {
     background: transparent;
-    border: none;
     padding: 0;
     margin: 0;
 }
 
 #custom-apps,
 #custom-info {
-    background: alpha(@bg_alt, 0.45);
+    padding: 7px 0;
+    margin: 3px 9px;
+    min-width: 28px;
     color: @fg_dim;
-    padding: 0 14px;
-    border-right: 1px solid @border;
+    font-size: 14px;
+    background: transparent;
     transition: background-color 140ms ease, color 140ms ease;
-}
-
-#apps.expanded #custom-apps,
-#info.expanded #custom-info {
-    background: @bg_alt;
-    color: @primary;
-    box-shadow: inset 0 -2px 0 @primary;
 }
 
 #custom-apps:hover,
 #custom-info:hover {
-    background: @bg_high;
     color: @fg;
+    background: @bg_high;
+}
+
+#apps.expanded #custom-apps,
+#info.expanded #custom-info {
+    background: alpha(@primary, 0.14);
+    color: @primary;
+    box-shadow: inset 2px 0 0 @primary;
 }
 
 #taskbar {
     background: transparent;
-    border: none;
-    padding: 0 2px;
+    padding: 0;
     margin: 0;
 }
 
 #taskbar button {
-    padding: 0 8px;
-    margin: 0;
+    padding: 5px 0;
+    margin: 1px 9px;
     background: transparent;
-    border: none;
     opacity: 0.6;
     transition: background-color 140ms ease, opacity 140ms ease;
 }
@@ -136,54 +119,45 @@ tooltip label {
 }
 
 #taskbar button.active {
-    background: alpha(@primary, 0.12);
-    box-shadow: inset 0 -2px 0 @primary;
+    background: alpha(@primary, 0.14);
+    box-shadow: inset 2px 0 0 @primary;
     opacity: 1;
 }
 
 #taskbar button.minimized {
-    opacity: 0.28;
-}
-
-#taskbar button.minimized.active {
-    opacity: 1;
+    opacity: 0.3;
 }
 
 #taskbar button.urgent {
     background: alpha(@error, 0.18);
-    box-shadow: inset 0 -2px 0 @error;
+    box-shadow: inset 2px 0 0 @error;
     opacity: 1;
 }
 
 #taskbar.empty {
     background: transparent;
-    border: none;
     padding: 0;
     margin: 0;
     min-width: 0;
-}
-
-#custom-cava {
-    padding: 0 13px;
-    margin: 0;
-    color: @tertiary;
-    font-size: 13px;
-}
-
-#custom-cava.silent {
-    background: transparent;
-    border: none;
-    padding: 0;
-    margin: 0;
-    min-width: 0;
-    font-size: 0;
+    min-height: 0;
+    opacity: 0;
 }
 
 #mpris {
-    padding: 0 16px;
-    margin: 0;
-    color: @secondary;
-    border-right: 1px solid @border;
+    padding: 7px 0;
+    margin: 4px 9px;
+    min-width: 30px;
+    color: @fg_dim;
+    font-size: 15px;
+    transition: color 140ms ease;
+}
+
+#mpris.playing {
+    color: @primary;
+}
+
+#mpris:hover {
+    color: @fg;
 }
 
 #mpris.paused {
@@ -191,47 +165,35 @@ tooltip label {
 }
 
 #mpris.stopped {
-    background: transparent;
-    border: none;
     padding: 0;
     margin: 0;
-    opacity: 0;
-    min-width: 0;
     font-size: 0;
+    opacity: 0;
+    min-height: 0;
 }
 
-#clock {
-    padding: 0 18px;
+#clock.hours {
+    padding: 4px 0 0 0;
     margin: 0;
     color: @fg;
-    border-right: 1px solid @border;
+    font-size: 15px;
+}
+
+#clock.minutes {
+    padding: 0 0 4px 0;
+    margin: 0;
+    color: @fg_dim;
+    font-size: 10px;
 }
 
 #cpu,
 #memory,
-#custom-temperature,
-#pulseaudio,
-#custom-network,
-#battery,
-#custom-dnd,
-#custom-power {
+#custom-temperature {
+    padding: 5px 0;
+    margin: 1px 0;
+    font-size: 9px;
     background: transparent;
-    padding: 0 11px;
-    margin: 0;
-    border-right: 1px solid @border;
     transition: background-color 140ms ease, color 140ms ease;
-}
-
-#cpu:hover,
-#memory:hover,
-#custom-temperature:hover,
-#pulseaudio:hover,
-#custom-network:hover,
-#battery:hover,
-#custom-dnd:hover,
-#custom-power:hover {
-    background: @bg_high;
-    color: @fg;
 }
 
 #cpu {
@@ -254,58 +216,78 @@ tooltip label {
     color: @error;
 }
 
+#pulseaudio,
+#network,
+#battery,
+#custom-dnd,
+#custom-power {
+    padding: 7px 0;
+    margin: 1px 9px;
+    min-width: 30px;
+    background: transparent;
+    font-size: 12px;
+    transition: background-color 140ms ease, color 140ms ease;
+}
+
 #pulseaudio {
-    color: @tertiary;
+    color: @fg_dim;
 }
 
 #pulseaudio.muted {
+    color: @error;
+}
+
+#network {
     color: @fg_dim;
 }
 
-#custom-network {
-    color: @primary;
-}
-
-#custom-network.disconnected {
-    color: @fg_dim;
+#network.disconnected,
+#network.disabled {
+    color: @error;
 }
 
 #battery {
-    color: @secondary;
+    color: @fg_dim;
 }
 
 #battery.charging {
-    color: @tertiary;
-}
-
-#battery.warning {
-    background: alpha(@error_ctr, 0.5);
-    color: @error;
-    box-shadow: inset 0 -2px 0 @error;
-}
-
-#battery.critical {
-    background: @error;
-    color: @on_error;
-    box-shadow: inset 0 -2px 0 @on_error;
-}
-
-#custom-dnd {
     color: @primary;
 }
 
-#custom-dnd.active {
-    background: alpha(@error_ctr, 0.5);
+#battery.warning {
     color: @error;
-    box-shadow: inset 0 -2px 0 @error;
+}
+
+#battery.critical {
+    color: @error;
+    background: alpha(@error_ctr, 0.6);
+    box-shadow: inset 2px 0 0 @error;
+}
+
+#custom-dnd {
+    color: @fg_dim;
+}
+
+#custom-dnd.active {
+    color: @error;
+    background: alpha(@error_ctr, 0.5);
+    box-shadow: inset 2px 0 0 @error;
 }
 
 #custom-power {
-    color: @error;
-    border-right: none;
+    color: @fg_dim;
+    margin-bottom: 8px;
+}
+
+#pulseaudio:hover,
+#network:hover,
+#battery:hover,
+#custom-dnd:hover {
+    background: @bg_high;
+    color: @fg;
 }
 
 #custom-power:hover {
-    background: alpha(@error, 0.18);
+    background: @bg_high;
     color: @error;
 }
