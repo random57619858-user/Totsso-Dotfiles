@@ -3,7 +3,7 @@
 CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}"
 THEMES_DIR="$CONFIG_DIR/totsso/themes"
 STATE_FILE="$CONFIG_DIR/totsso/theme"
-MARK="●"
+MARK="✓"
 
 . "$CONFIG_DIR/totsso/common.sh" 2>/dev/null || true
 

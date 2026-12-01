@@ -23,4 +23,8 @@ class="normal"
 [ "$temp" -ge 72 ] && class="warm"
 [ "$temp" -ge 85 ] && class="hot"
 
-printf '{"text": "%s°C", "class": "%s", "tooltip": "CPU %s°C"}\n' "$temp" "$class" "$temp"
+if [ "${1:-}" = "stack" ]; then
+    printf '{"text": "󰔏\\n%s°C", "class": "%s", "tooltip": "CPU %s°C"}\n' "$temp" "$class" "$temp"
+else
+    printf '{"text": "%s°C", "class": "%s", "tooltip": "CPU %s°C"}\n' "$temp" "$class" "$temp"
+fi

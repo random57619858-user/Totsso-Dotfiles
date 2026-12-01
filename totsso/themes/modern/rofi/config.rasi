@@ -75,6 +75,8 @@ prompt {
 entry {
     background-color: transparent;
     text-color:       @fg-bright;
+    placeholder:      "Filtrar…";
+    placeholder-color:@fg-muted;
     cursor:           text;
     font:             "JetBrainsMono Nerd Font Medium 11";
 }

@@ -21,14 +21,15 @@
     ],
     "{{WORKSPACES}}": {
         "all-outputs": true,
-        "format": "{name}"
+        "format": "{name}",
+        "tooltip": false
     },
     "group/apps": {
         "orientation": "vertical",
         "drawer": {
             "transition-duration": 200,
             "children-class": "drawer-apps",
-            "transition-left-to-right": false
+            "transition-left-to-right": true
         },
         "modules": [
             "custom/apps",
@@ -53,7 +54,7 @@
         "drawer": {
             "transition-duration": 200,
             "children-class": "drawer-info",
-            "transition-left-to-right": false
+            "transition-left-to-right": true
         },
         "modules": [
             "custom/info",
@@ -103,19 +104,19 @@
         "tooltip": false
     },
     "cpu": {
-        "format": "󰍛 {usage}%",
+        "format": "󰍛\n{usage}%",
         "interval": 2,
         "tooltip": true,
         "tooltip-format": "Load: {load}\nFrequency: {min_frequency} - {max_frequency} GHz\nAverage: {avg_frequency} GHz"
     },
     "memory": {
-        "format": "󰘚 {percentage}%",
+        "format": "󰘚\n{percentage}%",
         "interval": 5,
         "tooltip": true,
         "tooltip-format": "Used: {used:0.1f} GiB / {total:0.1f} GiB\nAvailable: {avail:0.1f} GiB"
     },
     "custom/temperature": {
-        "exec": "~/.config/waybar/temp.sh",
+        "exec": "~/.config/waybar/temp.sh stack",
         "interval": 5,
         "return-type": "json",
         "format": "{}",

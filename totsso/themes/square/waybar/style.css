@@ -20,14 +20,14 @@ window#waybar {
 
 tooltip {
     background: @bg_alt;
-    border: 2px solid @border_strong;
+    border: 1px solid @border_strong;
     border-radius: 0;
-    padding: 6px 9px;
+    padding: 6px 8px;
 }
 
 tooltip label {
     color: @fg;
-    font-size: 11px;
+    font-size: 10px;
 }
 
 #workspaces {
@@ -189,8 +189,9 @@ tooltip label {
 #cpu,
 #memory,
 #custom-temperature {
-    padding: 5px 0;
-    margin: 1px 0;
+    padding: 6px 0;
+    margin: 2px 9px;
+    min-width: 30px;
     font-size: 9px;
     background: transparent;
     transition: background-color 140ms ease, color 140ms ease;
