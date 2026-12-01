@@ -151,7 +151,8 @@ pasar el ratón; solo cambia el acabado (recto, con acentos y separadores duros)
 - **CLI:** `~/.config/totsso/scripts/themes.sh set square`
 - **Rotar:** `~/.config/totsso/scripts/themes.sh next`
 
-Al aplicarlo se reescriben los archivos del tema, Waybar se reinicia, Mako recarga,
+Al aplicarlo se reescriben los archivos del tema (incluidas las descripciones en inglés que
+muestra la notificación), Waybar se reinicia, Mako recarga,
 Kitty refresca su paleta y el compositor hace `reload` (para `rounding`, `gaps` y blur).
 El tema activo se guarda en `~/.config/totsso/theme`.
 
@@ -188,7 +189,7 @@ Hyprland desde `theme.lua`.
 - **Sway** — Compositor Wayland (wlroots) para OpenRC o systemd.
 - **Hyprland** — Compositor Wayland con animaciones, blur y config **Lua nativo**.
 - **Waybar** — Workspaces, menú deslizante de apps, cava, MPRIS, bloque deslizante de Info, red y sesión.
-- **Rofi** — Lanzador unificado (apps, wallpapers, clipboard) con tarjetas redondeadas.
+- **Rofi** — Lanzador unificado (apps, wallpapers, clipboard, temas) con los modos como pestañas superiores; el acabado lo decide el tema.
 - **Kitty** — Terminal.
 - **Fish** — Shell interactiva (se desactiva el saludo).
 - **Cava** — Visualizador de audio integrado en Waybar.

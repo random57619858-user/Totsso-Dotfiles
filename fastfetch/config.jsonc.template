@@ -5,7 +5,7 @@
         "padding": {
             "top": 1,
             "left": 2,
-            "right": 4
+            "right": 5
         },
         "color": {
             "1": "blue",
@@ -16,42 +16,89 @@
     "display": {
         "separator": "  ",
         "color": {
-            "keys": "magenta"
+            "keys": "blue",
+            "title": "magenta"
         },
         "key": {
-            "width": 14
+            "width": 16,
+            "type": "string"
         }
     },
     "modules": [
         {
             "type": "title",
-            "keyColor": "blue"
+            "keyColor": "magenta"
         },
         {
             "type": "custom",
-            "format": "\u001b[90m────────────────────\u001b[0m"
+            "format": "\u001b[90m────────────────────────────────────\u001b[0m"
         },
-        "os",
-        "kernel",
-        "uptime",
-        "packages",
+        {
+            "type": "os",
+            "key": "󰣇  System"
+        },
+        {
+            "type": "kernel",
+            "key": "󰒋  Kernel"
+        },
+        {
+            "type": "uptime",
+            "key": "󰅐  Uptime"
+        },
+        {
+            "type": "packages",
+            "key": "󰏗  Packages"
+        },
         "break",
-        "wm",
-        "theme",
-        "icons",
         {
             "type": "custom",
-            "key": "Terminal",
+            "format": "\u001b[90m────────────────────────────────────\u001b[0m"
+        },
+        {
+            "type": "wm",
+            "key": "󰖲  Session"
+        },
+        {
+            "type": "theme",
+            "key": "󰉦  Theme"
+        },
+        {
+            "type": "icons",
+            "key": "󰀻  Icons"
+        },
+        {
+            "type": "shell",
+            "key": "󰆍  Shell"
+        },
+        {
+            "type": "custom",
+            "key": "󰞷  Terminal",
             "format": "kitty"
         },
-        "shell",
         "break",
-        "cpu",
-        "gpu",
-        "memory",
-        "disk",
+        {
+            "type": "custom",
+            "format": "\u001b[90m────────────────────────────────────\u001b[0m"
+        },
+        {
+            "type": "cpu",
+            "key": "󰍛  CPU"
+        },
+        {
+            "type": "gpu",
+            "key": "󰢮  GPU"
+        },
+        {
+            "type": "memory",
+            "key": "󰘚  Memory"
+        },
+        {
+            "type": "disk",
+            "key": "󰋊  Disk"
+        },
         {
             "type": "localip",
+            "key": "󰖩  Local IP",
             "showPrefixLen": false
         },
         "break",

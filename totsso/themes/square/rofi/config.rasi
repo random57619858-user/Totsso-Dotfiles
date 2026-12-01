@@ -53,7 +53,7 @@ mainbox {
     background-color: transparent;
     spacing:          0;
     padding:          0;
-    children:         [ inputbar, mode-switcher, listview ];
+    children:         [ mode-switcher, inputbar, listview ];
 }
 
 inputbar {
@@ -105,7 +105,7 @@ listview {
     background-color: transparent;
     border:           0;
     columns:          1;
-    lines:            9;
+    lines:            8;
     spacing:          0;
     cycle:            true;
     dynamic:          true;
@@ -155,17 +155,18 @@ scrollbar {
 }
 
 mode-switcher {
-    background-color: @bg-surface;
+    background-color: @bg-base;
     spacing:          0;
     padding:          0;
 }
 
 button {
-    background-color: @bg-surface;
+    background-color: transparent;
     text-color:       @fg-muted;
     border:           0;
     border-radius:    0;
-    padding:          10px 18px;
+    padding:          9px 16px;
+    font:             "JetBrainsMono Nerd Font Medium 10";
 }
 
 button selected {

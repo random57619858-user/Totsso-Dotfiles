@@ -53,7 +53,7 @@ mainbox {
     background-color: transparent;
     spacing:          8px;
     padding:          0;
-    children:         [ inputbar, mode-switcher, listview ];
+    children:         [ mode-switcher, inputbar, listview ];
 }
 
 inputbar {
@@ -154,7 +154,7 @@ scrollbar {
 mode-switcher {
     background-color: transparent;
     spacing:          6px;
-    padding:          0 2px;
+    padding:          0 2px 6px 2px;
 }
 
 button {
