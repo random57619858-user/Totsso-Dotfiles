@@ -56,18 +56,24 @@ tooltip label {
 
 #workspaces button.active,
 #workspaces button.focused {
-    background: alpha(@primary, 0.16);
+    background: alpha(@primary, 0.22);
     color: @primary;
-    box-shadow: inset 2px 0 0 @primary;
 }
 
 #workspaces button.urgent {
-    background: alpha(@error, 0.18);
+    background: alpha(@error, 0.22);
     color: @error;
-    box-shadow: inset 2px 0 0 @error;
 }
 
-#apps,
+#custom-gap-top,
+#custom-gap-bottom {
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    font-size: 1px;
+    min-height: 0;
+}
+
 #info,
 #session {
     background: transparent;
@@ -75,80 +81,32 @@ tooltip label {
     margin: 0;
 }
 
-#custom-apps,
 #custom-info {
-    padding: 7px 0;
-    margin: 3px 9px;
+    padding: 8px 0;
+    margin: 4px 9px;
     min-width: 28px;
     color: @fg_dim;
-    font-size: 14px;
+    font-size: 15px;
     background: transparent;
     transition: background-color 140ms ease, color 140ms ease;
 }
 
-#custom-apps:hover,
 #custom-info:hover {
     color: @fg;
     background: @bg_high;
 }
 
-#apps.expanded #custom-apps,
 #info.expanded #custom-info {
-    background: alpha(@primary, 0.14);
+    background: alpha(@primary, 0.18);
     color: @primary;
-    box-shadow: inset 2px 0 0 @primary;
-}
-
-#taskbar {
-    background: transparent;
-    padding: 0;
-    margin: 0;
-}
-
-#taskbar button {
-    padding: 5px 0;
-    margin: 1px 9px;
-    background: transparent;
-    opacity: 0.6;
-    transition: background-color 140ms ease, opacity 140ms ease;
-}
-
-#taskbar button:hover {
-    background: @bg_high;
-    opacity: 1;
-}
-
-#taskbar button.active {
-    background: alpha(@primary, 0.14);
-    box-shadow: inset 2px 0 0 @primary;
-    opacity: 1;
-}
-
-#taskbar button.minimized {
-    opacity: 0.3;
-}
-
-#taskbar button.urgent {
-    background: alpha(@error, 0.18);
-    box-shadow: inset 2px 0 0 @error;
-    opacity: 1;
-}
-
-#taskbar.empty {
-    background: transparent;
-    padding: 0;
-    margin: 0;
-    min-width: 0;
-    min-height: 0;
-    opacity: 0;
 }
 
 #mpris {
-    padding: 7px 0;
-    margin: 4px 9px;
+    padding: 8px 0;
+    margin: 6px 9px;
     min-width: 30px;
     color: @fg_dim;
-    font-size: 15px;
+    font-size: 17px;
     transition: color 140ms ease;
 }
 
@@ -176,14 +134,14 @@ tooltip label {
     padding: 4px 0 0 0;
     margin: 0;
     color: @fg;
-    font-size: 15px;
+    font-size: 16px;
 }
 
 #clock.minutes {
     padding: 0 0 4px 0;
     margin: 0;
     color: @fg_dim;
-    font-size: 10px;
+    font-size: 16px;
 }
 
 #cpu,
@@ -192,7 +150,7 @@ tooltip label {
     padding: 6px 0;
     margin: 2px 9px;
     min-width: 30px;
-    font-size: 9px;
+    font-size: 10px;
     background: transparent;
     transition: background-color 140ms ease, color 140ms ease;
 }
@@ -222,11 +180,11 @@ tooltip label {
 #battery,
 #custom-dnd,
 #custom-power {
-    padding: 7px 0;
+    padding: 8px 0;
     margin: 1px 9px;
     min-width: 30px;
     background: transparent;
-    font-size: 12px;
+    font-size: 14px;
     transition: background-color 140ms ease, color 140ms ease;
 }
 
@@ -262,7 +220,6 @@ tooltip label {
 #battery.critical {
     color: @error;
     background: alpha(@error_ctr, 0.6);
-    box-shadow: inset 2px 0 0 @error;
 }
 
 #custom-dnd {
@@ -272,7 +229,6 @@ tooltip label {
 #custom-dnd.active {
     color: @error;
     background: alpha(@error_ctr, 0.5);
-    box-shadow: inset 2px 0 0 @error;
 }
 
 #custom-power {

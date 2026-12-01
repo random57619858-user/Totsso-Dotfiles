@@ -139,12 +139,12 @@ desde el wallpaper, así que cualquier tema hereda la paleta Material You.
 | Tema | Idea |
 | :--- | :--- |
 | **Modern** | Píldoras con `border-radius: 100px`, cajones animados de Apps e Info, tarjetas redondeadas en Rofi/Wlogout/Hyprlock, ventanas con `rounding = 10` y blur activo. |
-| **Square** | Barra vertical de 48 px pegada al borde izquierdo, sin líneas entre módulos ni bloque de marca; workspaces en celdas rectas con acento de 2 px, Apps e Info como pestañas que despliegan su cajón hacia abajo, reloj en dos líneas (hora grande, minutos pequeños), estado solo con iconos (red por intensidad, volumen sin porcentaje, batería sin cifra, MPRIS solo play/pausa), Rofi con selección perfilada, Mako con iconos y Hyprland con `rounding = 0`, sin blur ni sombras y atenuando ventanas inactivas. |
+| **Square** | Barra vertical de 48 px pegada al borde izquierdo, sin líneas entre módulos ni bloque de marca; workspaces en celdas rectas con el activo resaltado solo por relleno, MPRIS y reloj agrupados en el centro (hora y minutos al mismo tamaño), Info al pie desplegando su cajón hacia arriba y estado solo con iconos (red por intensidad, volumen sin porcentaje, batería sin cifra, MPRIS solo play/pausa), Rofi con selección perfilada, Mako con iconos y Hyprland con `rounding = 0`, sin blur ni sombras y atenuando ventanas inactivas. |
 
 Los dos temas comparten la mayoría de los módulos: lo que cambia es el envoltorio y la
-posición de la barra. En Square la barra es una columna que deja todo el ancho a las ventanas; `Apps` e
-`Info` se despliegan al pasar el ratón para no amontonar datos, el estado vive en el extremo
-inferior y la única decoración es el acento del workspace activo.
+posición de la barra. En Square la barra es una columna que deja todo el ancho a las ventanas;
+el reloj y MPRIS quedan centrados, `Info` se despliega hacia arriba al pasar el ratón y el
+estado vive en el extremo inferior. La única decoración es el relleno del workspace activo.
 
 ### Cambiar de tema
 

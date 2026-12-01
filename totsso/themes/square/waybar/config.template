@@ -2,18 +2,21 @@
     "layer": "top",
     "position": "left",
     "width": 48,
+    "expand-left": true,
+    "no-center": true,
     "margin-top": 0,
     "margin-bottom": 0,
     "margin-left": 0,
     "modules-left": [
         "{{WORKSPACES}}",
-        "group/apps",
+        "custom/gap-top",
         "mpris",
         "clock#hours",
         "clock#minutes",
-        "group/info"
+        "custom/gap-bottom"
     ],
     "modules-right": [
+        "group/info",
         "pulseaudio",
         "network",
         "battery",
@@ -24,37 +27,20 @@
         "format": "{name}",
         "tooltip": false
     },
-    "group/apps": {
-        "orientation": "vertical",
-        "drawer": {
-            "transition-duration": 200,
-            "children-class": "drawer-apps",
-            "transition-left-to-right": true
-        },
-        "modules": [
-            "custom/apps",
-            "wlr/taskbar#apps"
-        ]
+    "custom/gap-top": {
+        "format": " ",
+        "expand": true
     },
-    "custom/apps": {
-        "format": "󰀻",
-        "tooltip": false
-    },
-    "wlr/taskbar#apps": {
-        "format": "{icon}",
-        "icon-size": 18,
-        "tooltip": true,
-        "tooltip-format": "{title}",
-        "on-click": "activate",
-        "on-click-middle": "close",
-        "all-outputs": true
+    "custom/gap-bottom": {
+        "format": " ",
+        "expand": true
     },
     "group/info": {
         "orientation": "vertical",
         "drawer": {
             "transition-duration": 200,
             "children-class": "drawer-info",
-            "transition-left-to-right": true
+            "transition-left-to-right": false
         },
         "modules": [
             "custom/info",
