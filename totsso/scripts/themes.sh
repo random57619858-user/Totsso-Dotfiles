@@ -158,7 +158,7 @@ apply_theme() {
 }
 
 rofi_mode() {
-    local row="${1:-}" retv="${ROFI_RETV:-0}" current dir name icon lower summary label
+    local row="${1:-}" retv="${ROFI_RETV:-0}" current dir name icon lower label
 
     current="$(theme_current)"
 
@@ -186,13 +186,9 @@ rofi_mode() {
         [ -d "$dir" ] || continue
         name="$(basename "$dir")"
         icon="$(theme_field "$dir" icon)"
-        summary="$(theme_field "$dir" summary)"
         [ -n "$icon" ] || icon="󰏘"
-        if [ -n "$summary" ]; then
-            label="$name  ·  $summary"
-        else
-            label="$name"
-        fi
+        label="$(theme_field "$dir" name)"
+        [ -n "$label" ] || label="$name"
         if [ "$name" = "$current" ]; then
             printf '%s %s  %s\0info\x1f%s\n' "$MARK" "$icon" "$label" "$name"
         else
