@@ -56,8 +56,8 @@ tooltip label {
 
 #workspaces button.active,
 #workspaces button.focused {
-    background: alpha(@primary, 0.22);
-    color: @primary;
+    background: @primary;
+    color: @bg;
 }
 
 #workspaces button.urgent {
