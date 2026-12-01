@@ -26,7 +26,6 @@ tooltip label {
 
 #workspaces,
 #custom-cava,
-#apps,
 #clock,
 #mpris,
 #info,
@@ -52,8 +51,7 @@ tooltip label {
 }
 
 #info,
-#session,
-#apps {
+#session {
     padding: 3px 5px;
 }
 
@@ -62,11 +60,6 @@ tooltip label {
 #battery {
     padding: 3px 11px;
     margin-left: 6px;
-}
-
-#apps {
-    padding: 2px 5px;
-    margin: 0 4px 0 6px;
 }
 
 #info {
@@ -113,55 +106,6 @@ tooltip label {
 #workspaces button.urgent {
     background: @error;
     color: @on_error;
-}
-
-#taskbar {
-    padding: 0 2px;
-    margin-left: 4px;
-}
-
-#taskbar button {
-    padding: 4px;
-    margin: 0 5px;
-    background: transparent;
-    border-radius: 6px;
-    opacity: 0.7;
-    box-shadow: none;
-    transition: background-color 160ms ease, opacity 160ms ease;
-}
-
-#taskbar button:hover {
-    background: alpha(@fg, 0.07);
-    opacity: 1;
-    box-shadow: none;
-}
-
-#taskbar button.active {
-    background: alpha(@primary, 0.14);
-    opacity: 1;
-    box-shadow: none;
-}
-
-#taskbar button.minimized {
-    opacity: 0.35;
-}
-
-#taskbar button.minimized.active {
-    opacity: 1;
-}
-
-#taskbar button.urgent {
-    background: @error_ctr;
-    opacity: 1;
-    box-shadow: inset 0 0 0 1px @error;
-}
-
-#taskbar.empty {
-    background: transparent;
-    border: none;
-    padding: 0;
-    margin: 0;
-    min-width: 0;
 }
 
 #custom-cava {
@@ -300,7 +244,6 @@ tooltip label {
     border-color: @error;
 }
 
-#custom-apps,
 #custom-info {
     padding: 0 9px;
     font-size: 12px;
@@ -309,9 +252,7 @@ tooltip label {
     transition: color 180ms ease;
 }
 
-#apps.expanded #custom-apps,
 #info.expanded #custom-info,
-#custom-apps:hover,
 #custom-info:hover {
     color: @primary;
 }

@@ -4,7 +4,7 @@
     border: none;
     border-radius: 0;
     font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", sans-serif;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: bold;
     min-height: 0;
     min-width: 0;
@@ -13,21 +13,15 @@
 }
 
 window#waybar {
-    background-color: transparent;
-    background-image:
-        linear-gradient(to top right, transparent 50%, @bg 50%),
-        linear-gradient(to top left, transparent 50%, @bg 50%),
-        linear-gradient(@bg, @bg);
-    background-size: 24px 26px, 24px 26px, 100% calc(100% - 26px);
-    background-position: left bottom, right bottom, center top;
-    background-repeat: no-repeat;
+    background: @bg;
+    color: @fg_dim;
 }
 
 tooltip {
     background: @bg_alt;
-    border: 1px solid @border_strong;
+    border: 1px solid @border;
     border-radius: 0;
-    padding: 6px 8px;
+    padding: 6px 9px;
 }
 
 tooltip label {
@@ -36,14 +30,14 @@ tooltip label {
 }
 
 #workspaces {
-    background: transparent;
-    margin: 0 0 4px 0;
     padding: 0;
+    margin: 0 6px 0 0;
 }
 
 #workspaces button {
-    padding: 6px 0;
-    margin: 0 9px;
+    padding: 0 11px;
+    margin: 0;
+    min-width: 14px;
     background: transparent;
     color: @fg_dim;
     border-radius: 0;
@@ -51,7 +45,7 @@ tooltip label {
 }
 
 #workspaces button.empty {
-    color: @border_strong;
+    color: @border;
 }
 
 #workspaces button:hover {
@@ -70,13 +64,35 @@ tooltip label {
     color: @error;
 }
 
-#custom-gap-top,
-#custom-gap-bottom {
-    background: transparent;
+#mpris {
+    padding: 0 14px;
+    color: @secondary;
+    transition: color 140ms ease;
+}
+
+#mpris.playing {
+    color: @tertiary;
+}
+
+#mpris.paused {
+    color: @fg_dim;
+}
+
+#mpris:hover {
+    color: @fg;
+}
+
+#mpris.stopped {
     padding: 0;
     margin: 0;
-    font-size: 1px;
-    min-height: 0;
+    font-size: 0;
+    opacity: 0;
+    min-width: 0;
+}
+
+#clock {
+    padding: 0 14px;
+    color: @primary;
 }
 
 #info,
@@ -87,75 +103,21 @@ tooltip label {
 }
 
 #custom-info {
-    padding: 7px 0;
-    margin: 2px 9px;
-    min-width: 28px;
-    color: @fg_dim;
-    font-size: 14px;
-    background: transparent;
+    padding: 0 10px;
+    color: @tertiary;
     transition: background-color 140ms ease, color 140ms ease;
 }
 
-#custom-info:hover {
-    color: @fg;
-    background: @bg_high;
-}
-
+#custom-info:hover,
 #info.expanded #custom-info {
-    background: alpha(@primary, 0.18);
+    background: @bg_high;
     color: @primary;
-}
-
-#mpris {
-    padding: 6px 0;
-    margin: 4px 9px;
-    min-width: 30px;
-    color: @fg_dim;
-    font-size: 15px;
-    transition: color 140ms ease;
-}
-
-#mpris.playing {
-    color: @primary;
-}
-
-#mpris:hover {
-    color: @fg;
-}
-
-#mpris.paused {
-    color: @fg_dim;
-}
-
-#mpris.stopped {
-    padding: 0;
-    margin: 0;
-    font-size: 0;
-    opacity: 0;
-    min-height: 0;
-}
-
-#clock.hours {
-    padding: 2px 0 0 0;
-    margin: 0;
-    color: @fg;
-    font-size: 15px;
-}
-
-#clock.minutes {
-    padding: 0 0 2px 0;
-    margin: 0;
-    color: @fg_dim;
-    font-size: 15px;
 }
 
 #cpu,
 #memory,
 #custom-temperature {
-    padding: 6px 0;
-    margin: 2px 9px;
-    min-width: 30px;
-    font-size: 9px;
+    padding: 0 10px;
     background: transparent;
     transition: background-color 140ms ease, color 140ms ease;
 }
@@ -180,38 +142,42 @@ tooltip label {
     color: @error;
 }
 
+#cpu:hover,
+#memory:hover,
+#custom-temperature:hover {
+    background: @bg_high;
+    color: @fg;
+}
+
 #pulseaudio,
-#network,
+#custom-network,
 #battery,
 #custom-dnd,
 #custom-power {
-    padding: 6px 0;
-    margin: 0 9px;
-    min-width: 30px;
+    padding: 0 10px;
     background: transparent;
-    font-size: 12px;
     transition: background-color 140ms ease, color 140ms ease;
 }
 
 #pulseaudio {
-    color: @fg_dim;
+    color: @tertiary;
 }
 
 #pulseaudio.muted {
     color: @error;
 }
 
-#network {
-    color: @fg_dim;
+#custom-network {
+    color: @primary;
 }
 
-#network.disconnected,
-#network.disabled {
+#custom-network.disconnected,
+#custom-network.disabled {
     color: @error;
 }
 
 #battery {
-    color: @fg_dim;
+    color: @secondary;
 }
 
 #battery.charging {
@@ -223,33 +189,27 @@ tooltip label {
 }
 
 #battery.critical {
-    color: @error;
     background: alpha(@error_ctr, 0.6);
+    color: @error;
 }
 
 #custom-dnd {
-    color: @fg_dim;
+    color: @primary;
 }
 
 #custom-dnd.active {
     color: @error;
-    background: alpha(@error_ctr, 0.5);
 }
 
 #custom-power {
-    color: @fg_dim;
-    margin-bottom: 22px;
+    color: @error;
 }
 
 #pulseaudio:hover,
-#network:hover,
+#custom-network:hover,
 #battery:hover,
-#custom-dnd:hover {
-    background: @bg_high;
-    color: @fg;
-}
-
+#custom-dnd:hover,
 #custom-power:hover {
     background: @bg_high;
-    color: @error;
+    color: @fg;
 }

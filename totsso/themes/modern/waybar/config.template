@@ -7,7 +7,6 @@
     "margin-right": 10,
     "modules-left": [
         "{{WORKSPACES}}",
-        "group/apps",
         "custom/cava"
     ],
     "modules-center": [
@@ -30,31 +29,6 @@
         "return-type": "json",
         "format": "{text}",
         "tooltip": false
-    },
-    "group/apps": {
-        "orientation": "horizontal",
-        "drawer": {
-            "transition-duration": 260,
-            "children-class": "apps-child",
-            "transition-left-to-right": true
-        },
-        "modules": [
-            "custom/apps",
-            "wlr/taskbar#apps"
-        ]
-    },
-    "custom/apps": {
-        "format": "Apps",
-        "tooltip": false
-    },
-    "wlr/taskbar#apps": {
-        "format": "{icon}",
-        "icon-size": 16,
-        "tooltip": true,
-        "tooltip-format": "{title}",
-        "on-click": "activate",
-        "on-click-middle": "close",
-        "all-outputs": true
     },
     "mpris": {
         "format": "󰎆 {artist} - {title}",
