@@ -18,8 +18,6 @@ input "type:touchpad" {
     tap enabled
 }
 
-output "*" bg none solid "#000000"
-
 exec $scripts/totsso-session-start.sh
 
 bindsym $mod+q exec $term
