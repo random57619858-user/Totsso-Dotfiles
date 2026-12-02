@@ -101,7 +101,7 @@ Los colores no forman parte del tema: siempre vienen del wallpaper.
 | :--- | :--- |
 | **Modern** | Esquinas redondeadas, módulos tipo píldora, animaciones y blur. |
 | **Square** | Todo recto, barra sólida de una pieza y sin adornos. |
-| **Classic** | Barra de tareas abajo, al estilo de Windows 11: botón 🚀 que abre el lanzador, iconos de las apps abiertas (`wlr/taskbar`) y a la derecha red, volumen, batería y reloj con fecha. Reserva su espacio, así que las ventanas no se meten debajo. Su Rofi imita el menú de inicio: panel abajo con buscador y lista de apps. |
+| **Classic** | Barra de tareas abajo, al estilo de Windows 11: botón de inicio con icono de cohete que abre el lanzador, iconos de las apps abiertas (`wlr/taskbar`) y a la derecha red, volumen, batería y reloj con fecha. Reserva su espacio, así que las ventanas no se meten debajo. Su Rofi imita el menú de inicio: panel abajo con buscador y lista de apps. |
 
 ### Cambiar de tema
 

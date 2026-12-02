@@ -13,44 +13,44 @@
 }
 
 window#waybar {
+    background: @bg;
+    border-top: 1px solid alpha(@border, 0.45);
+    color: @fg_dim;
+}
+
+tooltip {
     background: @bg_alt;
-    border-top: 1px solid alpha(@border, 0.55);
-    color: @fg;
-}
-
-/* Botón de inicio (cohete) */
-#custom-start {
-    padding: 0 12px;
-    margin: 3px 2px 3px 6px;
-    font-size: 18px;
+    border: 1px solid @border;
     border-radius: 4px;
-    background: transparent;
-    transition: background-color 120ms ease;
+    padding: 5px 8px;
 }
 
-#custom-start:hover {
-    background: alpha(@primary, 0.18);
+tooltip label {
+    color: @fg;
+    font-size: 10px;
 }
 
-/* Apps abiertas, al estilo de la barra de tareas de Windows 11 */
+/* Botón de inicio del lanzador */
+#custom-start {
+    padding: 0 14px 0 12px;
+    margin: 4px 2px;
+    font-size: 24px;
+    color: @primary;
+}
+
+/* Apps abiertas, centradas como en Windows 11 */
 #taskbar {
-    padding: 0 4px;
+    padding: 0 2px;
 }
 
 #taskbar button {
     padding: 4px 6px;
     margin: 3px 2px;
-    background-color: transparent;
+    background: transparent;
     border-radius: 4px;
-    transition: background-color 120ms ease;
-}
-
-#taskbar button:hover {
-    background: alpha(@fg, 0.10);
 }
 
 #taskbar button.active {
-    background-color: alpha(@fg, 0.07);
     background-image: linear-gradient(to right, transparent 0%, transparent 34%, @primary 34%, @primary 66%, transparent 66%);
     background-size: 100% 2px;
     background-position: center bottom;
@@ -72,7 +72,7 @@ window#waybar {
     min-width: 0;
 }
 
-/* Reproductor a la izquierda, ocupando el hueco de los widgets */
+/* Reproductor a la izquierda, en el hueco de los widgets */
 #mpris {
     padding: 0 12px;
     margin: 0;
@@ -96,24 +96,26 @@ window#waybar {
     opacity: 0;
 }
 
-/* Bandeja del sistema */
+/* Bandeja del sistema, con el color de cada cosa como en los otros temas */
 #custom-network,
 #pulseaudio,
 #battery {
     padding: 0 8px;
-    margin: 4px 1px;
+    margin: 4px 0;
     background: transparent;
-    border-radius: 4px;
-    color: @fg_dim;
     font-size: 15px;
-    transition: background-color 120ms ease, color 120ms ease;
 }
 
-#custom-network:hover,
-#pulseaudio:hover,
-#battery:hover {
-    background: alpha(@fg, 0.10);
-    color: @fg;
+#custom-network {
+    color: @primary;
+}
+
+#pulseaudio {
+    color: @tertiary;
+}
+
+#battery {
+    color: @secondary;
 }
 
 #pulseaudio.muted {
@@ -135,9 +137,16 @@ window#waybar {
 }
 
 /* Reloj con fecha, pegado al borde derecho */
-#custom-clock {
-    padding: 0 14px 0 8px;
+#clock {
+    padding: 0 6px 0 12px;
     margin: 0;
     color: @fg;
-    font-size: 10px;
+    font-size: 11.5px;
+}
+
+#custom-date {
+    padding: 0 14px 0 0;
+    margin: 0;
+    color: @fg_dim;
+    font-size: 11px;
 }

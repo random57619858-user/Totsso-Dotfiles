@@ -5,18 +5,17 @@
     "margin": 0,
     "exclusive": true,
     "modules-left": [
-        "mpris",
-        "custom/start",
-        "wlr/taskbar"
+        "mpris"
     ],
     "modules-right": [
         "custom/network",
         "pulseaudio",
         "battery",
-        "custom/clock"
+        "clock",
+        "custom/date"
     ],
     "custom/start": {
-        "format": "🚀",
+        "format": "",
         "tooltip": false,
         "on-click": "sh -c '$HOME/.config/rofi/launcher.sh'"
     },
@@ -82,9 +81,18 @@
         "tooltip": true,
         "tooltip-format": "{timeTo}\n{capacity}% · {power}W"
     },
-    "custom/clock": {
-        "exec": "date '+%H:%M  %d/%m/%Y'",
-        "interval": 10,
+    "modules-center": [
+        "custom/start",
+        "wlr/taskbar"
+    ],
+    "clock": {
+        "format": "{:%H:%M}",
+        "tooltip": false,
+        "interval": 30
+    },
+    "custom/date": {
+        "exec": "date +%d/%m/%Y",
+        "interval": 60,
         "format": "{}",
         "tooltip": false
     }
