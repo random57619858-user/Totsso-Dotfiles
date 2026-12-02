@@ -13,9 +13,8 @@
 }
 
 window#waybar {
-    background-color: @bg;
-    background-image: linear-gradient(to bottom, alpha(@primary, 0.30), alpha(@primary, 0.12));
-    border-top: 1px solid alpha(@primary, 0.55);
+    background: @bg;
+    border-top: 1px solid alpha(@border, 0.45);
     color: @fg_dim;
 }
 
