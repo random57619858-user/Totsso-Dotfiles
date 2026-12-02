@@ -1,7 +1,7 @@
 @import "colors.rasi"
 
 configuration {
-    font:                "JetBrainsMono Nerd Font 11";
+    font:                "JetBrainsMono Nerd Font 12";
     show-icons:          true;
     icon-theme:          "Fluent-dark";
     drun-display-format: "{name}";
@@ -17,8 +17,8 @@ configuration {
 * {
     background-color: transparent;
     text-color:       @fg-main;
-    border-radius:    10px;
-    font:             "JetBrainsMono Nerd Font 11";
+    border-radius:    14px;
+    font:             "JetBrainsMono Nerd Font 12";
     margin:           0;
     padding:          0;
 
@@ -26,51 +26,52 @@ configuration {
     normal-foreground:            @fg-main;
     alternate-normal-background:  transparent;
     alternate-normal-foreground:  @fg-main;
-    selected-normal-background:   @accent;
-    selected-normal-foreground:   @bg-base;
+    selected-normal-background:   @bg-selected;
+    selected-normal-foreground:   @fg-selected;
     active-background:            @bg-field;
     active-foreground:            @fg-bright;
     urgent-background:            @accent-alt;
     urgent-foreground:            @bg-base;
-    selected-active-background:   @accent;
-    selected-active-foreground:   @bg-base;
+    selected-active-background:   @bg-selected;
+    selected-active-foreground:   @fg-selected;
     selected-urgent-background:   @accent-alt;
     selected-urgent-foreground:   @bg-base;
 }
 
 window {
     background-color: @bg-base;
-    border:           2px;
-    border-color:     @accent;
-    border-radius:    16px;
-    width:            620px;
-    padding:          0;
-    location:         center;
-    anchor:           center;
+    border:           0;
+    border-color:     @bg-base;
+    border-radius:    24px;
+    width:            640px;
+    padding:          10px;
+    location:         north;
+    anchor:           north;
+    margin:           120px 0 0 0;
 }
 
 mainbox {
     background-color: transparent;
     spacing:          0;
     padding:          0;
-    children:         [ mode-switcher, inputbar, listview ];
+    children:         [ inputbar, listview, mode-switcher ];
 }
 
 inputbar {
-    background-color: @bg-surface;
+    background-color: transparent;
     border:           0;
-    border-radius:    10px;
-    padding:          14px 16px;
-    spacing:          14px;
+    border-radius:    16px;
+    padding:          16px 18px;
+    spacing:          16px;
     children:         [ prompt, entry ];
 }
 
 prompt {
-    background-color: @accent;
-    text-color:       @bg-base;
-    padding:          4px 12px;
+    background-color: transparent;
+    text-color:       @accent;
+    padding:          2px 0;
     margin:           0;
-    font:             "JetBrainsMono Nerd Font Bold 12";
+    font:             "JetBrainsMono Nerd Font Bold 18";
 }
 
 entry {
@@ -79,7 +80,7 @@ entry {
     placeholder:      " ";
     placeholder-color:@fg-muted;
     cursor:           text;
-    font:             "JetBrainsMono Nerd Font Medium 12";
+    font:             "JetBrainsMono Nerd Font Medium 15";
 }
 
 case-indicator {
@@ -90,9 +91,9 @@ case-indicator {
 message {
     background-color: @bg-surface;
     border:           0;
-    border-radius:    10px;
+    border-radius:    14px;
     padding:          10px 16px;
-    margin:           0;
+    margin:           4px 8px;
     text-color:       @accent-soft;
 }
 
@@ -105,30 +106,29 @@ listview {
     background-color: transparent;
     border:           0;
     columns:          1;
-    lines:            8;
-    spacing:          0;
+    lines:            7;
+    spacing:          2px;
     cycle:            true;
     dynamic:          true;
     scrollbar:        true;
-    fixed-height:     true;
-    padding:          6px 0;
+    fixed-height:     false;
+    padding:          4px 8px 8px 8px;
     margin:           0;
 }
 
 element {
     background-color: transparent;
     text-color:       @fg-main;
-    border:           2px;
-    border-color:     transparent;
-    border-radius:    10px;
-    padding:          11px 15px;
-    spacing:          14px;
+    border:           0;
+    border-radius:    14px;
+    padding:          12px 14px;
+    spacing:          16px;
 }
 
 element selected {
-    background-color: @accent;
-    text-color:       @bg-base;
-    border-color:     @accent;
+    background-color: @bg-selected;
+    text-color:       @fg-selected;
+    border-color:     @bg-selected;
 }
 
 element-text {
@@ -139,10 +139,10 @@ element-text {
 
 element-icon {
     background-color: transparent;
-    size:             40px;
-    border-radius:    10px;
+    size:             34px;
+    border-radius:    8px;
     vertical-align:   0.5;
-    margin:           0 4px 0 0;
+    margin:           0 2px 0 2px;
 }
 
 scrollbar {
@@ -150,26 +150,26 @@ scrollbar {
     width:            3px;
     handle-width:     3px;
     handle-color:     @accent;
-    border-radius:    10px;
-    margin:           0;
+    border-radius:    2px;
+    margin:           0 2px;
 }
 
 mode-switcher {
-    background-color: @bg-base;
-    spacing:          0;
-    padding:          0;
+    background-color: transparent;
+    spacing:          6px;
+    padding:          0 8px 4px 8px;
 }
 
 button {
-    background-color: transparent;
+    background-color: @bg-surface;
     text-color:       @fg-muted;
     border:           0;
     border-radius:    10px;
-    padding:          9px 16px;
+    padding:          7px 14px;
     font:             "JetBrainsMono Nerd Font Medium 10";
 }
 
 button selected {
-    background-color: @accent;
-    text-color:       @bg-base;
+    background-color: @bg-selected;
+    text-color:       @fg-selected;
 }

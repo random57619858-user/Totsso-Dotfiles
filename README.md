@@ -97,7 +97,7 @@ Los colores no forman parte del tema: siempre vienen del wallpaper.
 | :--- | :--- |
 | **Modern** | Esquinas redondeadas, módulos tipo píldora, animaciones y blur. |
 | **Square** | Todo recto, barra sólida de una pieza y sin adornos. |
-| **Dock** | Barra inferior ancha tipo dock: iconos de las apps abiertas (`wlr/taskbar`), workspaces como puntos, MPRIS, y el estado (red, volumen, batería, hora, sesión). Se oculta sola cuando hay ventanas y vuelve al llevar el cursor al borde inferior. No reserva espacio: las ventanas pasan por debajo. |
+| **Dock** | Barra inferior ancha tipo dock: iconos de las apps abiertas (`wlr/taskbar`), workspaces como puntos, MPRIS, y el estado (red con SSID, volumen y batería). Se oculta sola cuando hay ventanas y vuelve al llevar el cursor al borde inferior. No reserva espacio: las ventanas pasan por debajo. Su Rofi usa un estilo Spotlight (panel flotante arriba, búsqueda grande y resultados debajo). |
 
 ### Cambiar de tema
 
