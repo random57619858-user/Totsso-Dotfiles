@@ -24,7 +24,7 @@ window_count() {
             hyprctl clients 2>/dev/null | grep -c '^Window '
             ;;
         sway)
-            swaymsg -t get_tree 2>/dev/null | grep -c '"pid":'
+            swaymsg -t get_tree 2>/dev/null | grep -o '"pid"' | wc -l
             ;;
         *)
             printf '0'
@@ -67,14 +67,14 @@ case "$COMPOSITOR" in
     *) INTERVAL=0.8 ;;
 esac
 
-shown=1
+shown=-1
 pid="$(bar_pid)"
 
 while dock_active; do
     current="$(bar_pid)"
     if [ -n "$current" ] && [ "$current" != "$pid" ]; then
         pid="$current"
-        shown=1
+        shown=-1
     fi
 
     want=0
@@ -92,7 +92,13 @@ while dock_active; do
         esac
     fi
 
-    if [ "$want" -eq 1 ] && [ "$shown" -eq 0 ]; then
+    if [ "$shown" -eq -1 ]; then
+        if [ "$want" -eq 1 ]; then
+            pkill -SIGUSR1 -x waybar 2>/dev/null && shown=1
+        else
+            pkill -SIGUSR2 -x waybar 2>/dev/null && shown=0
+        fi
+    elif [ "$want" -eq 1 ] && [ "$shown" -eq 0 ]; then
         pkill -SIGUSR1 -x waybar 2>/dev/null && shown=1
     elif [ "$want" -eq 0 ] && [ "$shown" -eq 1 ]; then
         pkill -SIGUSR2 -x waybar 2>/dev/null && shown=0

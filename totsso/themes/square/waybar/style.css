@@ -31,37 +31,43 @@ tooltip label {
 
 #workspaces {
     padding: 0;
-    margin: 0 6px 0 0;
+    margin: 0 6px 0 8px;
 }
 
 #workspaces button {
-    padding: 0 11px;
-    margin: 0;
-    min-width: 14px;
-    background: transparent;
-    color: @fg_dim;
+    font-size: 0;
+    padding: 0;
+    margin: 12px 5px;
+    min-width: 7px;
+    min-height: 7px;
+    background: alpha(@fg_dim, 0.30);
+    color: transparent;
     border-radius: 0;
-    transition: background-color 140ms ease, color 140ms ease;
+    transition: background-color 140ms ease;
+}
+
+#workspaces button label {
+    font-size: 0;
 }
 
 #workspaces button.empty {
-    color: @border;
+    background: alpha(@border, 0.45);
 }
 
 #workspaces button:hover {
-    background: @bg_high;
-    color: @fg;
+    background: @fg_dim;
 }
 
 #workspaces button.active,
 #workspaces button.focused {
+    margin: 10px 5px;
+    min-width: 11px;
+    min-height: 11px;
     background: @primary;
-    color: @bg;
 }
 
 #workspaces button.urgent {
-    background: alpha(@error, 0.22);
-    color: @error;
+    background: @error;
 }
 
 #mpris {

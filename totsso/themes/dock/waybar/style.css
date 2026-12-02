@@ -39,9 +39,9 @@ tooltip label {
 #taskbar button {
     padding: 8px;
     margin: 0 3px;
-    background: alpha(@bg_high, 0.55);
-    border-radius: 12px;
-    opacity: 0.8;
+    background: transparent;
+    border-radius: 10px;
+    opacity: 0.75;
     transition: background-color 160ms ease, opacity 160ms ease;
 }
 
@@ -51,7 +51,7 @@ tooltip label {
 }
 
 #taskbar button.active {
-    background: alpha(@primary, 0.22);
+    background: transparent;
     opacity: 1;
 }
 
@@ -77,7 +77,7 @@ tooltip label {
 
 #workspaces {
     padding: 0;
-    margin: 0 10px;
+    margin: 0 12px 0 10px;
 }
 
 #workspaces button {
@@ -201,15 +201,7 @@ tooltip label {
 }
 
 #clock {
-    padding: 0 12px;
-}
-
-#clock.time {
+    padding: 0 10px;
     color: @fg;
     font-size: 13px;
-}
-
-#clock.date {
-    color: @fg_dim;
-    font-size: 9px;
 }

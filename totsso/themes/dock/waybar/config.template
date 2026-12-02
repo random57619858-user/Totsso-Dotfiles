@@ -6,27 +6,24 @@
     "margin-left": 150,
     "margin-right": 150,
     "exclusive": false,
-    "blur": true,
     "on-sigusr1": "show",
     "on-sigusr2": "hide",
     "modules-left": [
-        "wlr/taskbar"
-    ],
-    "modules-center": [
-        "{{WORKSPACES}}"
+        "wlr/taskbar",
+        "{{WORKSPACES}}",
+        "mpris"
     ],
     "modules-right": [
-        "mpris",
-        "pulseaudio",
         "network",
+        "pulseaudio",
         "battery",
-        "group/session",
-        "group/clock"
+        "clock",
+        "group/session"
     ],
     "wlr/taskbar": {
         "format": "{icon}",
         "icon-size": 30,
-        "icon-theme": "Fluent-dark",
+        "active-first": true,
         "tooltip": true,
         "tooltip-format": "{title}",
         "on-click": "activate",
@@ -122,14 +119,7 @@
         "tooltip": false,
         "on-click": "~/.config/totsso/scripts/totsso-power.sh"
     },
-    "group/clock": {
-        "orientation": "vertical",
-        "modules": [
-            "clock#time",
-            "clock#date"
-        ]
-    },
-    "clock#time": {
+    "clock": {
         "format": "{:%H:%M}",
         "tooltip": true,
         "tooltip-format": "<tt>{calendar}</tt>",
@@ -142,9 +132,5 @@
                 "today": "<b><u>{}</u></b>"
             }
         }
-    },
-    "clock#date": {
-        "format": "{:%d/%m}",
-        "tooltip": false
     }
 }
