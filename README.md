@@ -2,39 +2,55 @@
 
 # Totsso-Dotfiles
 
-Una configuración completa de escritorio para **Arch Linux** y **Artix Linux**:
-elige entre **Sway** o **Hyprland** al instalar y tendrás la misma barra, el mismo lanzador,
-las mismas notificaciones y los mismos atajos.
-
-Los colores salen solos de tu fondo de pantalla y se reparten por todas las apps.
-Además trae dos estilos listos para usar: **Modern** (esquinas redondeadas) y
-**Square** (todo recto).
+Configuración de escritorio para **Arch Linux** y **Artix Linux** con **Sway** o **Hyprland**.
+Un mismo entorno (barra, lanzador, notificaciones, terminal, atajos) sobre dos compositores,
+con paleta generada desde el wallpaper y dos estilos visuales: **Modern** y **Square**.
 
 </div>
 
 ---
 
-## Qué vas a tener
+## Capturas
 
-- **Ventanas:** Sway o Hyprland, con atajos ya puestos.
-- **Barra superior:** tus escritorios (workspaces), la música sonando, el reloj, el volumen, la red, la batería y el botón de apagar.
-- **Lanzador (SUPER + D):** abrir apps, cambiar el fondo o usar el portapapeles.
-- **Notificaciones** con botón de No Molestar.
-- **Terminal** (Kitty) y **shell** (Fish) configuradas.
-- **Colores automáticos:** la paleta se genera desde tu wallpaper y cambia cuando lo cambias.
-- **Pantalla de bloqueo** y **menú de apagado**.
+<div align="center">
+
+**Square**
+
+<img src="Screenshots/waybar-square.jpeg" alt="Barra del tema Square" width="900">
+
+**Modern**
+
+<img src="Screenshots/waybar-modern.jpeg" alt="Barra del tema Modern" width="900">
+
+</div>
+
+| Square | Modern |
+| :---: | :---: |
+| <img src="Screenshots/rofi-square.jpeg" alt="Lanzador Square" width="330"> | <img src="Screenshots/rofi-modern.jpeg" alt="Lanzador Modern" width="330"> |
 
 ---
 
-## Antes de empezar
+## Qué incluye
 
-- Arch Linux (o una derivada como EndeavourOS, CachyOS o Manjaro) **o** Artix Linux con OpenRC.
-- Conexión a internet y tu contraseña de `sudo`.
-- No hace falta instalar nada a mano: el instalador se encarga de todo.
+- **Compositor:** Sway (ligero) o Hyprland (animaciones y desenfoque), a elegir al instalar.
+- **Barra (Waybar):** workspaces, MPRIS, reloj, volumen, red con SSID, batería, Info y apagado.
+- **Lanzador (Rofi):** apps, wallpapers, portapapeles y selector de tema en pestañas.
+- **Notificaciones (Mako)** con modo No Molestar.
+- **Kitty** y **Fish** configurados, **cliphist**, **grim/slurp**, **hyprlock**, **wlogout**.
+- **Colores dinámicos (Matugen):** la paleta se extrae del fondo de pantalla y se aplica a
+  barra, terminal, lanzador, notificaciones y apps GTK.
 
 ---
 
-## Instalar
+## Requisitos
+
+- Arch Linux (o derivada: EndeavourOS, CachyOS, Manjaro, Garuda) o Artix Linux con OpenRC.
+- Conexión a internet y acceso a `sudo`.
+- Nada más: el instalador resuelve paquetes, servicios y dependencias.
+
+---
+
+## Instalación
 
 ```bash
 git clone https://github.com/random57619858-user/Totsso-Dotfiles
@@ -42,151 +58,152 @@ cd Totsso-Dotfiles
 ./install.sh
 ```
 
-El instalador te irá preguntando. Si prefieres no responder nada:
+Opciones no interactivas:
 
 ```bash
-./install.sh --sway             # instalar Sway directamente
-./install.sh --hyprland         # instalar Hyprland directamente
-./install.sh --theme square     # empezar con el tema Square (por defecto es Modern)
-./install.sh --yes              # decir "sí" a todo con las opciones recomendadas
-./install.sh --help             # ver todas las opciones
+./install.sh --sway             # sesión Sway
+./install.sh --hyprland         # sesión Hyprland
+./install.sh --theme square     # tema inicial (por defecto: modern)
+./install.sh --yes              # desatendido, opciones recomendadas
+./install.sh --help             # ayuda
 ```
 
 ---
 
-## Sway o Hyprland: ¿cuál elijo?
+## Sway o Hyprland
 
-Los dos hacen lo mismo (dibujar las ventanas) y comparten toda la configuración visual.
-Solo cambia el programa que las gestiona:
+Comparten toda la configuración visual; solo cambia el compositor que gestiona las ventanas.
 
 | | Sway | Hyprland |
 | :--- | :--- | :--- |
-| Recomendado para | Artix / OpenRC | Arch / systemd |
-| Estilo | sencillo y ligero | animaciones y desenfoque |
+| Encaja mejor con | Artix / OpenRC | Arch / systemd |
+| Estilo | minimalista | animaciones y blur |
+| Fondos | `swaybg` | `hyprpaper` |
 
-El instalador mira tu sistema y te sugiere el que mejor encaja, pero puedes elegir el otro.
-(En corto: Artix suele usar OpenRC y Arch usa systemd; no necesitas saber más.)
+El instalador detecta el sistema y sugiere el que corresponde, pero puedes elegir el otro.
 
-**¿Y si me arrepiento?** Puedes ejecutar el instalador otra vez y añadir el otro sin perder
-nada: conviven los dos y eliges con cuál entrar al iniciar sesión. Solo tienes que volver a
-lanzar `./install.sh` y escoger el otro.
+Los dos pueden convivir: si ejecutas el instalador de nuevo y eliges el otro compositor,
+se añade sin borrar el primero y cada sesión aparece en el gestor de inicio.
 
 ---
 
-## Los temas
+## Temas
 
-Un tema cambia el aspecto de la barra, el lanzador, las notificaciones y las ventanas.
-Los colores no cambian: esos siguen saliendo de tu wallpaper.
+Un tema cambia la forma de la barra, el lanzador, las notificaciones y las ventanas.
+Los colores no forman parte del tema: siempre vienen del wallpaper.
 
-| Tema | Cómo se ve |
+| Tema | Estilo |
 | :--- | :--- |
-| **Modern** | Bordes redondeados, barra con "píldoras" separadas, animaciones y desenfoque. |
+| **Modern** | Esquinas redondeadas, módulos tipo píldora, animaciones y blur. |
 | **Square** | Todo recto, barra sólida de una pieza y sin adornos. |
 
 ### Cambiar de tema
 
-- Con el teclado: **SUPER + T** y eliges en la lista.
-- Desde una terminal:
+- **SUPER + T** y eliges en la lista.
+- Desde terminal:
 
 ```bash
 ~/.config/totsso/scripts/themes.sh set square
 ~/.config/totsso/scripts/themes.sh next
 ```
 
-El cambio es inmediato: la barra se reinicia sola y todo queda guardado para la próxima vez.
+El cambio es inmediato: Waybar se reinicia y el tema queda guardado para el próximo inicio.
 
-### Crear tu propio tema
-
-1. Copia una carpeta de tema:
+### Crear un tema
 
 ```bash
 cp -r ~/.config/totsso/themes/modern ~/.config/totsso/themes/mi-tema
 ```
 
-2. Cambia lo que quieras dentro (por ejemplo la barra o el lanzador) y edita `meta.conf`
-   para ponerle nombre, descripción e icono.
-3. Actívalo con `themes.sh set mi-tema`. Aparecerá en la lista de Rofi automáticamente.
+Edita lo que quieras dentro de la carpeta y ajusta `meta.conf` (nombre, descripción e icono).
+Después: `themes.sh set mi-tema`. Aparece solo en el selector.
 
 ---
 
-## Atajos más usados
+## Atajos
 
-La tecla **SUPER** es la tecla Windows (o ⌘ en un teclado de Mac).
+`SUPER` es la tecla Windows/⌘.
 
-| Atajo | Qué hace |
+| Atajo | Acción |
 | :--- | :--- |
-| `SUPER + Q` | Abrir la terminal |
-| `SUPER + D` | Lanzador (apps / fondos / portapapeles, temas,  con `←` `→` cambias de apartado) |
-| `SUPER + C` | Cerrar la ventana actual |
-| `SUPER + M` | Play / pausa de lo que se este reproduciendo |
-| `SUPER + L` | Bloquear la pantalla |
+| `SUPER + Q` | Terminal |
+| `SUPER + D` | Lanzador (apps / wallpapers / portapapeles, `←` `→` cambia de pestaña) |
+| `SUPER + W` | Selector de wallpaper |
+| `SUPER + T` | Selector de tema |
+| `SUPER + A` | Portapapeles |
+| `SUPER + C` | Cerrar ventana |
+| `SUPER + V` | Alternar ventana flotante |
+| `SUPER + M` | Play / pausa |
+| `SUPER + R` | Recargar la configuración |
+| `SUPER + L` | Bloquear pantalla |
 | `SUPER + SHIFT + X` / `SUPER + SHIFT + E` | Menú de apagado |
-| `SUPER + 1...0` | Ir a un workspace |
-| `SUPER + SHIFT + 1...0` | Mover la ventana a otro workspace |
-| `SUPER + flechas` | Cambiar de ventana (`SHIFT` para moverla) |
-| `SUPER + Print` | Captura de pantalla al portapapeles |
+| `SUPER + 1...0` | Ir al workspace |
+| `SUPER + SHIFT + 1...0` | Mover ventana al workspace |
+| `SUPER + flechas` | Enfocar ventana (`SHIFT` para moverla) |
+| `SUPER + Print` | Captura al portapapeles |
 
-En Hyprland, además: `SUPER` + arrastrar mueve la ventana, `SUPER` + clic derecho + arrastrar
-la redimensiona y `SUPER` + rueda cambia de workspace.
+En Hyprland: `SUPER` + arrastrar mueve la ventana, `SUPER` + clic derecho + arrastrar la
+redimensiona y `SUPER` + rueda cambia de workspace.
 
 ---
 
-## Qué revisa el instalador
+## Qué comprueba el instalador
 
-Antes de tocar nada comprueba que tu equipo pueda con ello y te avisa si algo falta:
+Antes de escribir nada revisa el equipo y avisa de lo que falta:
 
-- Que no lo estés ejecutando como root y que exista `sudo`.
-- Qué distribución y qué sistema de inicio tienes (systemd u OpenRC).
-- Que la sesión y los permisos estén bien (los fallos típicos de Wayland en Artix).
-- Que la tarjeta gráfica tenga sus drivers y que exista el portal y el agente de permisos.
-- Que haya internet y espacio en disco, y que `pacman` no esté bloqueado.
-- Si ya tienes configuraciones, te ofrece guardarlas en `backup/<fecha>/` antes de continuar.
+- Que no se ejecute como root y que exista `sudo`.
+- Distribución (familia Arch) y sistema de inicio (systemd u OpenRC).
+- Sesión y asientos: `loginctl`, `XDG_RUNTIME_DIR`, `elogind` y `pam_elogind` en Artix.
+- Gráficos: nodo DRM, `mesa` y el driver Vulkan/VA-API según la GPU; en NVIDIA revisa
+  `nvidia_drm.modeset=1` y avisa en lugar de instalar el módulo.
+- Portal (`xdg-desktop-portal-hyprland` o `-wlr`) y un agente de polkit disponible.
+- Internet, espacio libre y bloqueo de `pacman`.
+- Configuraciones existentes en `~/.config`, con respaldo opcional en `backup/<fecha>/`.
 
-Si algún paquete falla, lo reintenta uno por uno y te dice cuál no existe.
-Al final muestra un resumen con lo instalado y las cosas que tienes que revisar tú.
+Si la instalación en lote falla, reintenta paquete por paquete e informa cuál no existe.
+Al terminar muestra un resumen con compositor, init, tema, portal, polkit y notas pendientes.
 
 ---
 
 ## Apps opcionales
 
-Al final del instalador puedes elegir (o saltarte) apps como navegador, Discord, reproductor
-de música, ofimática o editor. Se instalan desde el AUR, el repositorio de la comunidad.
+Al final puedes elegir apps del AUR (navegador, Discord, música, ofimática, editor) o saltarte
+el paso. Se instalan con el helper disponible: `trizen`, `yay` o `paru`.
 
 ---
 
-## Dónde está cada cosa
+## Estructura
 
 ```text
 Totsso-Dotfiles/
-├── install.sh          # el instalador
-├── scripts/            # lo que usa el instalador por dentro
-├── sway/               # configuración de la sesión Sway
-├── hypr/               # configuración de la sesión Hyprland
-├── totsso/             # scripts propios y los temas
-│   ├── scripts/        # atajos internos y themes.sh
+├── install.sh          # instalador
+├── scripts/            # lógica del instalador (detección, checks, paquetes, despliegue)
+├── sway/               # sesión Sway
+├── hypr/               # sesión Hyprland
+├── totsso/             # ~/.config/totsso: scripts de sesión y temas
+│   ├── scripts/        # themes.sh y utilidades
 │   └── themes/         # modern/ y square/
 ├── waybar/ rofi/       # barra y lanzador
-├── matugen/            # de aquí salen los colores del wallpaper
-├── fastfetch/          # el logo que sale en la terminal
+├── matugen/            # generación de la paleta desde el wallpaper
+├── fastfetch/          # logo de la terminal
+├── wlogout/            # menú de apagado
+├── Screenshots/        # capturas para el README
 └── wallpapers/         # fondos incluidos
 ```
 
-Al instalar, todo acaba en `~/.config`, así que puedes editar los archivos ahí directamente.
-Los archivos acabados en `.template` son plantillas: se rellenan solas al instalar, no las copies a mano.
+Todo se despliega en `~/.config`. Los archivos `*.template` se renderizan al instalar:
+no hay que copiarlos a mano.
 
 ---
 
-## Si algo sale mal
+## Respaldos y log
 
-- Cada vez que el instalador reemplaza una configuración tuya, antes la guarda en
-  `backup/<fecha-hora>/`. Así puedes volver atrás copiando esa carpeta.
-- Todo lo que pasa queda escrito en `install.log`. Si algo falla, ahí aparece el error exacto.
+Antes de reemplazar una configuración, el instalador ofrece guardarla en
+`backup/<fecha-hora>/<app>/`. Cada ejecución mantiene su propio respaldo.
+
+Todo el proceso queda en `install.log`, con la línea exacta del error si algo falla.
 
 ---
-
-## Créditos
-
-Este repositorio es la fusion de los antiguos Totsso-Sway-Dotfiles y Totsso-Hypr-Dotfiles, pronto esos repositorios seran eliminados y solo me enfocare en este
 
 <div align="center">
   <i>No es el mejor dotfile del mundo pero espero que te guste :)</i>

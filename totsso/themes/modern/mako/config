@@ -1,4 +1,4 @@
-include=colors.conf
+include=~/.config/mako/colors.conf
 
 default-timeout=5000
 ignore-timeout=1

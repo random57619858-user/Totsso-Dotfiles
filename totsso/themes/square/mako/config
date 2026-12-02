@@ -1,4 +1,4 @@
-include=colors.conf
+include=~/.config/mako/colors.conf
 
 default-timeout=5000
 ignore-timeout=1
@@ -15,7 +15,7 @@ font=JetBrainsMono Nerd Font 10
 icons=1
 max-icon-size=42
 
-format=<b>%s</b>\n<span size="smaller" alpha="75%">%b</span>
+format=<b>%s</b>\n<span size="smaller" alpha="0.75">%b</span>
 
 [mode=do-not-disturb]
 invisible=1
