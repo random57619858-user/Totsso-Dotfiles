@@ -41,6 +41,8 @@ con paleta generada desde el wallpaper y tres estilos visuales: **Modern**, **Sq
 - **Lanzador (Rofi):** apps, wallpapers, portapapeles y selector de tema en pestañas.
 - **Notificaciones (Mako)** con modo No Molestar.
 - **Kitty** y **Fish** configurados, **cliphist**, **grim/slurp**, **hyprlock**, **wlogout**.
+- **Fuentes:** JetBrainsMono Nerd Font para texto y números, y Font Awesome para los
+  iconos de la barra; el instalador las añade siempre, en todos los temas.
 - **Colores dinámicos (Matugen):** la paleta se extrae del fondo de pantalla y se aplica a
   barra, terminal, lanzador, notificaciones y apps GTK.
 
@@ -101,7 +103,7 @@ Los colores no forman parte del tema: siempre vienen del wallpaper.
 | :--- | :--- |
 | **Modern** | Esquinas redondeadas, módulos tipo píldora, animaciones y blur. |
 | **Square** | Todo recto, barra sólida de una pieza y sin adornos. |
-| **Classic** | Barra de tareas abajo, al estilo de Windows 11: los workspaces al extremo izquierdo, las apps abiertas centradas (`wlr/taskbar`) con su línea de activa, y a la derecha red (con el SSID), volumen y batería (con su porcentaje), el reproductor (`mpris`), No Molestar y apagado, cada uno con su color del tema. Reserva su espacio, así que las ventanas no se meten debajo. Su Rofi imita el menú de inicio: panel abajo con buscador y lista de apps. |
+| **Classic** | Barra de tareas abajo, al estilo de Windows 11: los workspaces al extremo izquierdo con el reproductor (`mpris`) justo al lado, las apps abiertas centradas (`wlr/taskbar`) con su línea de activa, y a la derecha red (con el SSID), volumen y batería (con su porcentaje), No Molestar y apagado, cada uno con su color del tema. Reserva su espacio, así que las ventanas no se meten debajo. Su Rofi imita el menú de inicio: panel abajo con buscador y lista de apps. |
 
 ### Cambiar de tema
 

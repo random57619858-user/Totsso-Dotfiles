@@ -43,13 +43,13 @@
         "tooltip": false
     },
     "cpu": {
-        "format": " {usage}%",
+        "format": "<span font_family='Font Awesome 6 Free' weight='bold'></span> {usage}%",
         "interval": 2,
         "tooltip": true,
         "tooltip-format": "Load: {load}\nFrequency: {min_frequency} - {max_frequency} GHz\nAverage: {avg_frequency} GHz"
     },
     "memory": {
-        "format": " {percentage}%",
+        "format": "<span font_family='Font Awesome 6 Free' weight='bold'></span> {percentage}%",
         "interval": 5,
         "tooltip": true,
         "tooltip-format": "Used: {used:0.1f} GiB / {total:0.1f} GiB\nAvailable: {avail:0.1f} GiB"
@@ -62,8 +62,8 @@
         "tooltip": true
     },
     "mpris": {
-        "format": " {artist} - {title}",
-        "format-paused": " {artist} - {title}",
+        "format": "<span font_family='Font Awesome 6 Free' weight='bold'></span> {artist} - {title}",
+        "format-paused": "<span font_family='Font Awesome 6 Free' weight='bold'></span> {artist} - {title}",
         "max-length": 34,
         "tooltip": true,
         "tooltip-format": "{player}\n{title}\n{artist} — {album}\n{length}",
@@ -73,7 +73,7 @@
         "on-scroll-down": "playerctl previous"
     },
     "clock": {
-        "format": " {:%H:%M  •  %d/%m}",
+        "format": "<span font_family='Font Awesome 6 Free' weight='bold'></span> {:%H:%M  •  %d/%m}",
         "tooltip": true,
         "tooltip-format": "<tt>{calendar}</tt>",
         "calendar": {
@@ -87,8 +87,8 @@
         }
     },
     "pulseaudio": {
-        "format": "{icon} {volume}%",
-        "format-muted": " 0%",
+        "format": "<span font_family='Font Awesome 6 Free' weight='bold'>{icon}</span> {volume}%",
+        "format-muted": "<span font_family='Font Awesome 6 Free' weight='bold'></span> 0%",
         "format-icons": {
             "default": [
                 "",
@@ -114,8 +114,8 @@
             "warning": 30,
             "critical": 15
         },
-        "format": "{icon} {capacity}%",
-        "format-charging": " {capacity}%",
+        "format": "<span font_family='Font Awesome 6 Free' weight='bold'>{icon}</span> {capacity}%",
+        "format-charging": "<span font_family='Font Awesome 6 Free' weight='bold'></span> {capacity}%",
         "format-icons": [
             "",
             "",
@@ -145,7 +145,7 @@
         "signal": 8
     },
     "custom/power": {
-        "format": "",
+        "format": "<span font_family='Font Awesome 6 Free' weight='bold'></span>",
         "tooltip": false,
         "on-click": "~/.config/totsso/scripts/totsso-power.sh"
     }

@@ -3,7 +3,7 @@
 * {
     border: none;
     border-radius: 0;
-    font-family: "Font Awesome 6 Free", "JetBrainsMono Nerd Font", "Symbols Nerd Font", sans-serif;
+    font-family: "JetBrainsMono Nerd Font", "Font Awesome 6 Free", "Symbols Nerd Font", sans-serif;
     font-size: 11px;
     font-weight: 600;
     min-height: 0;
@@ -37,22 +37,34 @@ tooltip label {
 }
 
 #workspaces button {
-    padding: 0 8px;
+    padding: 0 9px;
     margin: 4px 1px;
     background: transparent;
     border-radius: 4px;
-    color: @fg_dim;
+    color: @fg;
     font-size: 11px;
 }
 
+#workspaces button:hover {
+    background: transparent;
+    box-shadow: none;
+    text-shadow: none;
+}
+
 #workspaces button.empty {
-    color: alpha(@fg_dim, 0.55);
+    color: @fg_dim;
 }
 
 #workspaces button.active,
 #workspaces button.focused {
-    background: alpha(@primary, 0.18);
-    color: @primary;
+    background: @primary;
+    color: @bg;
+    font-weight: bold;
+}
+
+#workspaces button.active:hover,
+#workspaces button.focused:hover {
+    background: @primary;
 }
 
 #workspaces button.urgent {
@@ -70,6 +82,11 @@ tooltip label {
     margin: 3px 2px;
     background: transparent;
     border-radius: 4px;
+}
+
+#taskbar button:hover {
+    background: transparent;
+    box-shadow: none;
 }
 
 #taskbar button.active {

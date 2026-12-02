@@ -55,7 +55,7 @@ signal="${signal:-0}"
 if [ -n "$ssid" ]; then
     printf '%s\n' "$ssid" > "$cache" 2>/dev/null
     ip=$(ip -4 -o addr show scope global 2>/dev/null | awk '{ print $4 }' | cut -d/ -f1 | head -n1)
-    icon="$(wifi_icon "$signal")"
+    icon="<span font_family='Font Awesome 6 Free' weight='bold'>$(wifi_icon "$signal")</span>"
     if [ "$mode" = "icon" ]; then
         text="$icon"
     else
@@ -69,17 +69,17 @@ fi
 ip=$(ip -4 -o addr show scope global 2>/dev/null | awk '{ print $4 }' | cut -d/ -f1 | head -n1)
 if [ -n "$ip" ]; then
     if [ "$mode" = "icon" ]; then
-        text=""
+        text="<span font_family='Font Awesome 6 Free' weight='bold'></span>"
     else
-        text=" $ip"
+        text="<span font_family='Font Awesome 6 Free' weight='bold'></span> $ip"
     fi
     printf '{"text": "%s", "class": "ethernet", "tooltip": "Ethernet\\n%s"}\n' "$text" "$ip"
     exit 0
 fi
 
 if [ "$mode" = "icon" ]; then
-    text=""
+    text="<span font_family='Font Awesome 6 Free' weight='bold'></span>"
 else
-    text=" No network"
+    text="<span font_family='Font Awesome 6 Free' weight='bold'></span> No network"
 fi
 printf '{"text": "%s", "class": "disconnected", "tooltip": "No connection"}\n' "$text"

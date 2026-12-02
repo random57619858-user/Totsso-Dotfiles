@@ -23,8 +23,11 @@ class="normal"
 [ "$temp" -ge 72 ] && class="warm"
 [ "$temp" -ge 85 ] && class="hot"
 
+SPAN="<span font_family='Font Awesome 6 Free' weight='bold'>"
+END="</span>"
+
 if [ "${1:-}" = "stack" ]; then
-    printf '{"text": "\\n%s°C", "class": "%s", "tooltip": "CPU %s°C"}\n' "$temp" "$class" "$temp"
+    printf '{"text": "%s%s\\n%s°C", "class": "%s", "tooltip": "CPU %s°C"}\n' "$SPAN" "$END" "$temp" "$class" "$temp"
 else
     printf '{"text": "%s°C", "class": "%s", "tooltip": "CPU %s°C"}\n' "$temp" "$class" "$temp"
 fi

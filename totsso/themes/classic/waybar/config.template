@@ -5,7 +5,8 @@
     "margin": 0,
     "exclusive": true,
     "modules-left": [
-        "{{WORKSPACES}}"
+        "{{WORKSPACES}}",
+        "mpris"
     ],
     "modules-center": [
         "wlr/taskbar"
@@ -14,7 +15,6 @@
         "custom/network",
         "pulseaudio",
         "battery",
-        "mpris",
         "custom/dnd",
         "custom/power"
     ],
@@ -33,8 +33,8 @@
         "all-outputs": true
     },
     "mpris": {
-        "format": " {title}",
-        "format-paused": " {title}",
+        "format": "<span font_family='Font Awesome 6 Free' weight='bold'></span> {title}",
+        "format-paused": "<span font_family='Font Awesome 6 Free' weight='bold'></span> {title}",
         "max-length": 20,
         "tooltip": true,
         "tooltip-format": "{player}\n{title}\n{artist} — {album}\n{length}",
@@ -51,8 +51,8 @@
         "tooltip": true
     },
     "pulseaudio": {
-        "format": "{icon} {volume}%",
-        "format-muted": " 0%",
+        "format": "<span font_family='Font Awesome 6 Free' weight='bold'>{icon}</span> {volume}%",
+        "format-muted": "<span font_family='Font Awesome 6 Free' weight='bold'></span> 0%",
         "format-icons": {
             "default": [
                 "",
@@ -71,8 +71,8 @@
             "warning": 30,
             "critical": 15
         },
-        "format": "{icon} {capacity}%",
-        "format-charging": " {capacity}%",
+        "format": "<span font_family='Font Awesome 6 Free' weight='bold'>{icon}</span> {capacity}%",
+        "format-charging": "<span font_family='Font Awesome 6 Free' weight='bold'></span> {capacity}%",
         "format-icons": [
             "",
             "",
@@ -95,7 +95,7 @@
         "signal": 8
     },
     "custom/power": {
-        "format": "",
+        "format": "<span font_family='Font Awesome 6 Free' weight='bold'></span>",
         "tooltip": false,
         "on-click": "~/.config/totsso/scripts/totsso-power.sh"
     }
