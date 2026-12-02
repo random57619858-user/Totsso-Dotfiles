@@ -9,16 +9,16 @@
     "on-sigusr1": "show",
     "on-sigusr2": "hide",
     "modules-left": [
-        "wlr/taskbar",
         "{{WORKSPACES}}",
         "mpris"
     ],
+    "modules-center": [
+        "wlr/taskbar"
+    ],
     "modules-right": [
-        "network",
+        "custom/network",
         "pulseaudio",
-        "battery",
-        "clock",
-        "group/session"
+        "battery"
     ],
     "wlr/taskbar": {
         "format": "{icon}",
@@ -47,8 +47,8 @@
         "on-scroll-down": "playerctl previous"
     },
     "pulseaudio": {
-        "format": "{icon}",
-        "format-muted": "󰝟",
+        "format": "{icon} {volume}%",
+        "format-muted": "󰝟 0%",
         "format-icons": {
             "default": [
                 "󰕿",
@@ -62,22 +62,12 @@
         "on-scroll-up": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+",
         "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
     },
-    "network": {
-        "format-wifi": "{icon}",
-        "format-ethernet": "󰈀",
-        "format-linked": "󰈀",
-        "format-disconnected": "󰤭",
-        "format-icons": [
-            "󰤯",
-            "󰤟",
-            "󰤢",
-            "󰤥",
-            "󰤨"
-        ],
-        "tooltip": true,
-        "tooltip-format-wifi": "{essid}\n{ipaddr}\nSeñal: {signalStrength}%",
-        "tooltip-format-ethernet": "Ethernet\n{ipaddr}",
-        "tooltip-format-disconnected": "Sin conexión"
+    "custom/network": {
+        "exec": "~/.config/waybar/net.sh",
+        "interval": 5,
+        "return-type": "json",
+        "format": "{}",
+        "tooltip": true
     },
     "battery": {
         "states": {
@@ -97,40 +87,5 @@
         ],
         "tooltip": true,
         "tooltip-format": "{timeTo}\n{capacity}% · {power}W"
-    },
-    "group/session": {
-        "orientation": "horizontal",
-        "modules": [
-            "custom/dnd",
-            "custom/power"
-        ]
-    },
-    "custom/dnd": {
-        "exec": "~/.config/waybar/dnd.sh status",
-        "interval": 2,
-        "return-type": "json",
-        "format": "{}",
-        "tooltip": true,
-        "on-click": "~/.config/waybar/dnd.sh toggle; pkill -RTMIN+8 waybar",
-        "signal": 8
-    },
-    "custom/power": {
-        "format": "󰐥",
-        "tooltip": false,
-        "on-click": "~/.config/totsso/scripts/totsso-power.sh"
-    },
-    "clock": {
-        "format": "{:%H:%M}",
-        "tooltip": true,
-        "tooltip-format": "<tt>{calendar}</tt>",
-        "calendar": {
-            "mode": "month",
-            "mode-mon-col": 3,
-            "weeks-pos": "right",
-            "on-scroll": 1,
-            "format": {
-                "today": "<b><u>{}</u></b>"
-            }
-        }
     }
 }

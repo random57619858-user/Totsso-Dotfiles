@@ -1,6 +1,7 @@
 #!/bin/bash
 
 mode="${1:-full}"
+cache="${XDG_CACHE_HOME:-$HOME/.cache}/totsso-network"
 
 wifi_icon() {
     local signal="${1:-0}"
@@ -15,17 +16,44 @@ wifi_icon() {
     fi
 }
 
+wireless_signal() {
+    [ -r /proc/net/wireless ] || return 1
+    awk '/:/ {
+        quality = $3
+        gsub(/\./, "", quality)
+        if (quality !~ /^[0-9]+$/) exit 1
+        percent = int(quality * 100 / 70)
+        if (percent > 100) percent = 100
+        print percent
+        exit
+    }' /proc/net/wireless
+}
+
 ssid=""
 signal=""
 
-if command -v nmcli >/dev/null 2>&1; then
-    ssid=$(nmcli -t -f ACTIVE,SSID dev wifi 2>/dev/null | awk -F: '$1 == "yes" { print $2; exit }')
-    signal=$(nmcli -t -f ACTIVE,SIGNAL dev wifi 2>/dev/null | awk -F: '$1 == "yes" { print $2; exit }')
+if command -v iw >/dev/null 2>&1; then
+    ssid=$(timeout 1 iw dev 2>/dev/null | awk '/ssid / { sub(/^.*ssid /, ""); print; exit }')
 fi
 
-[ -z "$ssid" ] && ssid=$(iwgetid -r 2>/dev/null)
+if [ -z "$ssid" ] && command -v nmcli >/dev/null 2>&1; then
+    ssid=$(timeout 2 nmcli -t -f ACTIVE,SSID dev wifi 2>/dev/null | awk -F: '$1 == "yes" { print $2; exit }')
+fi
+
+if [ -z "$ssid" ] && command -v iwgetid >/dev/null 2>&1; then
+    ssid=$(timeout 1 iwgetid -r 2>/dev/null)
+fi
+
+[ -n "$ssid" ] || ssid=$(head -n1 "$cache" 2>/dev/null)
+
+signal="$(wireless_signal 2>/dev/null)"
+if [ -z "$signal" ] && command -v nmcli >/dev/null 2>&1; then
+    signal=$(timeout 2 nmcli -t -f ACTIVE,SIGNAL dev wifi 2>/dev/null | awk -F: '$1 == "yes" { print $2; exit }')
+fi
+signal="${signal:-0}"
 
 if [ -n "$ssid" ]; then
+    printf '%s\n' "$ssid" > "$cache" 2>/dev/null
     ip=$(ip -4 -o addr show scope global 2>/dev/null | awk '{ print $4 }' | cut -d/ -f1 | head -n1)
     icon="$(wifi_icon "$signal")"
     if [ "$mode" = "icon" ]; then
@@ -33,8 +61,8 @@ if [ -n "$ssid" ]; then
     else
         text="$icon $ssid"
     fi
-    printf '{"text": "%s", "class": "wifi", "tooltip": "%s\\n%s\\nSignal: %s%%"}\n' \
-        "$text" "$ssid" "${ip:-no IP}" "${signal:-0}"
+    printf '{"text": "%s", "class": "wifi", "tooltip": "%s\\n%s\\nSeñal: %s%%"}\n' \
+        "$text" "$ssid" "${ip:-no IP}" "$signal"
     exit 0
 fi
 

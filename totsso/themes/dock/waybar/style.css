@@ -140,10 +140,8 @@ tooltip label {
 }
 
 #pulseaudio,
-#network,
-#battery,
-#custom-dnd,
-#custom-power {
+#custom-network,
+#battery {
     padding: 0 9px;
     margin: 0 1px;
     background: transparent;
@@ -158,10 +156,8 @@ tooltip label {
 }
 
 #pulseaudio:hover,
-#network:hover,
-#battery:hover,
-#custom-dnd:hover,
-#custom-power:hover {
+#custom-network:hover,
+#battery:hover {
     background: @bg_high;
     color: @fg;
 }
@@ -170,8 +166,8 @@ tooltip label {
     color: @error;
 }
 
-#network.disconnected,
-#network.disabled {
+#custom-network.disconnected,
+#custom-network.disabled {
     color: @error;
 }
 
@@ -188,20 +184,6 @@ tooltip label {
     background: alpha(@error_ctr, 0.5);
 }
 
-#custom-dnd {
+#custom-network {
     color: @primary;
-}
-
-#custom-dnd.active {
-    color: @error;
-}
-
-#custom-power {
-    color: @error;
-}
-
-#clock {
-    padding: 0 10px;
-    color: @fg;
-    font-size: 13px;
 }
