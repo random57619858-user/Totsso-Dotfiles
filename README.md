@@ -4,7 +4,7 @@
 
 Configuración de escritorio para **Arch Linux** y **Artix Linux** con **Sway** o **Hyprland**.
 Un mismo entorno (barra, lanzador, notificaciones, terminal, atajos) sobre dos compositores,
-con paleta generada desde el wallpaper y dos estilos visuales: **Modern** y **Square**.
+con paleta generada desde el wallpaper y tres estilos visuales: **Modern**, **Square** y **Dock**.
 
 </div>
 
@@ -97,6 +97,7 @@ Los colores no forman parte del tema: siempre vienen del wallpaper.
 | :--- | :--- |
 | **Modern** | Esquinas redondeadas, módulos tipo píldora, animaciones y blur. |
 | **Square** | Todo recto, barra sólida de una pieza y sin adornos. |
+| **Dock** | Barra inferior ancha tipo dock, con iconos de las apps abiertas (`wlr/taskbar`). Se oculta sola cuando hay ventanas y vuelve al llevar el cursor al borde inferior. No reserva espacio: las ventanas pasan por debajo. |
 
 ### Cambiar de tema
 
@@ -109,6 +110,12 @@ Los colores no forman parte del tema: siempre vienen del wallpaper.
 ```
 
 El cambio es inmediato: Waybar se reinicia y el tema queda guardado para el próximo inicio.
+
+Con el tema **Dock**, el script `~/.config/totsso/scripts/totsso-dock.sh` se encarga de
+mostrarlo u ocultarlo: aparece cuando no hay ventanas abiertas o cuando el cursor llega al
+borde inferior, y desaparece cuando hay ventanas y el cursor está en otra zona.
+En Sway no se puede leer la posición del cursor, así que allí solo aparece al cerrar todas
+las ventanas.
 
 ### Crear un tema
 

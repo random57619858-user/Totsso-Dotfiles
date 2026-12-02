@@ -1,0 +1,150 @@
+{
+    "layer": "top",
+    "position": "bottom",
+    "height": 60,
+    "margin-bottom": 18,
+    "margin-left": 150,
+    "margin-right": 150,
+    "exclusive": false,
+    "blur": true,
+    "on-sigusr1": "show",
+    "on-sigusr2": "hide",
+    "modules-left": [
+        "wlr/taskbar"
+    ],
+    "modules-center": [
+        "{{WORKSPACES}}"
+    ],
+    "modules-right": [
+        "mpris",
+        "pulseaudio",
+        "network",
+        "battery",
+        "group/session",
+        "group/clock"
+    ],
+    "wlr/taskbar": {
+        "format": "{icon}",
+        "icon-size": 30,
+        "icon-theme": "Fluent-dark",
+        "tooltip": true,
+        "tooltip-format": "{title}",
+        "on-click": "activate",
+        "on-click-middle": "close",
+        "all-outputs": true
+    },
+    "{{WORKSPACES}}": {
+        "all-outputs": true,
+        "format": "{name}",
+        "tooltip": false
+    },
+    "mpris": {
+        "format": "󰎆 {title}",
+        "format-paused": "󰏤 {title}",
+        "max-length": 26,
+        "tooltip": true,
+        "tooltip-format": "{player}\n{title}\n{artist} — {album}\n{length}",
+        "tooltip-format-paused": "⏸ {title}\n{artist} — {album}\n{length}",
+        "on-click": "playerctl play-pause",
+        "on-scroll-up": "playerctl next",
+        "on-scroll-down": "playerctl previous"
+    },
+    "pulseaudio": {
+        "format": "{icon}",
+        "format-muted": "󰝟",
+        "format-icons": {
+            "default": [
+                "󰕿",
+                "󰖀",
+                "󰕾"
+            ]
+        },
+        "tooltip": true,
+        "tooltip-format": "Volumen: {volume}%",
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-scroll-up": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+    },
+    "network": {
+        "format-wifi": "{icon}",
+        "format-ethernet": "󰈀",
+        "format-linked": "󰈀",
+        "format-disconnected": "󰤭",
+        "format-icons": [
+            "󰤯",
+            "󰤟",
+            "󰤢",
+            "󰤥",
+            "󰤨"
+        ],
+        "tooltip": true,
+        "tooltip-format-wifi": "{essid}\n{ipaddr}\nSeñal: {signalStrength}%",
+        "tooltip-format-ethernet": "Ethernet\n{ipaddr}",
+        "tooltip-format-disconnected": "Sin conexión"
+    },
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon} {capacity}%",
+        "format-charging": "󰂄 {capacity}%",
+        "format-icons": [
+            "󰂎",
+            "󰁺",
+            "󰁼",
+            "󰁽",
+            "󰁿",
+            "󰂁",
+            "󰁹"
+        ],
+        "tooltip": true,
+        "tooltip-format": "{timeTo}\n{capacity}% · {power}W"
+    },
+    "group/session": {
+        "orientation": "horizontal",
+        "modules": [
+            "custom/dnd",
+            "custom/power"
+        ]
+    },
+    "custom/dnd": {
+        "exec": "~/.config/waybar/dnd.sh status",
+        "interval": 2,
+        "return-type": "json",
+        "format": "{}",
+        "tooltip": true,
+        "on-click": "~/.config/waybar/dnd.sh toggle; pkill -RTMIN+8 waybar",
+        "signal": 8
+    },
+    "custom/power": {
+        "format": "󰐥",
+        "tooltip": false,
+        "on-click": "~/.config/totsso/scripts/totsso-power.sh"
+    },
+    "group/clock": {
+        "orientation": "vertical",
+        "modules": [
+            "clock#time",
+            "clock#date"
+        ]
+    },
+    "clock#time": {
+        "format": "{:%H:%M}",
+        "tooltip": true,
+        "tooltip-format": "<tt>{calendar}</tt>",
+        "calendar": {
+            "mode": "month",
+            "mode-mon-col": 3,
+            "weeks-pos": "right",
+            "on-scroll": 1,
+            "format": {
+                "today": "<b><u>{}</u></b>"
+            }
+        }
+    },
+    "clock#date": {
+        "format": "{:%d/%m}",
+        "tooltip": false
+    }
+}
