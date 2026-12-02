@@ -47,6 +47,7 @@ con paleta generada desde el wallpaper y dos estilos visuales: **Modern** y **Sq
 - Arch Linux (o derivada: EndeavourOS, CachyOS, Manjaro, Garuda) o Artix Linux con OpenRC.
 - Conexión a internet y acceso a `sudo`.
 - Nada más: el instalador resuelve paquetes, servicios y dependencias.
+- Un dispositivo relativamente decente
 
 ---
 
@@ -127,19 +128,13 @@ Después: `themes.sh set mi-tema`. Aparece solo en el selector.
 | Atajo | Acción |
 | :--- | :--- |
 | `SUPER + Q` | Terminal |
-| `SUPER + D` | Lanzador (apps / wallpapers / portapapeles, `←` `→` cambia de pestaña) |
-| `SUPER + W` | Selector de wallpaper |
-| `SUPER + T` | Selector de tema |
-| `SUPER + A` | Portapapeles |
+| `SUPER + D` | Lanzador (apps / wallpapers / portapapeles, temas,  `←` `→` cambia de pestaña) |
 | `SUPER + C` | Cerrar ventana |
-| `SUPER + V` | Alternar ventana flotante |
 | `SUPER + M` | Play / pausa |
-| `SUPER + R` | Recargar la configuración |
 | `SUPER + L` | Bloquear pantalla |
-| `SUPER + SHIFT + X` / `SUPER + SHIFT + E` | Menú de apagado |
+| `SUPER + SHIFT + E` | Menú de apagado |
 | `SUPER + 1...0` | Ir al workspace |
 | `SUPER + SHIFT + 1...0` | Mover ventana al workspace |
-| `SUPER + flechas` | Enfocar ventana (`SHIFT` para moverla) |
 | `SUPER + Print` | Captura al portapapeles |
 
 En Hyprland: `SUPER` + arrastrar mueve la ventana, `SUPER` + clic derecho + arrastrar la
