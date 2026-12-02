@@ -1,6 +1,6 @@
 return {
-    rounding = 12,
-    rounding_power = 2.2,
+    rounding = 8,
+    rounding_power = 2,
     border_size = 2,
     gaps_in = 0,
     gaps_out = 8,
@@ -9,9 +9,9 @@ return {
     dim_inactive = true,
     dim_strength = 0.08,
     shadow = false,
-    shadow_range = 10,
+    shadow_range = 8,
     shadow_render_power = 3,
-    blur = true,
-    blur_size = 5,
-    blur_passes = 3,
+    blur = false,
+    blur_size = 2,
+    blur_passes = 1,
 }

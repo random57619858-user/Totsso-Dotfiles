@@ -1,0 +1,143 @@
+@import url("colors.css");
+
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    min-height: 0;
+    min-width: 0;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+window#waybar {
+    background: @bg_alt;
+    border-top: 1px solid alpha(@border, 0.55);
+    color: @fg;
+}
+
+/* Botón de inicio (cohete) */
+#custom-start {
+    padding: 0 12px;
+    margin: 3px 2px 3px 6px;
+    font-size: 18px;
+    border-radius: 4px;
+    background: transparent;
+    transition: background-color 120ms ease;
+}
+
+#custom-start:hover {
+    background: alpha(@primary, 0.18);
+}
+
+/* Apps abiertas, al estilo de la barra de tareas de Windows 11 */
+#taskbar {
+    padding: 0 4px;
+}
+
+#taskbar button {
+    padding: 4px 6px;
+    margin: 3px 2px;
+    background-color: transparent;
+    border-radius: 4px;
+    transition: background-color 120ms ease;
+}
+
+#taskbar button:hover {
+    background: alpha(@fg, 0.10);
+}
+
+#taskbar button.active {
+    background-color: alpha(@fg, 0.07);
+    background-image: linear-gradient(to right, transparent 0%, transparent 34%, @primary 34%, @primary 66%, transparent 66%);
+    background-size: 100% 2px;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+}
+
+#taskbar button.minimized {
+    opacity: 0.55;
+}
+
+#taskbar button.urgent {
+    background: alpha(@error, 0.22);
+}
+
+#taskbar.empty {
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+/* Reproductor a la izquierda, ocupando el hueco de los widgets */
+#mpris {
+    padding: 0 12px;
+    margin: 0;
+    color: @secondary;
+    font-size: 10.5px;
+}
+
+#mpris.playing {
+    color: @tertiary;
+}
+
+#mpris.paused {
+    color: @fg_dim;
+}
+
+#mpris.stopped {
+    padding: 0;
+    margin: 0;
+    font-size: 0;
+    min-width: 0;
+    opacity: 0;
+}
+
+/* Bandeja del sistema */
+#custom-network,
+#pulseaudio,
+#battery {
+    padding: 0 8px;
+    margin: 4px 1px;
+    background: transparent;
+    border-radius: 4px;
+    color: @fg_dim;
+    font-size: 15px;
+    transition: background-color 120ms ease, color 120ms ease;
+}
+
+#custom-network:hover,
+#pulseaudio:hover,
+#battery:hover {
+    background: alpha(@fg, 0.10);
+    color: @fg;
+}
+
+#pulseaudio.muted {
+    color: @error;
+}
+
+#custom-network.disconnected,
+#custom-network.disabled {
+    color: @error;
+}
+
+#battery.charging {
+    color: @primary;
+}
+
+#battery.warning,
+#battery.critical {
+    color: @error;
+}
+
+/* Reloj con fecha, pegado al borde derecho */
+#custom-clock {
+    padding: 0 14px 0 8px;
+    margin: 0;
+    color: @fg;
+    font-size: 10px;
+}

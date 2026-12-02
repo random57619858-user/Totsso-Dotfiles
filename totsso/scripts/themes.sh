@@ -89,17 +89,6 @@ refresh_palette() {
     "$matugen" image "$wall" --source-color-index 0 --type scheme-tonal-spot --mode "$mode" >/dev/null 2>&1 || true
 }
 
-dock_watcher_stop() {
-    pkill -f "$CONFIG_DIR/totsso/scripts/totsso-dock.sh" 2>/dev/null || true
-}
-
-dock_watcher_start() {
-    local script="$CONFIG_DIR/totsso/scripts/totsso-dock.sh"
-    [ -x "$script" ] || return 0
-    pgrep -f "$script" >/dev/null 2>&1 && return 0
-    setsid "$script" >/dev/null 2>&1 </dev/null &
-}
-
 reload_clients() {
     if pgrep -x waybar >/dev/null 2>&1; then
         pkill -x waybar 2>/dev/null || true
@@ -161,17 +150,9 @@ apply_theme() {
         "$CONFIG_DIR/totsso/scripts/totsso-theme-mode.sh" >/dev/null 2>&1 || true
     fi
 
-    if [ "$(theme_field "$src" autohide)" != "1" ]; then
-        dock_watcher_stop
-    fi
-
     if [ "$quiet" != "--no-reload" ]; then
         reload_clients
         totsso_notify -u low -a "Theme" "$(theme_field "$src" name) is now active." "$(theme_field "$src" description)"
-    fi
-
-    if [ "$(theme_field "$src" autohide)" = "1" ]; then
-        dock_watcher_start
     fi
 
     return 0

@@ -42,13 +42,6 @@ start_clipboard_watchers() {
     return 0
 }
 
-start_dock_watcher() {
-    [ -x "$SCRIPTS_DIR/totsso-dock.sh" ] || return 0
-    pgrep -f "$SCRIPTS_DIR/totsso-dock.sh" >/dev/null 2>&1 && return 0
-    setsid "$SCRIPTS_DIR/totsso-dock.sh" >/dev/null 2>&1 </dev/null &
-    return 0
-}
-
 start_polkit_agent() {
     [ -x "$SCRIPTS_DIR/totsso-polkit.sh" ] || return 0
     pgrep -f "polkit.*authentication-agent|hyprpolkitagent" >/dev/null 2>&1 && return 0
@@ -58,7 +51,6 @@ start_polkit_agent() {
 
 export_activation_env
 launch waybar waybar
-start_dock_watcher
 launch mako mako
 [ "$COMPOSITOR" = "hyprland" ] && launch hyprpaper hyprpaper
 start_polkit_agent

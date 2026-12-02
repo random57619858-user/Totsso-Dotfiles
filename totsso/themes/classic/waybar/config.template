@@ -1,50 +1,51 @@
 {
     "layer": "top",
     "position": "bottom",
-    "height": 72,
-    "margin-bottom": 12,
-    "margin-left": 150,
-    "margin-right": 150,
-    "exclusive": false,
-    "start_hidden": true,
-    "on-sigusr1": "show",
-    "on-sigusr2": "hide",
+    "height": 46,
+    "margin": 0,
+    "exclusive": true,
     "modules-left": [
-        "{{WORKSPACES}}",
-        "mpris"
-    ],
-    "modules-center": [
+        "mpris",
+        "custom/start",
         "wlr/taskbar"
     ],
     "modules-right": [
         "custom/network",
         "pulseaudio",
-        "battery"
+        "battery",
+        "custom/clock"
     ],
+    "custom/start": {
+        "format": "🚀",
+        "tooltip": false,
+        "on-click": "sh -c '$HOME/.config/rofi/launcher.sh'"
+    },
     "wlr/taskbar": {
         "format": "{icon}",
-        "icon-size": 44,
+        "icon-size": 26,
         "tooltip": true,
         "tooltip-format": "{title}",
         "on-click": "activate",
         "on-click-middle": "close",
         "all-outputs": true
     },
-    "{{WORKSPACES}}": {
-        "all-outputs": true,
-        "format": "{name}",
-        "tooltip": false
-    },
     "mpris": {
         "format": "󰎆 {title}",
         "format-paused": "󰏤 {title}",
-        "max-length": 26,
+        "max-length": 30,
         "tooltip": true,
         "tooltip-format": "{player}\n{title}\n{artist} — {album}\n{length}",
         "tooltip-format-paused": "⏸ {title}\n{artist} — {album}\n{length}",
         "on-click": "playerctl play-pause",
         "on-scroll-up": "playerctl next",
         "on-scroll-down": "playerctl previous"
+    },
+    "custom/network": {
+        "exec": "~/.config/waybar/net.sh icon",
+        "interval": 5,
+        "return-type": "json",
+        "format": "{}",
+        "tooltip": true
     },
     "pulseaudio": {
         "format": "{icon}",
@@ -61,13 +62,6 @@
         "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
         "on-scroll-up": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+",
         "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
-    },
-    "custom/network": {
-        "exec": "~/.config/waybar/net.sh icon",
-        "interval": 5,
-        "return-type": "json",
-        "format": "{}",
-        "tooltip": true
     },
     "battery": {
         "states": {
@@ -87,5 +81,11 @@
         ],
         "tooltip": true,
         "tooltip-format": "{timeTo}\n{capacity}% · {power}W"
+    },
+    "custom/clock": {
+        "exec": "date '+%H:%M  %d/%m/%Y'",
+        "interval": 10,
+        "format": "{}",
+        "tooltip": false
     }
 }

@@ -4,7 +4,7 @@
 
 Configuración de escritorio para **Arch Linux** y **Artix Linux** con **Sway** o **Hyprland**.
 Un mismo entorno (barra, lanzador, notificaciones, terminal, atajos) sobre dos compositores,
-con paleta generada desde el wallpaper y tres estilos visuales: **Modern**, **Square** y **Dock**.
+con paleta generada desde el wallpaper y tres estilos visuales: **Modern**, **Square** y **Classic**.
 
 </div>
 
@@ -97,7 +97,7 @@ Los colores no forman parte del tema: siempre vienen del wallpaper.
 | :--- | :--- |
 | **Modern** | Esquinas redondeadas, módulos tipo píldora, animaciones y blur. |
 | **Square** | Todo recto, barra sólida de una pieza y sin adornos. |
-| **Dock** | Barra inferior ancha tipo dock: iconos de las apps abiertas (`wlr/taskbar`), workspaces como indicadores, MPRIS y el estado en iconos (red, volumen y batería, con el SSID y los porcentajes en los tooltips). Se queda oculta y aparece cuando llevas el cursor al borde inferior de la pantalla. No reserva espacio: las ventanas pasan por debajo. Su Rofi usa un estilo Spotlight (panel flotante arriba, búsqueda grande y resultados debajo). |
+| **Classic** | Barra de tareas abajo, al estilo de Windows 11: botón 🚀 que abre el lanzador, iconos de las apps abiertas (`wlr/taskbar`) y a la derecha red, volumen, batería y reloj con fecha. Reserva su espacio, así que las ventanas no se meten debajo. Su Rofi imita el menú de inicio: panel abajo con buscador y lista de apps. |
 
 ### Cambiar de tema
 
@@ -111,11 +111,8 @@ Los colores no forman parte del tema: siempre vienen del wallpaper.
 
 El cambio es inmediato: Waybar se reinicia y el tema queda guardado para el próximo inicio.
 
-Con el tema **Dock**, el script `~/.config/totsso/scripts/totsso-dock.sh` se encarga de
-mostrarlo u ocultarlo: está escondido y aparece en cuanto el cursor baja al borde inferior,
-y se vuelve a esconder al alejarlo.
-En Sway no se puede leer la posición del cursor, así que allí se muestra cuando no hay
-ventanas abiertas y se esconde cuando hay alguna.
+El buscador de **Modern** usa un estilo Spotlight: un panel flotante arriba con una búsqueda
+grande y los resultados debajo. El de **Classic** imita el menú de inicio de Windows 11.
 
 ### Crear un tema
 
@@ -184,7 +181,7 @@ Totsso-Dotfiles/
 ├── hypr/               # sesión Hyprland
 ├── totsso/             # ~/.config/totsso: scripts de sesión y temas
 │   ├── scripts/        # themes.sh y utilidades
-│   └── themes/         # modern/ y square/
+│   └── themes/         # modern/, square/ y classic/
 ├── waybar/ rofi/       # barra y lanzador
 ├── matugen/            # generación de la paleta desde el wallpaper
 ├── fastfetch/          # logo de la terminal
