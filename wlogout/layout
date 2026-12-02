@@ -19,6 +19,6 @@
 {
     "label" : "shutdown",
     "action" : "loginctl poweroff",
-    "text" : "Shut down",
+    "text" : "Shutdown",
     "keybind" : "s"
 }
