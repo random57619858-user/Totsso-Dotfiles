@@ -13,17 +13,17 @@
 }
 
 window#waybar {
-    background: @bg;
-    border: 1px solid alpha(@border, 0.55);
-    border-radius: 16px;
+    background: linear-gradient(to bottom, @bg_high, @bg_alt);
+    border: 1px solid alpha(@border_strong, 0.28);
+    border-radius: 22px;
     padding: 0 12px;
 }
 
 tooltip {
-    background: @bg_alt;
-    border: 1px solid @border;
-    border-radius: 12px;
-    padding: 6px 10px;
+    background-color: @bg_high;
+    border: 1px solid alpha(@border_strong, 0.35);
+    border-radius: 10px;
+    padding: 4px 9px;
 }
 
 tooltip label {
@@ -37,10 +37,10 @@ tooltip label {
 }
 
 #taskbar button {
-    padding: 8px;
-    margin: 0 3px;
+    padding: 7px;
+    margin: 0 6px;
     background: transparent;
-    border-radius: 10px;
+    border-radius: 12px;
     opacity: 0.75;
     transition: background-color 160ms ease, opacity 160ms ease;
 }
@@ -77,7 +77,7 @@ tooltip label {
 
 #workspaces {
     padding: 0;
-    margin: 0 12px 0 10px;
+    margin: 0 16px 0 10px;
 }
 
 #workspaces button {
@@ -142,17 +142,13 @@ tooltip label {
 #pulseaudio,
 #custom-network,
 #battery {
-    padding: 0 9px;
+    padding: 0 10px;
     margin: 0 1px;
     background: transparent;
-    border-radius: 10px;
+    border-radius: 12px;
     color: @fg_dim;
-    font-size: 14px;
+    font-size: 17px;
     transition: background-color 160ms ease, color 160ms ease;
-}
-
-#battery {
-    font-size: 11px;
 }
 
 #pulseaudio:hover,

@@ -1,11 +1,12 @@
 {
     "layer": "top",
     "position": "bottom",
-    "height": 60,
-    "margin-bottom": 18,
+    "height": 72,
+    "margin-bottom": 12,
     "margin-left": 150,
     "margin-right": 150,
     "exclusive": false,
+    "start_hidden": true,
     "on-sigusr1": "show",
     "on-sigusr2": "hide",
     "modules-left": [
@@ -22,7 +23,7 @@
     ],
     "wlr/taskbar": {
         "format": "{icon}",
-        "icon-size": 34,
+        "icon-size": 44,
         "tooltip": true,
         "tooltip-format": "{title}",
         "on-click": "activate",
@@ -46,8 +47,8 @@
         "on-scroll-down": "playerctl previous"
     },
     "pulseaudio": {
-        "format": "{icon} {volume}%",
-        "format-muted": "󰝟 0%",
+        "format": "{icon}",
+        "format-muted": "󰝟",
         "format-icons": {
             "default": [
                 "󰕿",
@@ -62,7 +63,7 @@
         "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
     },
     "custom/network": {
-        "exec": "~/.config/waybar/net.sh",
+        "exec": "~/.config/waybar/net.sh icon",
         "interval": 5,
         "return-type": "json",
         "format": "{}",
@@ -73,8 +74,8 @@
             "warning": 30,
             "critical": 15
         },
-        "format": "{icon} {capacity}%",
-        "format-charging": "󰂄 {capacity}%",
+        "format": "{icon}",
+        "format-charging": "󰂄",
         "format-icons": [
             "󰂎",
             "󰁺",
