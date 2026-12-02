@@ -6,13 +6,13 @@ cache="${XDG_CACHE_HOME:-$HOME/.cache}/totsso-network"
 wifi_icon() {
     local signal="${1:-0}"
     if [ "$signal" -ge 75 ] 2>/dev/null; then
-        printf '󰤨'
+        printf ''
     elif [ "$signal" -ge 50 ] 2>/dev/null; then
-        printf '󰤥'
+        printf ''
     elif [ "$signal" -ge 25 ] 2>/dev/null; then
-        printf '󰤢'
+        printf ''
     else
-        printf '󰤟'
+        printf ''
     fi
 }
 
@@ -69,17 +69,17 @@ fi
 ip=$(ip -4 -o addr show scope global 2>/dev/null | awk '{ print $4 }' | cut -d/ -f1 | head -n1)
 if [ -n "$ip" ]; then
     if [ "$mode" = "icon" ]; then
-        text="󰈀"
+        text=""
     else
-        text="󰈀 $ip"
+        text=" $ip"
     fi
     printf '{"text": "%s", "class": "ethernet", "tooltip": "Ethernet\\n%s"}\n' "$text" "$ip"
     exit 0
 fi
 
 if [ "$mode" = "icon" ]; then
-    text="󰤭"
+    text=""
 else
-    text="󰤭 No network"
+    text=" No network"
 fi
 printf '{"text": "%s", "class": "disconnected", "tooltip": "No connection"}\n' "$text"

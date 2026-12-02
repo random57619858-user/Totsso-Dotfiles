@@ -5,19 +5,23 @@
     "margin": 0,
     "exclusive": true,
     "modules-left": [
-        "mpris"
+        "{{WORKSPACES}}"
+    ],
+    "modules-center": [
+        "wlr/taskbar"
     ],
     "modules-right": [
         "custom/network",
         "pulseaudio",
         "battery",
-        "clock",
-        "custom/date"
+        "mpris",
+        "custom/dnd",
+        "custom/power"
     ],
-    "custom/start": {
-        "format": "",
-        "tooltip": false,
-        "on-click": "sh -c '$HOME/.config/rofi/launcher.sh'"
+    "{{WORKSPACES}}": {
+        "all-outputs": true,
+        "format": "{name}",
+        "tooltip": false
     },
     "wlr/taskbar": {
         "format": "{icon}",
@@ -29,31 +33,31 @@
         "all-outputs": true
     },
     "mpris": {
-        "format": "󰎆 {title}",
-        "format-paused": "󰏤 {title}",
-        "max-length": 30,
+        "format": " {title}",
+        "format-paused": " {title}",
+        "max-length": 20,
         "tooltip": true,
         "tooltip-format": "{player}\n{title}\n{artist} — {album}\n{length}",
-        "tooltip-format-paused": "⏸ {title}\n{artist} — {album}\n{length}",
+        "tooltip-format-paused": " {title}\n{artist} — {album}\n{length}",
         "on-click": "playerctl play-pause",
         "on-scroll-up": "playerctl next",
         "on-scroll-down": "playerctl previous"
     },
     "custom/network": {
-        "exec": "~/.config/waybar/net.sh icon",
+        "exec": "~/.config/waybar/net.sh",
         "interval": 5,
         "return-type": "json",
         "format": "{}",
         "tooltip": true
     },
     "pulseaudio": {
-        "format": "{icon}",
-        "format-muted": "󰝟",
+        "format": "{icon} {volume}%",
+        "format-muted": " 0%",
         "format-icons": {
             "default": [
-                "󰕿",
-                "󰖀",
-                "󰕾"
+                "",
+                "",
+                ""
             ]
         },
         "tooltip": true,
@@ -67,33 +71,32 @@
             "warning": 30,
             "critical": 15
         },
-        "format": "{icon}",
-        "format-charging": "󰂄",
+        "format": "{icon} {capacity}%",
+        "format-charging": " {capacity}%",
         "format-icons": [
-            "󰂎",
-            "󰁺",
-            "󰁼",
-            "󰁽",
-            "󰁿",
-            "󰂁",
-            "󰁹"
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
         ],
         "tooltip": true,
         "tooltip-format": "{timeTo}\n{capacity}% · {power}W"
     },
-    "modules-center": [
-        "custom/start",
-        "wlr/taskbar"
-    ],
-    "clock": {
-        "format": "{:%H:%M}",
-        "tooltip": false,
-        "interval": 30
-    },
-    "custom/date": {
-        "exec": "date +%d/%m/%Y",
-        "interval": 60,
+    "custom/dnd": {
+        "exec": "~/.config/waybar/dnd.sh status",
+        "interval": 2,
+        "return-type": "json",
         "format": "{}",
-        "tooltip": false
+        "tooltip": true,
+        "on-click": "~/.config/waybar/dnd.sh toggle; pkill -RTMIN+8 waybar",
+        "signal": 8
+    },
+    "custom/power": {
+        "format": "",
+        "tooltip": false,
+        "on-click": "~/.config/totsso/scripts/totsso-power.sh"
     }
 }

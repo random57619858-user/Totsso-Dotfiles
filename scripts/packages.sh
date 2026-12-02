@@ -31,7 +31,7 @@ audio_packages() {
 }
 
 font_packages() {
-    printf '%s\n' ttf-jetbrains-mono-nerd
+    printf '%s\n' ttf-jetbrains-mono-nerd otf-font-awesome
 }
 
 init_packages() {
