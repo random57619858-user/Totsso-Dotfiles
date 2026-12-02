@@ -13,8 +13,9 @@
 }
 
 window#waybar {
-    background: @bg;
-    border-top: 1px solid alpha(@border, 0.45);
+    background-color: @bg;
+    background-image: linear-gradient(to bottom, alpha(@primary, 0.30), alpha(@primary, 0.12));
+    border-top: 1px solid alpha(@primary, 0.55);
     color: @fg_dim;
 }
 
@@ -37,8 +38,10 @@ tooltip label {
 }
 
 #workspaces button {
-    padding: 0 9px;
-    margin: 4px 1px;
+    padding: 0 2px;
+    margin: 10px 2px;
+    min-width: 26px;
+    min-height: 26px;
     background: transparent;
     border-radius: 4px;
     color: @fg;

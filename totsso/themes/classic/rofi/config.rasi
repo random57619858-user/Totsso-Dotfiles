@@ -43,9 +43,9 @@ window {
     background-color: @bg-base;
     border:           1px;
     border-color:     @outline-soft;
-    border-radius:    8px;
-    width:            600px;
-    padding:          14px;
+    border-radius:    10px;
+    width:            620px;
+    padding:          16px;
     location:         south;
     anchor:           south;
     margin:           0 0 58px 0;
@@ -53,7 +53,7 @@ window {
 
 mainbox {
     background-color: transparent;
-    spacing:          10px;
+    spacing:          12px;
     padding:          0;
     children:         [ inputbar, listview, mode-switcher ];
 }
@@ -61,10 +61,10 @@ mainbox {
 inputbar {
     background-color: @bg-field;
     border:           1px;
-    border-color:     @outline-soft;
-    border-radius:    4px;
-    padding:          9px 12px;
-    spacing:          10px;
+    border-color:     @outline;
+    border-radius:    6px;
+    padding:          10px 14px;
+    spacing:          12px;
     children:         [ prompt, entry ];
 }
 
@@ -72,7 +72,7 @@ prompt {
     background-color: transparent;
     text-color:       @accent;
     padding:          0 2px 0 0;
-    font:             "JetBrainsMono Nerd Font 12";
+    font:             "JetBrainsMono Nerd Font 13";
 }
 
 entry {
@@ -81,7 +81,7 @@ entry {
     placeholder:      " ";
     placeholder-color:@fg-muted;
     cursor:           text;
-    font:             "JetBrainsMono Nerd Font 11";
+    font:             "JetBrainsMono Nerd Font 12";
 }
 
 case-indicator {
@@ -107,7 +107,7 @@ listview {
     border:           0;
     columns:          1;
     lines:            8;
-    spacing:          2px;
+    spacing:          3px;
     cycle:            true;
     dynamic:          true;
     scrollbar:        false;
@@ -120,8 +120,8 @@ element {
     background-color: transparent;
     text-color:       @fg-main;
     border:           0;
-    border-radius:    4px;
-    padding:          8px 10px;
+    border-radius:    6px;
+    padding:          7px 12px;
     spacing:          12px;
 }
 
@@ -138,24 +138,24 @@ element-text {
 
 element-icon {
     background-color: transparent;
-    size:             28px;
-    border-radius:    4px;
+    size:             26px;
+    border-radius:    5px;
     vertical-align:   0.5;
     margin:           0;
 }
 
 mode-switcher {
     background-color: transparent;
-    spacing:          6px;
-    padding:          2px 0 0 0;
+    spacing:          8px;
+    padding:          4px 0 0 0;
 }
 
 button {
     background-color: @bg-surface;
     text-color:       @fg-muted;
     border:           0;
-    border-radius:    4px;
-    padding:          5px 12px;
+    border-radius:    6px;
+    padding:          6px 14px;
     font:             "JetBrainsMono Nerd Font 10";
 }
 

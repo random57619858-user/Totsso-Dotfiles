@@ -12,10 +12,10 @@
         "wlr/taskbar"
     ],
     "modules-right": [
+        "custom/dnd",
         "custom/network",
         "pulseaudio",
         "battery",
-        "custom/dnd",
         "custom/power"
     ],
     "{{WORKSPACES}}": {
