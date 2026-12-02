@@ -22,11 +22,15 @@ con paleta generada desde el wallpaper y tres estilos visuales: **Modern**, **Sq
 
 <img src="Screenshots/waybar-modern.jpeg" alt="Barra del tema Modern" width="900">
 
+**Classic**
+
+<img src="Screenshots/waybar-classic.jpeg" alt="Barra del tema Classic" width="900">
+
 </div>
 
-| Square | Modern |
-| :---: | :---: |
-| <img src="Screenshots/rofi-square.jpeg" alt="Lanzador Square" width="330"> | <img src="Screenshots/rofi-modern.jpeg" alt="Lanzador Modern" width="330"> |
+| Square | Modern | Classic |
+| :---: | :---: | :---: |
+| <img src="Screenshots/rofi-square.jpeg" alt="Lanzador Square" width="330"> | <img src="Screenshots/rofi-modern.jpeg" alt="Lanzador Modern" width="330"> | <img src="Screenshots/rofi-classic.jpeg" alt="Lanzador Classic" width="330"> |
 
 ---
 
