@@ -65,18 +65,6 @@ cd Totsso-Dotfiles
 ./install.sh
 ```
 
-Opciones no interactivas:
-
-```bash
-./install.sh --sway             # sesión Sway
-./install.sh --hyprland         # sesión Hyprland
-./install.sh --theme square     # tema inicial (por defecto: modern)
-./install.sh --yes              # desatendido, opciones recomendadas
-./install.sh --help             # ayuda
-```
-
----
-
 ## Sway o Hyprland
 
 Comparten toda la configuración visual; solo cambia el compositor que gestiona las ventanas.
@@ -103,22 +91,8 @@ Los colores no forman parte del tema: siempre vienen del wallpaper.
 | :--- | :--- |
 | **Modern** | Esquinas redondeadas, módulos tipo píldora, animaciones y blur. |
 | **Square** | Todo recto, barra sólida de una pieza y sin adornos. |
-| **Classic** | Barra de tareas abajo, al estilo de Windows 11: los workspaces al extremo izquierdo con el reproductor (`mpris`) justo al lado, las apps abiertas centradas (`wlr/taskbar`) con su línea de activa, y a la derecha red (con el SSID), volumen y batería (con su porcentaje), No Molestar (muestra el número de notificaciones solo cuando hay) y apagado, cada uno con su color del tema. Reserva su espacio, así que las ventanas no se meten debajo. Su Rofi imita el menú de inicio: panel abajo con buscador y lista de apps. |
-
-### Cambiar de tema
-
-- **SUPER + T** y eliges en la lista.
-- Desde terminal:
-
-```bash
-~/.config/totsso/scripts/themes.sh set square
-~/.config/totsso/scripts/themes.sh next
-```
-
-El cambio es inmediato: Waybar se reinicia y el tema queda guardado para el próximo inicio.
-
-El buscador de **Modern** usa un estilo Spotlight: un panel flotante arriba con una búsqueda
-grande y los resultados debajo. El de **Classic** imita el menú de inicio de Windows 11.
+| **Classic** | Barra de tareas abajo, al estilo de Windows. |
+ 
 
 ### Crear un tema
 
@@ -147,10 +121,6 @@ Después: `themes.sh set mi-tema`. Aparece solo en el selector.
 | `SUPER + SHIFT + 1...0` | Mover ventana al workspace |
 | `SUPER + Print` | Captura al portapapeles |
 
-En Hyprland: `SUPER` + arrastrar mueve la ventana, `SUPER` + clic derecho + arrastrar la
-redimensiona y `SUPER` + rueda cambia de workspace.
-
----
 
 ## Qué comprueba el instalador
 
