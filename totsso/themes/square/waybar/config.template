@@ -6,10 +6,10 @@
     "margin-left": 10,
     "margin-right": 10,
     "modules-left": [
-        "{{WORKSPACES}}"
+        "{{WORKSPACES}}",
+        "mpris"
     ],
     "modules-center": [
-        "mpris",
         "clock"
     ],
     "modules-right": [

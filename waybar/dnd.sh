@@ -2,6 +2,8 @@
 
 SPAN="<span font_family='Font Awesome 6 Free' weight='bold'>"
 END="</span>"
+BELL=$'\uf0f3'
+BELL_OFF=$'\uf1f6'
 
 count=0
 if command -v makoctl >/dev/null 2>&1; then
@@ -24,9 +26,18 @@ case "$1" in
 esac
 
 if makoctl mode 2>/dev/null | grep -q 'do-not-disturb'; then
-    printf '{"text": "%s\uf1f6%s %s", "tooltip": "Do Not Disturb: On\\n%s", "class": "active"}\n' \
-        "$SPAN" "$END" "$label" "$label"
+    text="$SPAN$BELL_OFF$END"
+    class="active"
+    state="On"
 else
-    printf '{"text": "%s\uf0f3%s %s", "tooltip": "Do Not Disturb: Off\\n%s", "class": "inactive"}\n' \
-        "$SPAN" "$END" "$label" "$label"
+    text="$SPAN$BELL$END"
+    class="inactive"
+    state="Off"
 fi
+
+if [ "$count" -gt 0 ] 2>/dev/null; then
+    text="$text $count"
+fi
+
+printf '{"text": "%s", "tooltip": "Do Not Disturb: %s\\n%s", "class": "%s"}\n' \
+    "$text" "$state" "$label" "$class"
