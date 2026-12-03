@@ -4,7 +4,7 @@
 
 Configuración de escritorio para **Arch Linux** y **Artix Linux** con **Sway** o **Hyprland**.
 Un mismo entorno (barra, lanzador, notificaciones, terminal, atajos) sobre dos compositores,
-con paleta generada desde el wallpaper y cuatro estilos visuales: **Modern**, **Square**, **Classic** y **Origins (recreado)**.
+con paleta generada desde el wallpaper y cinco estilos visuales: **Modern**, **Square**, **Classic**, **Origins (recreado)** e **Island**.
 
 ![Plataformas](https://img.shields.io/badge/plataformas-Arch%20%7C%20Artix-1793D1?style=flat)
 ![Compositor](https://img.shields.io/badge/compositor-Sway%20%7C%20Hyprland-4C8BF5?style=flat)
@@ -57,6 +57,12 @@ La barra y el lanzador concentran la mayor parte del proyecto, así que las capt
 
 <img src="Screenshots/waybar-origins.jpeg" alt="Barra del tema Origins" width="900">
 
+**Island**
+
+<img src="Screenshots/waybar-island.jpeg" alt="Barra del tema Island en reposo y expandida" width="900">
+
+<p><sub>Arriba en reposo; abajo al pasar el ratón por el reloj.</sub></p>
+
 </div>
 
 | Square | Modern | Classic |
@@ -68,6 +74,10 @@ La barra y el lanzador concentran la mayor parte del proyecto, así que las capt
 **Origins**
 
 <img src="Screenshots/rofi-origins.jpeg" alt="Lanzador Origins" width="330">
+
+**Island**
+
+<img src="Screenshots/rofi-island.jpeg" alt="Lanzador Island" width="330">
 
 </div>
 
@@ -122,7 +132,7 @@ cd Totsso-Dotfiles
 | `-y`, `--yes` | Modo desatendido: acepta todos los prompts y la app recomendada |
 | `--sway` | Instala la sesión de Sway |
 | `--hyprland` | Instala la sesión de Hyprland |
-| `--theme <nombre>` | Tema inicial: `modern` (por defecto), `square`, `classic` u `origins` |
+| `--theme <nombre>` | Tema inicial: `modern` (por defecto), `square`, `classic`, `origins` o `island` |
 | `-h`, `--help` | Muestra la ayuda |
 
 Ejemplo:
@@ -196,6 +206,9 @@ Los colores no forman parte del tema: siempre vienen del wallpaper.
 | **Square** | Todo recto, barra sólida de una pieza y sin adornos. |
 | **Classic** | Barra de tareas abajo, al estilo de Windows. |
 | **Origins** | Barra plana a todo lo ancho, bloques de color y cero adornos: el primero diseño del waybar del dotfile, recreado y por eso el nombre. |
+| **Island** | Solo una cápsula con el reloj y lo que esté sonando; al pasar el ratón se despliegan CPU/RAM, temperatura, batería, volumen, notificaciones y apagado. |
+
+> En **Island** la barra reserva la franja superior (alto + margen) y las ventanas maximizadas empiezan debajo; la cápsula queda centrada y flota dentro de esa franja.
 
 ### Usar un tema
 
@@ -398,7 +411,7 @@ Totsso-Dotfiles/
 ├── totsso/                # ~/.config/totsso
 │   ├── common.sh          # utilidades compartidas
 │   ├── scripts/           # themes.sh, sesión, bloqueo, apagado
-│   └── themes/            # modern/, square/, classic/ y origins/
+│   └── themes/            # modern/, square/, classic/, origins/ e island/
 ├── waybar/                # scripts de la barra (cava, red, temperatura, DND)
 ├── rofi/                  # lanzador, wallpapers y portapapeles
 ├── matugen/               # config y plantillas de color

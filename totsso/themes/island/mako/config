@@ -1,0 +1,17 @@
+include=~/.config/mako/colors.conf
+
+default-timeout=5000
+ignore-timeout=1
+max-visible=3
+anchor=top-center
+
+width=350
+margin=48
+padding=15
+border-size=2
+border-radius=14
+font=monospace 10
+format=<b>%s</b>\n%b
+
+[mode=do-not-disturb]
+invisible=1

@@ -18,7 +18,7 @@ Options:
   -y, --yes            Unattended mode: accept every prompt and the recommended app
       --sway           Install the Sway session
       --hyprland       Install the Hyprland session
-      --theme <name>   Default theme: modern (default), square, classic or origins
+      --theme <name>   Default theme: modern (default), square, classic, origins or island
   -h, --help           Show this help
 
 Without a compositor option the installer asks, suggesting the one that matches
