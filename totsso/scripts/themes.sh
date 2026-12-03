@@ -3,8 +3,6 @@
 CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}"
 THEMES_DIR="$CONFIG_DIR/totsso/themes"
 STATE_FILE="$CONFIG_DIR/totsso/theme"
-MARK="✓"
-
 . "$CONFIG_DIR/totsso/common.sh" 2>/dev/null || true
 
 theme_field() {
@@ -158,8 +156,66 @@ apply_theme() {
     return 0
 }
 
+markup_escape() {
+    printf '%s' "$1" | sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g'
+}
+
+theme_list_from_current() {
+    local current="$1"
+    theme_list | awk -v current="$current" '
+        { rows[NR] = $0 }
+        END {
+            start = 1
+            for (i = 1; i <= NR; i++) {
+                if (rows[i] == current) {
+                    start = i
+                    break
+                }
+            }
+            for (i = 0; i < NR; i++)
+                print rows[((start - 1 + i) % NR) + 1]
+        }'
+}
+
+print_theme_row() {
+    local dir="$1" current="$2"
+    local name icon label label_raw summary summary_raw search display pad nbsp
+
+    [ -d "$dir" ] || return 0
+    name="$(basename "$dir")"
+    icon="$(theme_field "$dir" icon)"
+    [ -n "$icon" ] || icon="󰏘"
+    label="$(theme_field "$dir" name)"
+    [ -n "$label" ] || label="$name"
+    summary="$(theme_field "$dir" summary)"
+    [ -n "$summary" ] || summary="$(theme_field "$dir" description)"
+
+    label_raw="$label"
+    summary_raw="$summary"
+    label="$(markup_escape "$label_raw")"
+    summary="$(markup_escape "$summary_raw")"
+
+    if [ "$name" = "$current" ]; then
+        display="<b>✓</b>  $icon  "
+    else
+        display="   $icon  "
+    fi
+
+    pad=$((9 - ${#label_raw}))
+    nbsp=""
+    while [ "$pad" -gt 0 ]; do
+        nbsp="$nbsp&#160;"
+        pad=$((pad - 1))
+    done
+
+    display="$display<b>$label</b>$nbsp<span size='small' alpha='60%' style='italic'>$summary</span>"
+
+    search="$name $label_raw $summary_raw"
+    printf '%s\0display\x1f%s\0info\x1f%s\n' "$search" "$display" "$name"
+}
+
 rofi_mode() {
-    local row="${1:-}" retv="${ROFI_RETV:-0}" current dir name icon lower label
+    local row="${1:-}" retv="${ROFI_RETV:-0}" current name lower
 
     current="$(theme_current)"
 
@@ -181,23 +237,17 @@ rofi_mode() {
         exit 0
     fi
 
-    printf '\0prompt\x1f󰏘\n'
+    printf '\0prompt\x1f󰏘  Temas\n'
+    printf '\0markup-rows\x1ftrue\n'
+    printf '\0theme\x1flistview { lines: 6; scrollbar: false; }\n'
 
-    for dir in "$THEMES_DIR"/*/; do
-        [ -d "$dir" ] || continue
-        name="$(basename "$dir")"
-        icon="$(theme_field "$dir" icon)"
-        [ -n "$icon" ] || icon="󰏘"
-        label="$(theme_field "$dir" name)"
-        [ -n "$label" ] || label="$name"
-        if [ "$name" = "$current" ]; then
-            printf '%s %s  %s\0info\x1f%s\n' "$MARK" "$icon" "$label" "$name"
-        else
-            printf '%s  %s\0info\x1f%s\n' "$icon" "$label" "$name"
-        fi
+    for name in $(theme_list_from_current "$current"); do
+        print_theme_row "$THEMES_DIR/$name" "$current"
     done
 
-    printf '󰁔  next theme\0info\x1f__next\n'
+    printf '%s\0display\x1f%s\0info\x1f__next\n' \
+        'Siguiente tema' \
+        "󰁔  <b>Siguiente tema</b>   <span size='small' alpha='60%' style='italic'>— rota la lista</span>"
 }
 
 case "${1:-}" in
