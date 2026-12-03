@@ -4,7 +4,7 @@
 
 Configuración de escritorio para **Arch Linux** y **Artix Linux** con **Sway** o **Hyprland**.
 Un mismo entorno (barra, lanzador, notificaciones, terminal, atajos) sobre dos compositores,
-con paleta generada desde el wallpaper y tres estilos visuales: **Modern**, **Square** y **Classic**.
+con paleta generada desde el wallpaper y cuatro estilos visuales: **Modern**, **Square**, **Classic** y **Origins (recreado)**.
 
 ![Plataformas](https://img.shields.io/badge/plataformas-Arch%20%7C%20Artix-1793D1?style=flat)
 ![Compositor](https://img.shields.io/badge/compositor-Sway%20%7C%20Hyprland-4C8BF5?style=flat)
@@ -53,11 +53,23 @@ La barra y el lanzador concentran la mayor parte del proyecto, así que las capt
 
 <img src="Screenshots/waybar-classic.jpeg" alt="Barra del tema Classic" width="900">
 
+**Origins**
+
+<img src="Screenshots/waybar-origins.jpeg" alt="Barra del tema Origins" width="900">
+
 </div>
 
 | Square | Modern | Classic |
 | :---: | :---: | :---: |
 | <img src="Screenshots/rofi-square.jpeg" alt="Lanzador Square" width="330"> | <img src="Screenshots/rofi-modern.jpeg" alt="Lanzador Modern" width="330"> | <img src="Screenshots/rofi-classic.jpeg" alt="Lanzador Classic" width="330"> |
+
+<div align="center">
+
+**Origins**
+
+<img src="Screenshots/rofi-origins.jpeg" alt="Lanzador Origins" width="330">
+
+</div>
 
 ---
 
@@ -110,7 +122,7 @@ cd Totsso-Dotfiles
 | `-y`, `--yes` | Modo desatendido: acepta todos los prompts y la app recomendada |
 | `--sway` | Instala la sesión de Sway |
 | `--hyprland` | Instala la sesión de Hyprland |
-| `--theme <nombre>` | Tema inicial: `modern` (por defecto), `square` o `classic` |
+| `--theme <nombre>` | Tema inicial: `modern` (por defecto), `square`, `classic` u `origins` |
 | `-h`, `--help` | Muestra la ayuda |
 
 Ejemplo:
@@ -183,6 +195,7 @@ Los colores no forman parte del tema: siempre vienen del wallpaper.
 | **Modern** | Esquinas redondeadas, módulos tipo píldora, animaciones y blur. |
 | **Square** | Todo recto, barra sólida de una pieza y sin adornos. |
 | **Classic** | Barra de tareas abajo, al estilo de Windows. |
+| **Origins** | Barra plana a todo lo ancho, bloques de color y cero adornos: el primero diseño del waybar del dotfile, recreado y por eso el nombre. |
 
 ### Usar un tema
 
@@ -385,7 +398,7 @@ Totsso-Dotfiles/
 ├── totsso/                # ~/.config/totsso
 │   ├── common.sh          # utilidades compartidas
 │   ├── scripts/           # themes.sh, sesión, bloqueo, apagado
-│   └── themes/            # modern/, square/ y classic/
+│   └── themes/            # modern/, square/, classic/ y origins/
 ├── waybar/                # scripts de la barra (cava, red, temperatura, DND)
 ├── rofi/                  # lanzador, wallpapers y portapapeles
 ├── matugen/               # config y plantillas de color
