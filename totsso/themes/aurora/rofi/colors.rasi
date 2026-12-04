@@ -1,18 +1,18 @@
 * {
-    bg-base: #1b1b1f;
-    bg-surface: #242429;
-    bg-field: #2e2e34;
-    bg-selected: #4a3f2b;
-    fg-main: #ece7df;
-    fg-bright: #f7f3ea;
-    fg-muted: #aaa49b;
-    fg-selected: #f3e5c9;
-    accent: #d3c0a2;
-    accent-soft: #a9b3bd;
-    accent-alt: #c8a184;
+    bg-base:      #1b1b1f;
+    bg-surface:   #242429;
+    bg-field:     #2e2e34;
+    bg-selected:  #4a3f2b;
+    fg-main:      #ece7df;
+    fg-bright:    #f7f3ea;
+    fg-muted:     #aaa49b;
+    fg-selected:  #f3e5c9;
+    accent:       #d3c0a2;
+    accent-soft:  #a9b3bd;
+    accent-alt:   #c8a184;
     outline-soft: #45454c;
-    outline: #62626b;
-    hairline: rgba(69, 69, 76, 0.6);
-    on-accent: #2c2517;
-    error: #d98d8d;
-}
+    outline:      #62626b;
+    hairline:     #45454c;
+    on-accent:    #2c2517;
+    error:        #d98d8d;
+}	
