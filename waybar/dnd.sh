@@ -1,6 +1,6 @@
 #!/bin/bash
 
-SPAN="<span font_family='Font Awesome 6 Free' weight='bold'>"
+SPAN="<span font_family='Font Awesome 7 Free' weight='bold'>"
 END="</span>"
 BELL=$'\uf0f3'
 BELL_OFF=$'\uf1f6'
@@ -36,7 +36,7 @@ else
 fi
 
 if [ "$count" -gt 0 ] 2>/dev/null; then
-    text="$text $count"
+    text="$text  $count"
 fi
 
 printf '{"text": "%s", "tooltip": "Do Not Disturb: %s\\n%s", "class": "%s"}\n' \

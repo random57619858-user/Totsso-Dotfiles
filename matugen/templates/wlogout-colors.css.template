@@ -1,7 +1,0 @@
-@define-color wl_window      rgba(0, 0, 0, 0.55);
-@define-color wl_surface     {{colors.surface_container.default.hex}};
-@define-color wl_fg          {{colors.on_surface.default.hex}};
-@define-color wl_border      {{colors.outline_variant.default.hex}};
-@define-color wl_accent      {{colors.primary.default.hex}};
-@define-color wl_accent_ctr  {{colors.primary_container.default.hex}};
-@define-color wl_on_accent   {{colors.on_primary_container.default.hex}};

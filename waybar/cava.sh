@@ -4,7 +4,7 @@ config_file=$(mktemp "${XDG_RUNTIME_DIR:-/tmp}/waybar-cava.XXXXXX") || exit 1
 cat > "$config_file" <<EOF
 [general]
 framerate = 60
-bars = 10
+bars = 8
 [output]
 method = raw
 raw_target = /dev/stdout

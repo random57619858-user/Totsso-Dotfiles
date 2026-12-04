@@ -1,0 +1,17 @@
+return {
+    rounding = 0,
+    rounding_power = 2.2,
+    border_size = 2,
+    gaps_in = 2,
+    gaps_out = 10,
+    active_opacity = 1.0,
+    inactive_opacity = 0.94,
+    dim_inactive = true,
+    dim_strength = 0.08,
+    shadow = false,
+    shadow_range = 10,
+    shadow_render_power = 3,
+    blur = true,
+    blur_size = 5,
+    blur_passes = 3,
+}

@@ -1,13 +1,14 @@
 @import "colors.rasi"
 
+/* Modern · tarjeta suave: píldoras, iconos y acento verde lleno
+   en la fila y pestaña activas. */
+
 configuration {
     font:                "JetBrainsMono Nerd Font 12";
     show-icons:          true;
-    icon-theme:          "Fluent-dark";
+    icon-theme:          "Papirus-Dark";
     drun-display-format: "{name}";
-    display-drun:        "󰍉";
-    display-run:         "󰆍";
-    display-window:      "󰖲";
+    display-drun:        "";
     disable-history:     false;
     sidebar-mode:        false;
     hover-select:        true;
@@ -17,7 +18,7 @@ configuration {
 * {
     background-color: transparent;
     text-color:       @fg-main;
-    border-radius:    14px;
+    border-radius:    0;
     font:             "JetBrainsMono Nerd Font 12";
     margin:           0;
     padding:          0;
@@ -26,61 +27,60 @@ configuration {
     normal-foreground:            @fg-main;
     alternate-normal-background:  transparent;
     alternate-normal-foreground:  @fg-main;
-    selected-normal-background:   @bg-selected;
-    selected-normal-foreground:   @fg-selected;
-    active-background:            @bg-field;
-    active-foreground:            @fg-bright;
-    urgent-background:            @accent-alt;
-    urgent-foreground:            @bg-base;
-    selected-active-background:   @bg-selected;
-    selected-active-foreground:   @fg-selected;
-    selected-urgent-background:   @accent-alt;
-    selected-urgent-foreground:   @bg-base;
+    selected-normal-background:   @accent-wash;
+    selected-normal-foreground:   @accent;
+    active-background:            transparent;
+    active-foreground:            @accent;
+    urgent-background:            transparent;
+    urgent-foreground:            @error;
+    selected-active-background:   @accent-wash;
+    selected-active-foreground:   @accent;
+    selected-urgent-background:   @accent-wash;
+    selected-urgent-foreground:   @accent;
 }
 
 window {
     background-color: @bg-base;
-    border:           0;
-    border-color:     @bg-base;
-    border-radius:    24px;
-    width:            640px;
+    border:           1px;
+    border-color:     @outline-soft;
+    border-radius:    14px;
+    width:            560px;
     padding:          10px;
-    location:         north;
-    anchor:           north;
-    margin:           120px 0 0 0;
+    location:         center;
+    anchor:           center;
 }
 
 mainbox {
     background-color: transparent;
-    spacing:          0;
+    spacing:          6px;
     padding:          0;
     children:         [ inputbar, listview, mode-switcher ];
 }
 
 inputbar {
-    background-color: transparent;
+    background-color: @bg-surface;
     border:           0;
-    border-radius:    16px;
-    padding:          16px 18px;
-    spacing:          16px;
+    border-radius:    10px;
+    padding:          11px 14px;
+    spacing:          10px;
     children:         [ prompt, entry ];
 }
 
 prompt {
     background-color: transparent;
-    text-color:       @accent;
-    padding:          2px 0;
+    text-color:       transparent;
+    padding:          0;
     margin:           0;
-    font:             "JetBrainsMono Nerd Font Bold 18";
+    font:             "JetBrainsMono Nerd Font 1";
 }
 
 entry {
     background-color: transparent;
     text-color:       @fg-bright;
-    placeholder:      " ";
+    placeholder:      "";
     placeholder-color:@fg-muted;
     cursor:           text;
-    font:             "JetBrainsMono Nerd Font Medium 15";
+    font:             "JetBrainsMono Nerd Font Medium 12";
 }
 
 case-indicator {
@@ -90,11 +90,10 @@ case-indicator {
 
 message {
     background-color: @bg-surface;
-    border:           0;
-    border-radius:    14px;
-    padding:          10px 16px;
-    margin:           4px 8px;
-    text-color:       @accent-soft;
+    border-radius:    8px;
+    padding:          9px 14px;
+    margin:           0;
+    text-color:       @fg-muted;
 }
 
 textbox {
@@ -106,13 +105,13 @@ listview {
     background-color: transparent;
     border:           0;
     columns:          1;
-    lines:            7;
+    lines:            8;
     spacing:          2px;
     cycle:            true;
     dynamic:          true;
     scrollbar:        true;
     fixed-height:     false;
-    padding:          4px 8px 8px 8px;
+    padding:          0 4px 0 0;
     margin:           0;
 }
 
@@ -120,15 +119,21 @@ element {
     background-color: transparent;
     text-color:       @fg-main;
     border:           0;
-    border-radius:    14px;
-    padding:          12px 14px;
-    spacing:          16px;
+    border-radius:    8px;
+    padding:          7px 12px;
+    spacing:          10px;
 }
 
 element selected {
-    background-color: @bg-selected;
-    text-color:       @fg-selected;
-    border-color:     @bg-selected;
+    background-color: @accent-wash;
+    text-color:       @accent;
+}
+
+element-icon {
+    background-color: transparent;
+    size:             26px;
+    padding:          0;
+    margin:           0;
 }
 
 element-text {
@@ -137,39 +142,31 @@ element-text {
     vertical-align:   0.5;
 }
 
-element-icon {
-    background-color: transparent;
-    size:             34px;
-    border-radius:    8px;
-    vertical-align:   0.5;
-    margin:           0 2px 0 2px;
-}
-
 scrollbar {
     background-color: transparent;
     width:            3px;
     handle-width:     3px;
     handle-color:     @accent;
     border-radius:    2px;
-    margin:           0 2px;
+    margin:           0;
 }
 
 mode-switcher {
     background-color: transparent;
+    border:           0;
     spacing:          6px;
-    padding:          0 8px 4px 8px;
+    padding:          0;
 }
 
 button {
     background-color: @bg-surface;
     text-color:       @fg-muted;
-    border:           0;
-    border-radius:    10px;
-    padding:          7px 14px;
-    font:             "JetBrainsMono Nerd Font Medium 10";
+    border-radius:    8px;
+    padding:          7px 10px;
+    font:             "Font Awesome 7 Free Solid 11";
 }
 
 button selected {
-    background-color: @bg-selected;
-    text-color:       @fg-selected;
+    background-color: @accent-wash;
+    text-color:       @accent;
 }

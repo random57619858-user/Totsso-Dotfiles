@@ -3,10 +3,13 @@
 * {
     border: none;
     border-radius: 0;
-    font-family: "JetBrainsMono Nerd Font", "Font Awesome 6 Free", "Symbols Nerd Font", sans-serif;
+    font-family: "JetBrainsMono Nerd Font", "Font Awesome 7 Free", "Font Awesome 6 Free", "Symbols Nerd Font", sans-serif;
     font-size: 11px;
-    font-weight: bold;
+    font-weight: 500;
     min-height: 0;
+    min-width: 0;
+    box-shadow: none;
+    text-shadow: none;
 }
 
 window#waybar {
@@ -16,13 +19,15 @@ window#waybar {
 tooltip {
     background: @bg_alt;
     border: 1px solid alpha(@border, 0.85);
-    border-radius: 12px;
+    border-radius: 8px;
     padding: 5px 9px;
 }
 
 tooltip label {
     color: @fg;
 }
+
+/* ── píldoras ───────────────────────────────────────────── */
 
 #workspaces,
 #custom-cava,
@@ -35,85 +40,19 @@ tooltip label {
 #session {
     background: alpha(@bg, 0.95);
     border: 1px solid alpha(@border, 0.85);
-    border-radius: 100px;
-}
-
-#cpu,
-#memory,
-#custom-temperature,
-#custom-dnd,
-#custom-power {
-    background: transparent;
-    border: none;
-    border-radius: 100px;
-    padding: 0 8px;
-    transition: color 150ms ease;
-}
-
-#info,
-#session {
-    padding: 3px 5px;
-}
-
-#pulseaudio,
-#custom-network,
-#battery {
-    padding: 3px 11px;
-    margin-left: 6px;
-}
-
-#info {
-    padding: 2px 5px;
-    margin-left: 6px;
-}
-
-#session {
-    margin-left: 6px;
+    border-radius: 10px;
 }
 
 #workspaces {
     padding: 3px;
 }
 
-#workspaces button {
-    padding: 0 10px;
-    margin: 0 1px;
-    min-width: 12px;
-    background: transparent;
-    color: @fg_dim;
-    border-radius: 100px;
-    box-shadow: none;
-    text-shadow: none;
-    transition: background-color 150ms ease, color 150ms ease;
-}
-
-#workspaces button.empty {
-    color: @border_strong;
-}
-
-#workspaces button:hover {
-    background: alpha(@bg_high, 0.9);
-    color: @fg;
-    box-shadow: none;
-}
-
-#workspaces button.active,
-#workspaces button.focused {
-    background: @primary;
-    color: @on_primary;
-}
-
-#workspaces button.urgent {
-    background: @error;
-    color: @on_error;
-}
-
 #custom-cava {
-    padding: 0 11px;
+    padding: 3px 11px;
     margin-left: 6px;
     color: @tertiary;
-    font-size: 13px;
-    letter-spacing: 1px;
+    font-size: 12px;
+    letter-spacing: 0;
 }
 
 #custom-cava.silent {
@@ -126,14 +65,17 @@ tooltip label {
 }
 
 #clock {
-    padding: 0 14px;
+    padding: 3px 14px;
     margin: 0 6px;
     color: @primary;
+    font-weight: 600;
+    letter-spacing: 0.4px;
 }
 
 #mpris {
-    padding: 0 14px;
+    padding: 3px 14px;
     color: @secondary;
+    font-size: 10.5px;
 }
 
 #mpris.paused {
@@ -147,49 +89,80 @@ tooltip label {
     margin: 0;
     opacity: 0;
     min-width: 0;
+    font-size: 0;
 }
 
 #pulseaudio,
 #custom-network,
 #battery {
+    padding: 3px 11px;
+    margin-left: 6px;
     transition: background-color 150ms ease;
 }
 
+#info {
+    padding: 2px 5px;
+    margin-left: 6px;
+}
+
+#session {
+    padding: 3px 5px;
+    margin-left: 6px;
+}
+
+/* ── workspaces ─────────────────────────────────────────── */
+
+#workspaces button {
+    padding: 0 10px;
+    margin: 0 1px;
+    min-width: 12px;
+    background: transparent;
+    color: @fg_dim;
+    border-radius: 10px;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+#workspaces button.empty {
+    color: @border_strong;
+}
+
+#workspaces button:hover {
+    background: alpha(@bg_high, 0.9);
+    color: @fg;
+}
+
+#workspaces button.active,
+#workspaces button.focused {
+    background: @primary;
+    color: @on_primary;
+    font-weight: 700;
+}
+
+#workspaces button.urgent {
+    background: @error;
+    color: @on_error;
+}
+
+/* ── drawer de Info ─────────────────────────────────────── */
+
+#cpu,
+#memory,
+#custom-temperature,
+#custom-dnd,
+#custom-power {
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+    padding: 0 8px;
+    transition: color 150ms ease;
+}
+
 #cpu {
-    color: @error;
-    border-color: alpha(@error, 0.4);
+    color: @fg_dim;
 }
 
 #memory {
     color: @secondary;
-    border-color: alpha(@secondary, 0.4);
-}
-
-#pulseaudio {
-    color: @tertiary;
-    border-color: alpha(@tertiary, 0.4);
-}
-
-#custom-network {
-    color: @primary;
-    border-color: alpha(@primary, 0.4);
-}
-
-#battery {
-    color: @secondary;
-    border-color: alpha(@secondary, 0.4);
-}
-
-#custom-dnd {
-    color: @primary;
-}
-
-#custom-dnd.active {
-    color: @error;
-}
-
-#custom-power {
-    color: @error;
 }
 
 #custom-temperature {
@@ -204,6 +177,71 @@ tooltip label {
     color: @error;
 }
 
+#custom-info {
+    padding: 0 9px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    color: @tertiary;
+    transition: color 180ms ease;
+}
+
+#info.expanded #custom-info,
+#custom-info:hover {
+    color: @primary;
+}
+
+/* ── estado ─────────────────────────────────────────────── */
+
+#pulseaudio {
+    color: @tertiary;
+}
+
+#pulseaudio.muted {
+    color: @fg_dim;
+}
+
+#custom-network {
+    color: @primary;
+}
+
+#custom-network.disconnected,
+#custom-network.disabled {
+    color: @error;
+}
+
+#battery {
+    color: @fg_dim;
+}
+
+#battery.charging {
+    color: @primary;
+}
+
+#battery.warning {
+    color: @error;
+}
+
+#battery.critical {
+    background: @error_ctr;
+    color: @on_error_ctr;
+    border-color: @error;
+}
+
+#custom-dnd {
+    color: @primary;
+}
+
+#custom-dnd.active {
+    color: @error;
+}
+
+#custom-power {
+    color: @fg_dim;
+}
+
+/* ── hover ──────────────────────────────────────────────── */
+
 #pulseaudio:hover,
 #custom-network:hover,
 #battery:hover {
@@ -213,46 +251,10 @@ tooltip label {
 #cpu:hover,
 #memory:hover,
 #custom-temperature:hover,
-#custom-dnd:hover,
-#custom-power:hover {
+#custom-dnd:hover {
     color: @fg;
 }
 
-#pulseaudio.muted {
-    color: @fg_dim;
-    border-color: alpha(@border, 0.85);
-}
-
-#custom-network.disconnected {
-    color: @fg_dim;
-    border-color: alpha(@border, 0.85);
-}
-
-#battery.charging {
-    color: @tertiary;
-    border-color: alpha(@tertiary, 0.45);
-}
-
-#battery.warning {
+#custom-power:hover {
     color: @error;
-    border-color: alpha(@error, 0.55);
-}
-
-#battery.critical {
-    background: @error_ctr;
-    color: @on_error_ctr;
-    border-color: @error;
-}
-
-#custom-info {
-    padding: 0 9px;
-    font-size: 12px;
-    letter-spacing: 0.3px;
-    color: @tertiary;
-    transition: color 180ms ease;
-}
-
-#info.expanded #custom-info,
-#custom-info:hover {
-    color: @primary;
 }

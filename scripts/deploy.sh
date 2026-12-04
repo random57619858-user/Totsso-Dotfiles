@@ -1,44 +1,12 @@
 #!/usr/bin/env bash
 
-matugen_block_for() {
-    case "$1" in
-        sway)
-            cat <<'EOF'
-[templates.sway]
-input_path = "~/.config/matugen/templates/sway-colors.conf.template"
-output_path = "~/.config/sway/colors.conf"
-
-EOF
-            ;;
-        hyprland)
-            cat <<'EOF'
-[templates.hyprland]
-input_path = "~/.config/matugen/templates/hyprland-colors.lua.template"
-output_path = "~/.config/hypr/colors.lua"
-post_hook = "hyprctl reload || true"
-
-[templates.hyprland_conf]
-input_path = "~/.config/matugen/templates/hyprland-colors.conf.template"
-output_path = "~/.config/hypr/colors.conf"
-
-EOF
-            ;;
-    esac
-}
-
-matugen_desktop_block() {
-    local layer
-    while IFS= read -r layer; do
-        matugen_block_for "$layer"
-    done < <(installed_layers)
-}
-
-distro_logo() {
-    case "$DISTRO_ID" in
-        artix) printf 'artix_small' ;;
-        arch|endeavouros|manjaro|cachyos|garuda) printf 'arch_small' ;;
-        *) printf 'tux' ;;
-    esac
+prune_legacy_themes() {
+    local theme
+    for theme in island square classic origins monochromatic; do
+        [ -d "$DOTFILES_DIR/totsso/themes/$theme" ] && continue
+        [ -d "$HOME/.config/totsso/themes/$theme" ] || continue
+        rm -rf "$HOME/.config/totsso/themes/$theme"
+    done
 }
 
 configure_gtk() {
@@ -69,18 +37,11 @@ gtk-font-name=Sans 10'
 deploy_common_configs() {
     prepare_target "totsso" "$HOME/.config/totsso"
     copy_tree "$DOTFILES_DIR/totsso" "$HOME/.config/totsso" "totsso"
+    prune_legacy_themes
     copy_tree "$DOTFILES_DIR/rofi" "$HOME/.config/rofi" "rofi"
-    prepare_target "matugen" "$HOME/.config/matugen"
-    copy_tree "$DOTFILES_DIR/matugen/templates" "$HOME/.config/matugen/templates" "matugen"
 
-    local block_file
-    block_file="$(mktemp_tracked)/matugen-desktop.toml"
-    matugen_desktop_block > "$block_file"
-    render_block_template "$DOTFILES_DIR/matugen/config.toml.template" "$HOME/.config/matugen/config.toml" \
-        "{{DESKTOP_TEMPLATES}}" "$block_file"
-
-    render_template "$DOTFILES_DIR/fastfetch/config.jsonc.template" "$HOME/.config/fastfetch/config.jsonc" \
-        "{{LOGO}}" "$(distro_logo)"
+    prepare_target "fish" "$HOME/.config/fish"
+    copy_tree "$DOTFILES_DIR/fish" "$HOME/.config/fish" "fish"
 
     prepare_target "waybar" "$HOME/.config/waybar"
     mkdir -p "$HOME/.config/waybar"
@@ -144,7 +105,7 @@ deploy_wallpapers() {
 
 apply_permissions() {
     local dir
-    for dir in totsso rofi waybar kitty hypr sway wlogout matugen; do
+    for dir in totsso rofi waybar kitty hypr sway wlogout; do
         [ -d "$HOME/.config/$dir" ] || continue
         find "$HOME/.config/$dir" -type f -name "*.sh" -exec chmod +x {} + 2>/dev/null || true
     done
@@ -225,11 +186,10 @@ setup_all_dotfiles() {
 
     deploy_common_configs
     deploy_session_configs
+    deploy_wallpapers "$img_dir"
     write_compositor_marker
     apply_permissions
     apply_selected_theme
-    deploy_wallpapers "$img_dir"
-
     apply_default_wallpaper "$img_dir"
     ensure_mako_config
     ensure_hyprlock_colors

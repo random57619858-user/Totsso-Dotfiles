@@ -1,0 +1,7 @@
+@define-color wl_window rgba(27, 31, 28, 0.88);
+@define-color wl_surface #242a24;
+@define-color wl_fg #f0ecdc;
+@define-color wl_border #46503f;
+@define-color wl_accent #a3c472;
+@define-color wl_accent_ctr #3f5527;
+@define-color wl_on_accent #dcefbe;

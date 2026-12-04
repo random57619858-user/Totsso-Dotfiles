@@ -18,7 +18,7 @@ Options:
   -y, --yes            Unattended mode: accept every prompt and the recommended app
       --sway           Install the Sway session
       --hyprland       Install the Hyprland session
-      --theme <name>   Default theme: modern (default), square, classic, origins or island
+      --theme <name>   Default theme: modern (default), retrowave or aurora
   -h, --help           Show this help
 
 Without a compositor option the installer asks, suggesting the one that matches
@@ -90,7 +90,6 @@ ensure_aur_helper
 install_base_packages
 install_graphics_packages
 install_compositor_packages
-install_matugen || warn "matugen could not be built; wallpaper theming will be unavailable."
 services_audio
 services_session
 install_nerd_font || warn "JetBrainsMono Nerd Font is missing; install it manually to see the icons."

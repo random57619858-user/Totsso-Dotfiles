@@ -23,7 +23,7 @@ class="normal"
 [ "$temp" -ge 72 ] && class="warm"
 [ "$temp" -ge 85 ] && class="hot"
 
-SPAN="<span font_family='Font Awesome 6 Free' weight='bold'>"
+SPAN="<span font_family='Font Awesome 7 Free' weight='bold'>"
 END="</span>"
 
 if [ "${1:-}" = "stack" ]; then

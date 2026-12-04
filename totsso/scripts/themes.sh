@@ -58,33 +58,34 @@ waybar_workspaces_module() {
     esac
 }
 
-render_waybar_config() {
-    local src="$1" dest="$2" module
-    module="$(waybar_workspaces_module)"
-    [ -f "$src" ] || return 1
-    mkdir -p "$(dirname "$dest")"
-    awk -v token="{{WORKSPACES}}" -v value="$module" '
+replace_token() {
+    local src="$1" token="$2" value="$3"
+    awk -v token="$token" -v value="$value" '
         {
             line = $0
             while ((pos = index(line, token)) > 0)
                 line = substr(line, 1, pos - 1) value substr(line, pos + length(token))
             print line
-        }' "$src" > "$dest"
+        }' "$src"
 }
 
-refresh_palette() {
-    local matugen="$HOME/.cargo/bin/matugen" wall mode
-    [ -s "$CONFIG_DIR/waybar/colors.css" ] && return 0
-    [ -x "$matugen" ] || matugen="$(command -v matugen 2>/dev/null)"
-    [ -n "${matugen:-}" ] || return 0
-    wall="$(cat "$HOME/.cache/current_wallpaper" 2>/dev/null)"
-    [ -f "$wall" ] || return 0
-    mode="$(cat "$HOME/.cache/matugen_mode" 2>/dev/null)"
-    case "$mode" in
-        light|dark) ;;
-        *) mode="dark" ;;
-    esac
-    "$matugen" image "$wall" --source-color-index 0 --type scheme-tonal-spot --mode "$mode" >/dev/null 2>&1 || true
+has_battery() {
+    compgen -G "/sys/class/power_supply/BAT*" >/dev/null 2>&1
+}
+
+render_waybar_config() {
+    local src="$1" dest="$2" battery tmp
+    [ -f "$src" ] || return 1
+    if has_battery; then
+        battery='"battery",'
+    else
+        battery=''
+    fi
+    mkdir -p "$(dirname "$dest")"
+    tmp="$(mktemp)" || return 1
+    replace_token "$src" "{{WORKSPACES}}" "$(waybar_workspaces_module)" > "$tmp"
+    replace_token "$tmp" "{{BATTERY}}" "$battery" > "$dest"
+    rm -f "$tmp"
 }
 
 reload_clients() {
@@ -119,7 +120,7 @@ theme_layers() {
 
 apply_theme() {
     local name="$1" quiet="${2:-}"
-    local src="$THEMES_DIR/$name" layers file rel dest
+    local src="$THEMES_DIR/$name" layers file rel dest wall
 
     theme_valid "$name" || return 1
 
@@ -142,7 +143,10 @@ apply_theme() {
     mkdir -p "$(dirname "$STATE_FILE")"
     printf '%s\n' "$name" > "$STATE_FILE"
 
-    refresh_palette
+    wall="$(totsso_theme_wallpaper 2>/dev/null)" || wall=""
+    if [ -n "$wall" ] && [ -x "$CONFIG_DIR/rofi/wallpaper.sh" ]; then
+        "$CONFIG_DIR/rofi/wallpaper.sh" set "$wall" >/dev/null 2>&1 || true
+    fi
 
     if [ -x "$CONFIG_DIR/totsso/scripts/totsso-theme-mode.sh" ]; then
         "$CONFIG_DIR/totsso/scripts/totsso-theme-mode.sh" >/dev/null 2>&1 || true
@@ -179,7 +183,7 @@ theme_list_from_current() {
 
 print_theme_row() {
     local dir="$1" current="$2"
-    local name icon label label_raw summary summary_raw search display pad nbsp
+    local name icon label label_raw search display
 
     [ -d "$dir" ] || return 0
     name="$(basename "$dir")"
@@ -187,13 +191,9 @@ print_theme_row() {
     [ -n "$icon" ] || icon="󰏘"
     label="$(theme_field "$dir" name)"
     [ -n "$label" ] || label="$name"
-    summary="$(theme_field "$dir" summary)"
-    [ -n "$summary" ] || summary="$(theme_field "$dir" description)"
 
     label_raw="$label"
-    summary_raw="$summary"
     label="$(markup_escape "$label_raw")"
-    summary="$(markup_escape "$summary_raw")"
 
     if [ "$name" = "$current" ]; then
         display="<b>✓</b>  $icon  "
@@ -201,16 +201,9 @@ print_theme_row() {
         display="   $icon  "
     fi
 
-    pad=$((9 - ${#label_raw}))
-    nbsp=""
-    while [ "$pad" -gt 0 ]; do
-        nbsp="$nbsp&#160;"
-        pad=$((pad - 1))
-    done
+    display="$display<b>$label</b>"
 
-    display="$display<b>$label</b>$nbsp<span size='small' alpha='60%' style='italic'>$summary</span>"
-
-    search="$name $label_raw $summary_raw"
+    search="$name $label_raw"
     printf '%s\0display\x1f%s\0info\x1f%s\n' "$search" "$display" "$name"
 }
 
@@ -221,9 +214,6 @@ rofi_mode() {
 
     if [ "$retv" != "0" ]; then
         row="${ROFI_INFO:-$row}"
-        case "$row" in
-            __next) row="$(next_theme)" ;;
-        esac
         if ! theme_valid "$row"; then
             row="${1:-}"
             lower="${row,,}"
@@ -237,17 +227,12 @@ rofi_mode() {
         exit 0
     fi
 
-    printf '\0prompt\x1f󰏘  Temas\n'
+    printf '\0prompt\x1f\n'
     printf '\0markup-rows\x1ftrue\n'
-    printf '\0theme\x1flistview { lines: 6; scrollbar: false; }\n'
 
     for name in $(theme_list_from_current "$current"); do
         print_theme_row "$THEMES_DIR/$name" "$current"
     done
-
-    printf '%s\0display\x1f%s\0info\x1f__next\n' \
-        'Siguiente tema' \
-        "󰁔  <b>Siguiente tema</b>   <span size='small' alpha='60%' style='italic'>— rota la lista</span>"
 }
 
 case "${1:-}" in

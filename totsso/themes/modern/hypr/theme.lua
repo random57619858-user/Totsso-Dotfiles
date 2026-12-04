@@ -1,5 +1,5 @@
 return {
-    rounding = 10,
+    rounding = 6,
     rounding_power = 2.4,
     border_size = 2,
     gaps_in = 0,

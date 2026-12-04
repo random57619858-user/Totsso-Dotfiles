@@ -121,7 +121,7 @@ case "${1:-}" in
         retv="${ROFI_RETV:-0}"
         case "$retv" in
             0)
-                printf '\0prompt\x1f󰅌\n'
+                printf '\0prompt\x1f\n'
                 list_entries
                 ;;
             3|10)

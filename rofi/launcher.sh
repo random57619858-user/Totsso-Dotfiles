@@ -4,7 +4,7 @@ ROFI_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/rofi"
 
 exec rofi \
     -show drun \
-    -modi "drun,wallpapers:$ROFI_DIR/wallpaper.sh --modi,clipboard:$ROFI_DIR/clipboard.sh --modi,themes:$HOME/.config/totsso/scripts/themes.sh --modi" \
+    -modi "drun,portapapeles:$ROFI_DIR/clipboard.sh --modi,temas:$HOME/.config/totsso/scripts/themes.sh --modi" \
     -kb-mode-next "Right" \
     -kb-mode-previous "Left" \
     -kb-move-char-back "Control+b" \

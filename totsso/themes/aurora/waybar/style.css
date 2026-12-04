@@ -1,0 +1,241 @@
+@import url("colors.css");
+
+/* Aurora · editorial plano: sin radios, sin sombras.
+   Un solo bloque saturado (workspace activo) y una franja de datos a la derecha. */
+
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrainsMono Nerd Font", "Font Awesome 7 Free", "Font Awesome 6 Free", "Symbols Nerd Font", sans-serif;
+    font-size: 10.5px;
+    font-weight: 500;
+    min-height: 0;
+    min-width: 0;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+window#waybar {
+    background-color: @bg;
+    background-image: linear-gradient(180deg, @bg 0%, @bg_low 100%);
+    border-bottom: 1px solid alpha(@border_strong, 0.55);
+    color: @fg_dim;
+}
+
+tooltip {
+    background: @bg_alt;
+    border: 1px solid @border_strong;
+    border-radius: 0;
+    padding: 6px 9px;
+}
+
+tooltip label {
+    color: @fg;
+    font-size: 10px;
+}
+
+/* ── workspaces: chips; el activo es la única mancha de color ── */
+
+#workspaces {
+    padding: 0 4px 0 6px;
+}
+
+#workspaces button {
+    background: @bg_alt;
+    color: @fg_dim;
+    padding: 0 8px;
+    margin: 4px 1px;
+    min-width: 14px;
+    min-height: 20px;
+    border-radius: 0;
+    font-size: 10.5px;
+    transition: background-color 120ms ease, color 120ms ease;
+}
+
+#workspaces button.empty {
+    background: transparent;
+    color: alpha(@fg_dim, 0.42);
+}
+
+#workspaces button:hover {
+    background: @bg_high;
+    color: @fg;
+}
+
+#workspaces button.active,
+#workspaces button.focused {
+    background: @primary;
+    color: @on_primary;
+    font-weight: 700;
+}
+
+#workspaces button.urgent {
+    background: @error;
+    color: @on_error;
+}
+
+/* ── cava: medidor con chip propio ──────────────────────── */
+
+#custom-cava {
+    background: @bg_alt;
+    margin: 4px 0 4px 2px;
+    padding: 0 9px;
+    color: @tertiary;
+    font-size: 12px;
+    letter-spacing: 0;
+}
+
+#custom-cava.silent {
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+    font-size: 0;
+}
+
+/* ── mpris: texto plano, sin caja (contraste con los chips) ── */
+
+#mpris {
+    padding: 0 12px;
+    color: @fg_dim;
+    font-size: 10px;
+}
+
+#mpris.paused {
+    color: alpha(@fg_dim, 0.65);
+}
+
+#mpris.stopped {
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+    font-size: 0;
+    opacity: 0;
+}
+
+/* ── reloj: el centro óptico, sin caja ──────────────────── */
+
+#clock {
+    padding: 0 18px;
+    color: @fg;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+}
+
+/* ── Info: etiqueta editorial en mayúsculas ─────────────── */
+
+#info {
+    background: @bg_alt;
+    padding: 0;
+    margin: 4px 0 4px 6px;
+}
+
+#custom-info {
+    padding: 0 11px;
+    color: @tertiary;
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: color 120ms ease;
+}
+
+#info.expanded #custom-info,
+#custom-info:hover {
+    color: @primary;
+}
+
+/* ── franja de datos: un solo bloque con separadores ────── */
+
+#backlight,
+#pulseaudio,
+#custom-network,
+#battery,
+#custom-dnd,
+#custom-power,
+#cpu,
+#memory {
+    background: @bg_alt;
+    margin: 4px 0;
+    padding: 0 10px;
+    color: @fg_dim;
+    transition: background-color 120ms ease, color 120ms ease;
+}
+
+#cpu {
+    color: @fg_dim;
+}
+
+#memory {
+    color: @secondary;
+}
+
+#pulseaudio {
+    color: @tertiary;
+}
+
+#custom-network {
+    color: @secondary;
+}
+
+#battery {
+    color: @secondary;
+}
+
+#custom-dnd {
+    color: @primary;
+}
+
+#custom-power {
+    padding: 0 12px 0 10px;
+    margin-right: 6px;
+}
+
+#custom-temperature {
+    background: @bg_alt;
+    margin: 4px 0;
+    padding: 0 10px;
+    color: @tertiary;
+}
+
+#custom-temperature.warm {
+    color: @secondary;
+}
+
+#custom-temperature.hot,
+#battery.warning,
+#custom-dnd.active,
+#custom-network.disconnected,
+#custom-network.disabled {
+    color: @error;
+}
+
+#battery.critical {
+    background: @error_ctr;
+    color: @on_error_ctr;
+}
+
+#battery.charging {
+    color: @primary;
+}
+
+#pulseaudio.muted {
+    color: alpha(@fg_dim, 0.6);
+}
+
+#backlight:hover,
+#pulseaudio:hover,
+#custom-network:hover,
+#battery:hover,
+#custom-dnd:hover,
+#custom-temperature:hover,
+#cpu:hover,
+#memory:hover {
+    background: @bg_high;
+    color: @fg;
+}
+
+#custom-power:hover {
+    background: @bg_high;
+    color: @error;
+}

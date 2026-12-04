@@ -17,7 +17,7 @@
         "group/info",
         "pulseaudio",
         "custom/network",
-        "battery",
+        {{BATTERY}}
         "group/session"
     ],
     "{{WORKSPACES}}": {
@@ -31,18 +31,18 @@
         "tooltip": false
     },
     "mpris": {
-        "format": "<span font_family='Font Awesome 6 Free' weight='bold'></span> {artist} - {title}",
-        "format-paused": "<span font_family='Font Awesome 6 Free' weight='bold'></span> {artist} - {title}",
+        "format": "<span font_family='Font Awesome 7 Free' weight='bold'></span>  {artist} - {title}",
+        "format-paused": "<span font_family='Font Awesome 7 Free' weight='bold'></span>  {artist} - {title}",
         "max-length": 26,
         "tooltip": true,
         "tooltip-format": "{player}\n{title}\n{artist} — {album}\n{length}",
-        "tooltip-format-paused": "⏸ {title}\n{artist} — {album}\n{length}",
+        "tooltip-format-paused": "<span font_family='Font Awesome 7 Free' weight='bold'></span> {title}\n{artist} — {album}\n{length}",
         "on-click": "playerctl play-pause",
         "on-scroll-up": "playerctl next",
         "on-scroll-down": "playerctl previous"
     },
     "clock": {
-        "format": "<span font_family='Font Awesome 6 Free' weight='bold'></span> {:%H:%M  •  %d/%m}",
+        "format": "<span font_family='Font Awesome 7 Free' weight='bold'></span>  {:%H:%M  •  %d/%m}",
         "tooltip": true,
         "tooltip-format": "<tt>{calendar}</tt>",
         "calendar": {
@@ -63,7 +63,7 @@
         "tooltip": true
     },
     "custom/power": {
-        "format": "<span font_family='Font Awesome 6 Free' weight='bold'></span>",
+        "format": "<span font_family='Font Awesome 7 Free' weight='bold'></span>",
         "tooltip": false,
         "on-click": "~/.config/totsso/scripts/totsso-power.sh"
     },
@@ -77,20 +77,20 @@
         "signal": 8
     },
     "cpu": {
-        "format": "<span font_family='Font Awesome 6 Free' weight='bold'></span> {usage}%",
+        "format": "<span font_family='Font Awesome 7 Free' weight='bold'></span>  {usage}%",
         "interval": 2,
         "tooltip": true,
         "tooltip-format": "Load: {load}\nFrequency: {min_frequency} - {max_frequency} GHz\nAverage: {avg_frequency} GHz"
     },
     "memory": {
-        "format": "<span font_family='Font Awesome 6 Free' weight='bold'></span> {percentage}%",
+        "format": "<span font_family='Font Awesome 7 Free' weight='bold'></span>  {percentage}%",
         "interval": 5,
         "tooltip": true,
         "tooltip-format": "Used: {used:0.1f} GiB / {total:0.1f} GiB\nAvailable: {avail:0.1f} GiB"
     },
     "pulseaudio": {
-        "format": "<span font_family='Font Awesome 6 Free' weight='bold'>{icon}</span> {volume}%",
-        "format-muted": "<span font_family='Font Awesome 6 Free' weight='bold'></span> 0%",
+        "format": "<span font_family='Font Awesome 7 Free' weight='bold'>{icon}</span>  {volume}%",
+        "format-muted": "<span font_family='Font Awesome 7 Free' weight='bold'></span>  0%",
         "format-icons": {
             "default": [
                 "",
@@ -107,8 +107,8 @@
             "warning": 30,
             "critical": 15
         },
-        "format": "<span font_family='Font Awesome 6 Free' weight='bold'>{icon}</span> {capacity}%",
-        "format-charging": "<span font_family='Font Awesome 6 Free' weight='bold'></span> {capacity}%",
+        "format": "<span font_family='Font Awesome 7 Free' weight='bold'>{icon}</span>  {capacity}%",
+        "format-charging": "<span font_family='Font Awesome 7 Free' weight='bold'></span>  {capacity}%",
         "format-icons": [
             "",
             "",

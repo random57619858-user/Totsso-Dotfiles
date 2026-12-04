@@ -55,11 +55,11 @@ signal="${signal:-0}"
 if [ -n "$ssid" ]; then
     printf '%s\n' "$ssid" > "$cache" 2>/dev/null
     ip=$(ip -4 -o addr show scope global 2>/dev/null | awk '{ print $4 }' | cut -d/ -f1 | head -n1)
-    icon="<span font_family='Font Awesome 6 Free' weight='bold'>$(wifi_icon "$signal")</span>"
+    icon="<span font_family='Font Awesome 7 Free' weight='bold'>$(wifi_icon "$signal")</span>"
     if [ "$mode" = "icon" ]; then
         text="$icon"
     else
-        text="$icon $ssid"
+        text="$icon  $ssid"
     fi
     printf '{"text": "%s", "class": "wifi", "tooltip": "%s\\n%s\\nSeñal: %s%%"}\n' \
         "$text" "$ssid" "${ip:-no IP}" "$signal"
@@ -69,17 +69,17 @@ fi
 ip=$(ip -4 -o addr show scope global 2>/dev/null | awk '{ print $4 }' | cut -d/ -f1 | head -n1)
 if [ -n "$ip" ]; then
     if [ "$mode" = "icon" ]; then
-        text="<span font_family='Font Awesome 6 Free' weight='bold'></span>"
+        text="<span font_family='Font Awesome 7 Free' weight='bold'></span>"
     else
-        text="<span font_family='Font Awesome 6 Free' weight='bold'></span> $ip"
+        text="<span font_family='Font Awesome 7 Free' weight='bold'></span>  $ip"
     fi
     printf '{"text": "%s", "class": "ethernet", "tooltip": "Ethernet\\n%s"}\n' "$text" "$ip"
     exit 0
 fi
 
 if [ "$mode" = "icon" ]; then
-    text="<span font_family='Font Awesome 6 Free' weight='bold'></span>"
+    text="<span font_family='Font Awesome 7 Free' weight='bold'></span>"
 else
-    text="<span font_family='Font Awesome 6 Free' weight='bold'></span> No network"
+    text="<span font_family='Font Awesome 7 Free' weight='bold'></span>  No network"
 fi
 printf '{"text": "%s", "class": "disconnected", "tooltip": "No connection"}\n' "$text"

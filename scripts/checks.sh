@@ -268,10 +268,10 @@ check_compositor_extras() {
             fi
             ;;
         sway)
-            if pacman -Qq swaylock >/dev/null 2>&1; then
-                ok "swaylock is installed."
+            if pacman -Qq hyprlock >/dev/null 2>&1; then
+                ok "hyprlock is installed."
             else
-                COMPOSITOR_EXTRA_PACKAGES+=(swaylock)
+                COMPOSITOR_EXTRA_PACKAGES+=(hyprlock)
             fi
             ;;
     esac

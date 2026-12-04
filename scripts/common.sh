@@ -251,31 +251,6 @@ render_template() {
     cp -f "$tmp" "$dest"
 }
 
-render_block_template() {
-    local src="$1" dest="$2" token="$3" block_file="$4"
-    if [ ! -f "$src" ]; then
-        warn "Template not found: $src"
-        return 0
-    fi
-    if [ ! -f "$block_file" ]; then
-        warn "Template block not found: $block_file"
-        return 0
-    fi
-    mkdir -p "$(dirname "$dest")"
-    awk -v token="$token" -v block="$block_file" '
-        {
-            if (index($0, token) > 0) {
-                while ((getline line < block) > 0) print line
-                close(block)
-                rest = $0
-                gsub(token, "", rest)
-                if (rest != "") print rest
-                next
-            }
-            print
-        }' "$src" > "$dest"
-}
-
 install_nerd_font() {
     step "Installing fonts"
     if command -v fc-list >/dev/null 2>&1 && fc-list 2>/dev/null | grep -qi "JetBrainsMono Nerd Font"; then
@@ -298,39 +273,6 @@ install_nerd_font() {
         fi
     else
         fail "Failed to download the font. Check your internet connection or the URL."
-        return 1
-    fi
-}
-
-install_matugen() {
-    step "Installing matugen"
-
-    if command -v matugen >/dev/null 2>&1 || [ -x "$HOME/.cargo/bin/matugen" ]; then
-        ok "matugen is already installed."
-        return 0
-    fi
-
-    if ! command -v cargo >/dev/null 2>&1; then
-        info "cargo not found. Installing rustup..."
-        repo_install rustup || return 1
-        rustup default stable >/dev/null 2>&1 || true
-    fi
-
-    if [ -f "$HOME/.cargo/env" ]; then
-        . "$HOME/.cargo/env"
-    fi
-    export PATH="$HOME/.cargo/bin:$PATH"
-
-    if ! command -v cargo >/dev/null 2>&1; then
-        fail "cargo is still not available. Could not install matugen."
-        return 1
-    fi
-
-    info "Building and installing matugen via cargo (this may take a while)..."
-    if cargo install matugen --locked; then
-        ok "matugen installed at $HOME/.cargo/bin/matugen"
-    else
-        fail "Failed to install matugen via cargo."
         return 1
     fi
 }
@@ -362,12 +304,27 @@ trizen_enable_sudoloop() {
     ok "trizen sudo_autorepeat enabled."
 }
 
+theme_wallpaper_name() {
+    local theme meta
+    theme="$(head -n1 "$HOME/.config/totsso/theme" 2>/dev/null)"
+    [ -n "$theme" ] || return 1
+    meta="$HOME/.config/totsso/themes/$theme/meta.conf"
+    [ -r "$meta" ] || return 1
+    sed -n 's/^wallpaper=//p' "$meta" | head -n1
+}
+
 apply_default_wallpaper() {
     local dir="$1"
     local picker="$HOME/.config/rofi/wallpaper.sh"
-    local default_wall=""
+    local default_wall="" theme_wall=""
 
     [ -d "$dir" ] || return 0
+
+    theme_wall="$(theme_wallpaper_name 2>/dev/null)" || theme_wall=""
+    if [ -n "$theme_wall" ] && [ -f "$dir/$theme_wall" ]; then
+        ok "Theme wallpaper applied: $theme_wall"
+        return 0
+    fi
 
     if [ -f "$dir/Kita.png" ]; then
         default_wall="$dir/Kita.png"
@@ -377,18 +334,18 @@ apply_default_wallpaper() {
             sort | head -n1)"
     fi
 
-    [ -n "$default_wall" ] || { warn "No wallpapers found; skipping palette generation."; return 0; }
+    [ -n "$default_wall" ] || { warn "No wallpapers found; skipping wallpaper selection."; return 0; }
 
     if [ ! -x "$picker" ]; then
-        warn "Wallpaper script not found; skipping palette generation."
+        warn "Wallpaper script not found; skipping wallpaper selection."
         return 0
     fi
 
-    info "Applying default wallpaper and generating the color palette..."
+    info "Applying the default wallpaper..."
     if "$picker" set "$default_wall" >/dev/null 2>&1; then
-        ok "Palette generated from $(basename "$default_wall")."
+        ok "Wallpaper applied: $(basename "$default_wall")"
     else
-        warn "Could not generate the palette from $(basename "$default_wall")."
+        warn "Could not apply the wallpaper $(basename "$default_wall")."
     fi
 }
 

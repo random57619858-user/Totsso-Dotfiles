@@ -215,7 +215,7 @@ check_requirements() {
     local free_kb
     free_kb="$(df -Pk / | awk 'NR==2 { print $4 }')"
     if [ -n "$free_kb" ] && [ "$free_kb" -lt 4194304 ]; then
-        warn "Less than 4 GiB free on /. The build of matugen needs a few gigabytes."
+        warn "Less than 4 GiB free on /."
     else
         ok "Enough disk space on /."
     fi

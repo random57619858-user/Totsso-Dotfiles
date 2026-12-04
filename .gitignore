@@ -1,14 +1,3 @@
-# Matugen generated files
-sway/colors.conf
-hypr/colors.lua
-hypr/colors.conf
-hypr/hyprlock-colors.conf
-waybar/colors.css
-rofi/colors.rasi
-kitty/colors.conf
-mako/colors.conf
-wlogout/colors.css
-
 # Installer artifacts
 backup/
 .cache/
