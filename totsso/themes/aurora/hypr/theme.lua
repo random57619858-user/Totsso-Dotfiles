@@ -12,6 +12,10 @@ return {
     shadow_range = 10,
     shadow_render_power = 3,
     blur = true,
-    blur_size = 5,
+    blur_size = 6,
     blur_passes = 3,
+    blur_vibrancy = 0.20,
+    blur_contrast = 1.05,
+    blur_brightness = 1.06,
+    blur_noise = 0.02,
 }

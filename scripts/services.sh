@@ -86,6 +86,7 @@ write_session_autostart() {
     local profile="$1" cmd="$2" desktop
     case "$COMPOSITOR" in
         hyprland) desktop="Hyprland" ;;
+        niri) desktop="niri" ;;
         *) desktop="sway" ;;
     esac
 
@@ -269,6 +270,7 @@ services_portal_reload() {
     case "${PORTAL_BACKEND:-}" in
         hyprland) backend="xdg-desktop-portal-hyprland" ;;
         wlr) backend="xdg-desktop-portal-wlr" ;;
+        gnome) backend="xdg-desktop-portal-gnome" ;;
     esac
 
     if [ "$INIT_SYSTEM" = "systemd" ]; then

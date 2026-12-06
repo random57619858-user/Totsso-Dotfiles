@@ -3,7 +3,7 @@
 BASE_PACKAGES=(
     kitty fish rofi waybar cava nautilus nwg-look
     mako libnotify wl-clipboard grim slurp ffmpeg cliphist
-    playerctl brightnessctl
+    playerctl brightnessctl mpv-mpris
     imagemagick python dconf
     xdg-user-dirs xdg-desktop-portal xdg-desktop-portal-gtk
     polkit
@@ -19,6 +19,11 @@ SWAY_PACKAGES=(
 HYPRLAND_PACKAGES=(
     hyprland hyprpaper hyprlock
     xorg-xwayland
+    wlogout
+)
+
+NIRI_PACKAGES=(
+    niri swaybg xwayland-satellite hyprlock
     wlogout
 )
 
@@ -49,6 +54,7 @@ compositor_package_set() {
     case "$COMPOSITOR" in
         sway) printf '%s\n' "${SWAY_PACKAGES[@]}" ;;
         hyprland) printf '%s\n' "${HYPRLAND_PACKAGES[@]}" ;;
+        niri) printf '%s\n' "${NIRI_PACKAGES[@]}" ;;
     esac
     if [ -n "${PORTAL_PACKAGE:-}" ]; then
         printf '%s\n' "$PORTAL_PACKAGE"
@@ -225,6 +231,9 @@ install_compositor_packages() {
             ;;
         hyprland)
             command -v Hyprland >/dev/null 2>&1 || warn "Hyprland is still missing; check your repositories or the AUR."
+            ;;
+        niri)
+            command -v niri >/dev/null 2>&1 || warn "niri is still missing; check your repositories."
             ;;
     esac
 }

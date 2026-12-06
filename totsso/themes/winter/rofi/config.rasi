@@ -1,0 +1,151 @@
+@import "colors.rasi"
+
+configuration {
+    font:                "JetBrainsMono Nerd Font 12";
+    show-icons:          true;
+    icon-theme:          "Fluent-dark";
+    drun-display-format: "{name}";
+    display-drun:        "";
+    display-portapapeles:"";
+    display-temas:       "";
+    display-wallpapers:  "";
+    disable-history:     false;
+    sidebar-mode:        false;
+    hover-select:        true;
+    drun-match-fields:   "name,generic,exec,categories,keywords";
+}
+
+* {
+    background-color: @bg-base;
+    text-color:       @fg-main;
+    border-radius:    0;
+    font:             "JetBrainsMono Nerd Font 12";
+    margin:           0;
+    padding:          0;
+
+    normal-background:            @bg-base;
+    normal-foreground:            @fg-main;
+    alternate-normal-background:  @bg-base;
+    alternate-normal-foreground:  @fg-main;
+    selected-normal-background:   @bg-selected;
+    selected-normal-foreground:   @fg-selected;
+    active-background:            @bg-surface;
+    active-foreground:            @accent;
+    urgent-background:            @bg-selected;
+    urgent-foreground:            @error;
+}
+
+window {
+    background-color: @bg-base;
+    border:           1px;
+    border-color:     @outline;
+    width:            580px;
+    padding:          0;
+    location:         center;
+    anchor:           center;
+}
+
+mainbox {
+    background-color: @bg-base;
+    spacing:          0;
+    padding:          0;
+    children:         [ inputbar, listview, mode-switcher ];
+}
+
+inputbar {
+    background-color: @bg-surface;
+    border:           0 0 1 0;
+    border-color:     @accent;
+    padding:          16px 18px;
+    spacing:          12px;
+    children:         [ prompt, entry ];
+}
+
+prompt {
+    background-color: @bg-surface;
+    text-color:       @accent;
+    padding:          0;
+    margin:           0 10px 0 0;
+    font:             "JetBrainsMono Nerd Font Medium 12";
+}
+
+entry {
+    background-color: @bg-surface;
+    text-color:       @fg-bright;
+    placeholder:      "";
+    placeholder-color:@fg-muted;
+    cursor:           text;
+    font:             "JetBrainsMono Nerd Font 12";
+    padding:          0;
+}
+
+case-indicator, message, textbox {
+    background-color: @bg-base;
+    text-color:       @fg-muted;
+}
+
+listview {
+    background-color: @bg-base;
+    border:           0;
+    columns:          1;
+    lines:            8;
+    spacing:          0;
+    cycle:            true;
+    dynamic:          true;
+    scrollbar:        false;
+    fixed-height:     false;
+    padding:          0;
+    margin:           0;
+}
+
+element {
+    background-color: @bg-base;
+    text-color:       @fg-main;
+    border:           0 0 1 0;
+    border-color:     @hairline;
+    padding:          12px 20px;
+    spacing:          14px;
+}
+
+element selected {
+    background-color: @bg-selected;
+    text-color:       @fg-selected;
+    border:           0 0 1 3;
+    border-color:     @accent;
+}
+
+element-icon {
+    background-color: transparent;
+    size:             28px;
+    padding:          0;
+    margin:           0;
+}
+
+element-text {
+    background-color: transparent;
+    text-color:       inherit;
+    vertical-align:   0.5;
+    letter-spacing:   0.5px;
+}
+
+mode-switcher {
+    background-color: @bg-surface;
+    border:           1px 0 0 0;
+    border-color:     @hairline;
+    spacing:          0;
+    padding:          0;
+}
+
+button {
+    background-color: @bg-surface;
+    text-color:       @fg-muted;
+    border:           0;
+    padding:          11px 14px;
+    font:             "JetBrainsMono Nerd Font 12";
+    horizontal-align: 0.5;
+}
+
+button selected {
+    background-color: @bg-field;
+    text-color:       @accent;
+}

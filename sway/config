@@ -22,7 +22,7 @@ exec $scripts/totsso-session-start.sh
 
 bindsym $mod+q exec $term
 bindsym $mod+d exec $menu
-bindsym $mod+w exec $HOME/.config/rofi/wallpaper.sh
+bindsym $mod+w exec $menu -show wallpapers
 bindsym $mod+t exec $menu -show temas
 bindsym $mod+a exec $menu -show portapapeles
 bindsym $mod+c kill

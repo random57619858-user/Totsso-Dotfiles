@@ -19,4 +19,6 @@ if status is-interactive
     abbr -a dots 'cd ~/Totsso-Dotfiles'
     abbr -a upd 'sudo pacman -Syu'
     abbr -a themes '~/.config/totsso/scripts/themes.sh'
+
+    command -q fastfetch; and fastfetch
 end

@@ -47,7 +47,7 @@ list_wallpapers() {
     while IFS= read -r file; do
         [ -f "$file" ] || continue
         name="$(basename "$file")"
-        thumb="$THUMB_DIR/${name%.*}.png"
+        thumb="$THUMB_DIR/$name.png"
         thumb="$(make_thumb "$file" "$thumb")" || thumb=""
 
         if [ "$file" = "$cur" ]; then

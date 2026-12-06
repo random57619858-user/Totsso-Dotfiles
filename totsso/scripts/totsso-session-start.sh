@@ -20,8 +20,32 @@ export_activation_env() {
             dbus-update-activation-environment "${args[@]}" DISPLAY \
                 XDG_SESSION_DESKTOP HYPRLAND_INSTANCE_SIGNATURE >/dev/null 2>&1
             ;;
+        niri)
+            dbus-update-activation-environment "${args[@]}" NIRI_SOCKET \
+                XDG_SESSION_DESKTOP >/dev/null 2>&1
+            ;;
     esac
     return 0
+}
+
+fix_dbus_session() {
+    local addr="${DBUS_SESSION_BUS_ADDRESS:-}" path runtime
+    case "$addr" in
+        unix:path=*)
+            path="${addr#unix:path=}"
+            path="${path%%,*}"
+            [ -S "$path" ] && return 0
+            ;;
+        "")
+            return 0
+            ;;
+        *)
+            return 0
+            ;;
+    esac
+    runtime="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+    [ -S "$runtime/bus" ] || return 0
+    export DBUS_SESSION_BUS_ADDRESS="unix:path=$runtime/bus"
 }
 
 launch() {
@@ -30,6 +54,12 @@ launch() {
     command -v "$bin" >/dev/null 2>&1 || return 0
     pgrep -x "$bin" >/dev/null 2>&1 && return 0
     setsid "$@" >/dev/null 2>&1 </dev/null &
+    return 0
+}
+
+start_niri_extras() {
+    [ "$COMPOSITOR" = "niri" ] || return 0
+    mkdir -p "$HOME/Pictures/Screenshots" 2>/dev/null || true
     return 0
 }
 
@@ -49,7 +79,13 @@ start_polkit_agent() {
     return 0
 }
 
+fix_dbus_session
 export_activation_env
+
+if [ -x "$SCRIPTS_DIR/themes.sh" ]; then
+    "$SCRIPTS_DIR/themes.sh" refresh-waybar >/dev/null 2>&1 || true
+fi
+
 launch waybar waybar
 launch mako mako
 if [ "$COMPOSITOR" = "hyprland" ]; then
@@ -59,6 +95,7 @@ if [ "$COMPOSITOR" = "hyprland" ]; then
         *) launch hyprpaper hyprpaper ;;
     esac
 fi
+start_niri_extras
 start_polkit_agent
 start_clipboard_watchers
 

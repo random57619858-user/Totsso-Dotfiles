@@ -1,0 +1,153 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 30,
+    "spacing": 0,
+    "margin-top": 0,
+    "margin-left": 0,
+    "margin-right": 0,
+    "modules-left": [
+        "{{WORKSPACES}}",
+        "custom/cava",
+        "mpris"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "group/info",
+        "backlight",
+        "pulseaudio",
+        "custom/network",
+        {{BATTERY}}
+        "custom/dnd",
+        "custom/power"
+    ],
+    "{{WORKSPACES}}": {
+        "all-outputs": true,
+        "format": "{{WORKSPACE_FORMAT}}",
+        "tooltip": false
+    },
+    "custom/cava": {
+        "exec": "~/.config/waybar/cava.sh",
+        "return-type": "json",
+        "format": "{text}",
+        "tooltip": false
+    },
+    "mpris": {
+        "format": "<span font_family='Font Awesome 7 Free' weight='bold'></span>  {artist} — {title}",
+        "format-paused": "<span font_family='Font Awesome 7 Free' weight='bold'></span>  {artist} — {title}",
+        "max-length": 26,
+        "tooltip": true,
+        "tooltip-format": "{player}\n{title}\n{artist} — {album}\n{length}",
+        "tooltip-format-paused": "<span font_family='Font Awesome 7 Free' weight='bold'></span> {title}\n{artist} — {album}\n{length}",
+        "on-click": "playerctl play-pause",
+        "on-scroll-up": "playerctl next",
+        "on-scroll-down": "playerctl previous"
+    },
+    "clock": {
+        "format": "❄  {:%H:%M  •  %d/%m}",
+        "tooltip": true,
+        "tooltip-format": "<tt>{calendar}</tt>",
+        "calendar": {
+            "mode": "month",
+            "mode-mon-col": 3,
+            "weeks-pos": "right",
+            "on-scroll": 1,
+            "format": {
+                "today": "<b><u>{}</u></b>"
+            }
+        }
+    },
+    "group/info": {
+        "orientation": "horizontal",
+        "drawer": {
+            "transition-duration": 200,
+            "children-class": "drawer-info",
+            "transition-left-to-right": false
+        },
+        "modules": [
+            "custom/info",
+            "cpu",
+            "memory"
+        ]
+    },
+    "custom/info": {
+        "format": "INFO",
+        "tooltip": false
+    },
+    "cpu": {
+        "format": "<span font_family='Font Awesome 7 Free' weight='bold'></span>  {usage}%",
+        "interval": 2,
+        "tooltip": true,
+        "tooltip-format": "Load: {load}\nFrequency: {min_frequency} - {max_frequency} GHz\nAverage: {avg_frequency} GHz"
+    },
+    "memory": {
+        "format": "<span font_family='Font Awesome 7 Free' weight='bold'></span>  {percentage}%",
+        "interval": 5,
+        "tooltip": true,
+        "tooltip-format": "Used: {used:0.1f} GiB / {total:0.1f} GiB\nAvailable: {avail:0.1f} GiB"
+    },
+    "backlight": {
+        "format": "<span font_family='Font Awesome 7 Free' weight='bold'></span>  {percent}%",
+        "tooltip": false,
+        "on-scroll-up": "brightnessctl set 5%+",
+        "on-scroll-down": "brightnessctl set 5%-"
+    },
+    "pulseaudio": {
+        "format": "<span font_family='Font Awesome 7 Free' weight='bold'>{icon}</span>  {volume}%",
+        "format-muted": "<span font_family='Font Awesome 7 Free' weight='bold'></span>  0%",
+        "format-icons": {
+            "default": [
+                "",
+                "",
+                ""
+            ]
+        },
+        "tooltip": true,
+        "tooltip-format": "Volume: {volume}%",
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-scroll-up": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+    },
+    "custom/network": {
+        "exec": "~/.config/waybar/net.sh",
+        "interval": 5,
+        "return-type": "json",
+        "format": "{}",
+        "tooltip": true
+    },
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "<span font_family='Font Awesome 7 Free' weight='bold'>{icon}</span>  {capacity}%",
+        "format-charging": "<span font_family='Font Awesome 7 Free' weight='bold'></span>  {capacity}%",
+        "format-icons": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+        ],
+        "tooltip": true,
+        "tooltip-format": "{timeTo}\n{capacity}% · {power}W"
+    },
+    "custom/dnd": {
+        "exec": "~/.config/waybar/dnd.sh status",
+        "interval": 2,
+        "return-type": "json",
+        "format": "{}",
+        "tooltip": true,
+        "on-click": "~/.config/waybar/dnd.sh toggle; pkill -RTMIN+8 waybar",
+        "signal": 8
+    },
+    "custom/power": {
+        "format": "<span font_family='Font Awesome 7 Free' weight='bold'></span>",
+        "tooltip": false,
+        "on-click": "~/.config/totsso/scripts/totsso-power.sh"
+    }
+}

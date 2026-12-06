@@ -54,7 +54,15 @@ next_theme() {
 waybar_workspaces_module() {
     case "$(totsso_compositor 2>/dev/null)" in
         hyprland) printf 'hyprland/workspaces' ;;
+        niri) printf 'niri/workspaces' ;;
         *) printf 'sway/workspaces' ;;
+    esac
+}
+
+waybar_workspace_format() {
+    case "$(totsso_compositor 2>/dev/null)" in
+        niri) printf '{value}' ;;
+        *) printf '{name}' ;;
     esac
 }
 
@@ -84,8 +92,17 @@ render_waybar_config() {
     mkdir -p "$(dirname "$dest")"
     tmp="$(mktemp)" || return 1
     replace_token "$src" "{{WORKSPACES}}" "$(waybar_workspaces_module)" > "$tmp"
-    replace_token "$tmp" "{{BATTERY}}" "$battery" > "$dest"
-    rm -f "$tmp"
+    replace_token "$tmp" "{{WORKSPACE_FORMAT}}" "$(waybar_workspace_format)" > "$tmp.format"
+    replace_token "$tmp.format" "{{BATTERY}}" "$battery" > "$dest"
+    rm -f "$tmp" "$tmp.format"
+}
+
+refresh_waybar() {
+    local current src
+    current="$(theme_current)" || return 1
+    src="$THEMES_DIR/$current"
+    [ -f "$src/waybar/config.template" ] || return 1
+    render_waybar_config "$src/waybar/config.template" "$CONFIG_DIR/waybar/config"
 }
 
 reload_clients() {
@@ -108,6 +125,9 @@ theme_layers() {
     if [ -f "$CONFIG_DIR/hypr/hyprland.lua" ]; then
         layers+=(hyprland)
     fi
+    if [ -f "$CONFIG_DIR/niri/config.kdl" ]; then
+        layers+=(niri)
+    fi
     if [ "${#layers[@]}" -eq 0 ]; then
         fallback="$(totsso_compositor 2>/dev/null)" || fallback=""
         [ -n "$fallback" ] || fallback="$(cat "$CONFIG_DIR/totsso/compositor" 2>/dev/null)"
@@ -121,24 +141,52 @@ theme_layers() {
 apply_theme() {
     local name="$1" quiet="${2:-}"
     local src="$THEMES_DIR/$name" layers file rel dest wall
+    local manifest="$CONFIG_DIR/totsso/theme-files"
+    local new_manifest tmp_niri
 
     theme_valid "$name" || return 1
 
     layers="$(theme_layers)"
+    new_manifest="$(mktemp)" || return 1
+
     while IFS= read -r file; do
         rel="${file#$src/}"
         case "$rel" in
             meta.conf) continue ;;
             waybar/config.template) continue ;;
             sway/*) printf '%s\n' "$layers" | grep -qx sway || continue ;;
+            niri/*) printf '%s\n' "$layers" | grep -qx niri || continue ;;
             hypr/theme.lua) printf '%s\n' "$layers" | grep -qx hyprland || continue ;;
+            hypr/*)
+                printf '%s\n' "$layers" | grep -qx hyprland ||
+                    printf '%s\n' "$layers" | grep -qx sway ||
+                    printf '%s\n' "$layers" | grep -qx niri || continue
+                ;;
         esac
         dest="$CONFIG_DIR/$rel"
         mkdir -p "$(dirname "$dest")"
         cp -f "$file" "$dest"
+        printf '%s\n' "$rel" >> "$new_manifest"
     done < <(find "$src" -type f 2>/dev/null | sort)
 
     render_waybar_config "$src/waybar/config.template" "$CONFIG_DIR/waybar/config"
+
+    if [ -f "$manifest" ]; then
+        while IFS= read -r rel; do
+            [ -n "$rel" ] || continue
+            grep -qxF "$rel" "$new_manifest" || rm -f "$CONFIG_DIR/$rel"
+        done < "$manifest"
+    fi
+    mv -f "$new_manifest" "$manifest"
+
+    if printf '%s\n' "$layers" | grep -qx niri && [ -f "$CONFIG_DIR/niri/config.base.kdl" ]; then
+        tmp_niri="$(mktemp)" || return 1
+        cat "$CONFIG_DIR/niri/config.base.kdl" > "$tmp_niri"
+        if [ -f "$CONFIG_DIR/niri/theme.kdl" ]; then
+            cat "$CONFIG_DIR/niri/theme.kdl" >> "$tmp_niri"
+        fi
+        mv -f "$tmp_niri" "$CONFIG_DIR/niri/config.kdl"
+    fi
 
     mkdir -p "$(dirname "$STATE_FILE")"
     printf '%s\n' "$name" > "$STATE_FILE"
@@ -261,6 +309,9 @@ case "${1:-}" in
     next)
         apply_theme "$(next_theme)" "${2:-}"
         ;;
+    refresh-waybar)
+        refresh_waybar
+        ;;
     --modi)
         rofi_mode "${2:-}"
         ;;
@@ -273,6 +324,7 @@ Commands:
   current           print the active theme
   set <theme>       apply a theme (--no-reload to skip client reloads)
   next              cycle to the next theme
+  refresh-waybar    re-render waybar/config for the current compositor
   --modi [row]      rofi script mode (used by the launcher)
 EOF
         exit 1

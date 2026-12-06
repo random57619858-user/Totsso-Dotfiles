@@ -191,18 +191,6 @@ tooltip label {
     margin-right: 6px;
 }
 
-#custom-temperature {
-    background: @bg_alt;
-    margin: 4px 0;
-    padding: 0 10px;
-    color: @tertiary;
-}
-
-#custom-temperature.warm {
-    color: @secondary;
-}
-
-#custom-temperature.hot,
 #battery.warning,
 #custom-dnd.active,
 #custom-network.disconnected,
@@ -228,7 +216,6 @@ tooltip label {
 #custom-network:hover,
 #battery:hover,
 #custom-dnd:hover,
-#custom-temperature:hover,
 #cpu:hover,
 #memory:hover {
     background: @bg_high;

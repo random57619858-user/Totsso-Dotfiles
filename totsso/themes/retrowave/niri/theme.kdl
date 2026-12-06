@@ -1,0 +1,51 @@
+layout {
+    gaps 8
+    center-focused-column "never"
+
+    default-column-width { proportion 1.0; }
+
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+        proportion 1.0
+    }
+
+    focus-ring {
+        width 2
+        active-color "#e87ea6"
+        inactive-color "#463450"
+        urgent-color "#f08a8a"
+    }
+
+    border {
+        off
+    }
+
+    shadow {
+        off
+    }
+}
+
+window-rule {
+    geometry-corner-radius 0
+    clip-to-geometry true
+}
+
+blur {
+    passes 2
+    offset 2.0
+    noise 0.03
+    saturation 1.35
+}
+
+layer-rule {
+    match namespace="wlogout"
+
+    background-effect {
+        blur true
+        xray true
+        noise 0.03
+        saturation 1.35
+    }
+}

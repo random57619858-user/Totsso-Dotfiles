@@ -51,6 +51,7 @@ environment_summary() {
             ok "Recommended compositor for this init: Sway"
             ;;
     esac
+    ok "Niri is also supported on both init systems."
 }
 
 check_not_root() {
@@ -110,7 +111,7 @@ available_in_repos() {
 
 select_compositor() {
     case "${COMPOSITOR:-}" in
-        sway|hyprland) return 0 ;;
+        sway|hyprland|niri) return 0 ;;
     esac
 
     local default="hyprland"
@@ -120,11 +121,12 @@ select_compositor() {
     case "$DISTRO_ID" in
         artix) default="sway" ;;
     esac
-    for existing in "$HOME/.config/hypr/hyprland.lua" "$HOME/.config/sway/config"; do
+    for existing in "$HOME/.config/hypr/hyprland.lua" "$HOME/.config/sway/config" "$HOME/.config/niri/config.kdl"; do
         [ -f "$existing" ] || continue
         case "$existing" in
             *hyprland.lua) default="hyprland" ;;
             *sway/*) default="sway" ;;
+            *niri/*) default="niri" ;;
         esac
     done
 
@@ -135,17 +137,24 @@ select_compositor() {
     fi
 
     step "Compositor"
-    printf "   %b%s%b\n" "$GRAY" "Both use the same dotfiles, the same bar and the same launcher." "$RESET"
-    printf "   %b%s%b\n\n" "$GRAY" "Only the session layer changes: Sway uses a text config, Hyprland uses Lua." "$RESET"
+    printf "   %b%s%b\n" "$GRAY" "All three use the same dotfiles, the same bar and the same launcher." "$RESET"
+    printf "   %b%s%b\n\n" "$GRAY" "Only the session layer changes: Sway uses a text config, Hyprland uses Lua and Niri uses KDL." "$RESET"
     printf "   %b1)%b %bSway%b     %bwlroots · tiling · no animations%b\n" "$YELLOW" "$RESET" "$WHITE" "$RESET" "$GRAY" "$RESET"
-    printf "   %b2)%b %bHyprland%b %bwlroots · tiling · blur and animations%b\n\n" "$YELLOW" "$RESET" "$WHITE" "$RESET" "$GRAY" "$RESET"
+    printf "   %b2)%b %bHyprland%b %bwlroots · tiling · blur and animations%b\n" "$YELLOW" "$RESET" "$WHITE" "$RESET" "$GRAY" "$RESET"
+    printf "   %b3)%b %bNiri%b     %bsmithay · scrollable columns · dynamic workspaces%b\n\n" "$YELLOW" "$RESET" "$WHITE" "$RESET" "$GRAY" "$RESET"
 
-    local reply="" attempt=0
+    local reply="" attempt=0 default_reply
+    case "$default" in
+        sway) default_reply="1" ;;
+        niri) default_reply="3" ;;
+        *) default_reply="2" ;;
+    esac
     while [ "$attempt" -lt 3 ]; do
-        reply="$(ask "Choose compositor [1-2]" "$([ "$default" = sway ] && printf 1 || printf 2)")"
+        reply="$(ask "Choose compositor [1-3]" "$default_reply")"
         case "${reply//[[:space:]]/}" in
             1) COMPOSITOR="sway"; break ;;
             2) COMPOSITOR="hyprland"; break ;;
+            3) COMPOSITOR="niri"; break ;;
             *) warn "Invalid option: ${reply:-<empty>}" ;;
         esac
         attempt=$((attempt + 1))
@@ -163,6 +172,7 @@ compositor_packages() {
     case "$COMPOSITOR" in
         sway) printf '%s\n' sway swaybg ;;
         hyprland) printf '%s\n' hyprland hyprpaper ;;
+        niri) printf '%s\n' niri swaybg xwayland-satellite ;;
     esac
 }
 
@@ -182,10 +192,10 @@ validate_compositor() {
         ok "$COMPOSITOR is available in the configured repositories."
     fi
 
-    if [ "$COMPOSITOR" = "hyprland" ] && [ "$INIT_SYSTEM" = "openrc" ]; then
-        warn "Hyprland on OpenRC runs through elogind; it is not the upstream default."
+    if [ "$COMPOSITOR" != "sway" ] && [ "$INIT_SYSTEM" = "openrc" ]; then
+        warn "$COMPOSITOR on OpenRC runs through elogind; it is not the upstream default."
         warn "The next checks verify PAM, seats, portals and polkit, which are the usual failures."
-        if ! confirm "Continue with Hyprland on OpenRC?"; then
+        if ! confirm "Continue with $COMPOSITOR on OpenRC?"; then
             fail "Installation cancelled by user."
             exit 1
         fi
@@ -238,7 +248,7 @@ check_requirements() {
     fi
 
     local existing=()
-    for dir in sway hypr waybar rofi kitty; do
+    for dir in sway hypr niri waybar rofi kitty; do
         [ -d "$HOME/.config/$dir" ] && existing+=("$dir")
     done
     if [ "${#existing[@]}" -gt 0 ]; then

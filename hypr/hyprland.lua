@@ -8,7 +8,6 @@ hl.monitor({
 local terminal    = "kitty"
 local menu        = "$HOME/.config/rofi/launcher.sh"
 local scripts     = "$HOME/.config/totsso/scripts"
-local wallpaper   = "$HOME/.config/rofi/wallpaper.sh"
 
 hl.on("hyprland.start", function ()
     hl.exec_cmd(scripts .. "/totsso-session-start.sh")
@@ -35,8 +34,12 @@ local theme_settings = {
     shadow_range = 10,
     shadow_render_power = 3,
     blur = true,
-    blur_size = 4,
+    blur_size = 6,
     blur_passes = 3,
+    blur_vibrancy = 0.18,
+    blur_contrast = 1.04,
+    blur_brightness = 1.05,
+    blur_noise = 0.015,
 }
 
 local home = os.getenv("HOME") or ""
@@ -78,11 +81,19 @@ hl.config({
         },
 
         blur = {
-            enabled        = theme_settings.blur,
-            size           = theme_settings.blur_size,
-            passes         = theme_settings.blur_passes,
-            vibrancy       = 0.1,
-            ignore_opacity = true,
+            enabled           = theme_settings.blur,
+            size              = theme_settings.blur_size,
+            passes            = theme_settings.blur_passes,
+            vibrancy          = theme_settings.blur_vibrancy,
+            vibrancy_darkness = 0.0,
+            contrast          = theme_settings.blur_contrast,
+            brightness        = theme_settings.blur_brightness,
+            noise             = theme_settings.blur_noise,
+            ignore_opacity    = true,
+            new_optimizations = true,
+            xray              = false,
+            popups            = true,
+            input_methods     = true,
         },
     },
 
@@ -159,7 +170,7 @@ local mainMod = "SUPER"
 
 hl.bind(mainMod .. " + Q",     hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + D",     hl.dsp.exec_cmd(menu))
-hl.bind(mainMod .. " + W",     hl.dsp.exec_cmd(wallpaper))
+hl.bind(mainMod .. " + W",     hl.dsp.exec_cmd(menu .. " -show wallpapers"))
 hl.bind(mainMod .. " + T",     hl.dsp.exec_cmd(menu .. " -show temas"))
 hl.bind(mainMod .. " + C",     hl.dsp.window.close())
 hl.bind(mainMod .. " + V",     hl.dsp.window.float({ action = "toggle" }))

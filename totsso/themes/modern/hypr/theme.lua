@@ -14,4 +14,8 @@ return {
     blur = true,
     blur_size = 6,
     blur_passes = 3,
+    blur_vibrancy = 0.16,
+    blur_contrast = 1.03,
+    blur_brightness = 1.04,
+    blur_noise = 0.015,
 }

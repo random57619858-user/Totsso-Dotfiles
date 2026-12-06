@@ -55,6 +55,7 @@ deploy_common_configs() {
     prepare_target "mako" "$HOME/.config/mako"
     prepare_target "wlogout" "$HOME/.config/wlogout"
     copy_file "$DOTFILES_DIR/wlogout/layout" "$HOME/.config/wlogout/layout" "wlogout"
+
     prepare_target "hypr" "$HOME/.config/hypr"
     copy_file "$DOTFILES_DIR/hypr/player.sh" "$HOME/.config/hypr/player.sh" "hypr"
 }
@@ -76,6 +77,17 @@ EOF
     warn "Hyprlock colors were missing; a neutral fallback was written."
 }
 
+ensure_niri_session_bus() {
+    local file="/usr/share/wayland-sessions/niri.desktop"
+    [ -f "$file" ] || return 0
+    grep -q '^Exec=dbus-launch' "$file" 2>/dev/null || return 0
+    if sudo -n sed -i -E 's|^Exec=dbus-launch --exit-with-session |Exec=dbus-run-session -- |' "$file" 2>/dev/null; then
+        ok "Niri session now starts through dbus-run-session."
+    else
+        note "Run this once for notifications, mpris and the portal: sudo sed -i -E 's|^Exec=dbus-launch --exit-with-session |Exec=dbus-run-session -- |' $file"
+    fi
+}
+
 deploy_session_configs() {
     case "$COMPOSITOR" in
         sway)
@@ -89,6 +101,11 @@ deploy_session_configs() {
             copy_file "$DOTFILES_DIR/hypr/hyprland.lua" "$HOME/.config/hypr/hyprland.lua" "hypr"
             copy_file "$DOTFILES_DIR/hypr/hyprpaper.conf" "$HOME/.config/hypr/hyprpaper.conf" "hypr"
             ;;
+        niri)
+            prepare_target "niri" "$HOME/.config/niri"
+            copy_file "$DOTFILES_DIR/niri/config.kdl" "$HOME/.config/niri/config.base.kdl" "niri"
+            copy_file "$DOTFILES_DIR/niri/config.kdl" "$HOME/.config/niri/config.kdl" "niri"
+            ;;
     esac
 }
 
@@ -98,14 +115,14 @@ deploy_wallpapers() {
     if [ -d "$DOTFILES_DIR/wallpapers" ] && [ -n "$img_dir" ]; then
         info "Copying wallpapers..."
         mkdir -p "$img_dir"
-        cp -rf "$DOTFILES_DIR/wallpapers/." "$img_dir/"
+        cp -ru "$DOTFILES_DIR/wallpapers/." "$img_dir/"
         ok "Wallpapers copied to $img_dir"
     fi
 }
 
 apply_permissions() {
     local dir
-    for dir in totsso rofi waybar kitty hypr sway wlogout; do
+    for dir in totsso rofi waybar kitty hypr sway niri wlogout; do
         [ -d "$HOME/.config/$dir" ] || continue
         find "$HOME/.config/$dir" -type f -name "*.sh" -exec chmod +x {} + 2>/dev/null || true
     done
@@ -116,6 +133,10 @@ apply_permissions() {
             ;;
         hyprland)
             if [ -f "$HOME/.config/hypr/hyprland.lua" ]; then chmod 644 "$HOME/.config/hypr/hyprland.lua"; fi
+            ;;
+        niri)
+            if [ -f "$HOME/.config/niri/config.kdl" ]; then chmod 644 "$HOME/.config/niri/config.kdl"; fi
+            if [ -f "$HOME/.config/niri/config.base.kdl" ]; then chmod 644 "$HOME/.config/niri/config.base.kdl"; fi
             ;;
     esac
 
@@ -131,6 +152,9 @@ write_sessions_file() {
         fi
         if [ -f "$HOME/.config/hypr/hyprland.lua" ]; then
             printf 'hyprland\n'
+        fi
+        if [ -f "$HOME/.config/niri/config.kdl" ]; then
+            printf 'niri\n'
         fi
     } > "$state/sessions"
 }
@@ -159,9 +183,11 @@ apply_selected_theme() {
     fi
 
     if [ -x "$script" ]; then
-        "$script" set "$theme" --no-reload || warn "Could not apply the theme: $theme"
+        TOTSSO_FORCE_COMPOSITOR="$COMPOSITOR" "$script" set "$theme" --no-reload ||
+            warn "Could not apply the theme: $theme"
     else
-        bash "$script" set "$theme" --no-reload || warn "Could not apply the theme: $theme"
+        TOTSSO_FORCE_COMPOSITOR="$COMPOSITOR" bash "$script" set "$theme" --no-reload ||
+            warn "Could not apply the theme: $theme"
     fi
     THEME="$theme"
     export THEME
@@ -193,6 +219,7 @@ setup_all_dotfiles() {
     apply_default_wallpaper "$img_dir"
     ensure_mako_config
     ensure_hyprlock_colors
+    ensure_niri_session_bus
 
     ok "Dotfiles deployed for $COMPOSITOR."
 }

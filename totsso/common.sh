@@ -117,14 +117,26 @@ totsso_theme_remove_wallpaper() {
 totsso_compositor() {
     local cache value=""
 
+    if [ -n "${TOTSSO_FORCE_COMPOSITOR:-}" ]; then
+        case "$TOTSSO_FORCE_COMPOSITOR" in
+            sway|hyprland|niri) printf '%s' "$TOTSSO_FORCE_COMPOSITOR"; return 0 ;;
+        esac
+    fi
+
     if [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]; then
         printf 'hyprland'; return 0
+    fi
+    if [ -n "${NIRI_SOCKET:-}" ]; then
+        printf 'niri'; return 0
     fi
     if [ -n "${SWAYSOCK:-}" ]; then
         printf 'sway'; return 0
     fi
     if pgrep -x Hyprland >/dev/null 2>&1; then
         printf 'hyprland'; return 0
+    fi
+    if pgrep -x niri >/dev/null 2>&1; then
+        printf 'niri'; return 0
     fi
     if pgrep -x sway >/dev/null 2>&1; then
         printf 'sway'; return 0
@@ -134,7 +146,7 @@ totsso_compositor() {
     if [ -r "$cache" ]; then
         value="$(head -n1 "$cache" 2>/dev/null)"
         case "$value" in
-            sway|hyprland) printf '%s' "$value"; return 0 ;;
+            sway|hyprland|niri) printf '%s' "$value"; return 0 ;;
         esac
     fi
     return 1
@@ -158,6 +170,7 @@ totsso_session_exit() {
     case "$(totsso_compositor)" in
         sway) swaymsg exit ;;
         hyprland) hyprctl dispatch exit ;;
+        niri) niri msg action quit ;;
         *) return 1 ;;
     esac
 }
@@ -166,6 +179,7 @@ totsso_reload() {
     case "$(totsso_compositor)" in
         sway) swaymsg reload ;;
         hyprland) hyprctl reload ;;
+        niri) touch "${XDG_CONFIG_HOME:-$HOME/.config}/niri/config.kdl" 2>/dev/null || return 1 ;;
         *) return 1 ;;
     esac
 }

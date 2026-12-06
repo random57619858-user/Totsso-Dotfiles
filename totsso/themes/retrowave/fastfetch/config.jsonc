@@ -1,0 +1,170 @@
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+    "logo": {
+        "type": "small",
+        "color": {
+            "1": "#e87ea6",
+            "2": "#f2a26e"
+        },
+        "padding": {
+            "top": 0,
+            "left": 2,
+            "right": 3
+        }
+    },
+    "display": {
+        "separator": "  ",
+        "key": {
+            "width": 11
+        },
+        "percent": {
+            "type": [
+                "bar"
+            ],
+            "color": {
+                "green": "#e87ea6",
+                "yellow": "#e87ea6",
+                "red": "#f08a8a"
+            }
+        },
+        "bar": {
+            "char": {
+                "elapsed": "▮",
+                "total": "▯"
+            },
+            "width": 16,
+            "border": {
+                "left": "",
+                "right": ""
+            }
+        }
+    },
+    "modules": [
+        {
+            "type": "title",
+            "color": {
+                "user": "#e87ea6",
+                "host": "#f2a26e"
+            }
+        },
+        {
+            "type": "custom",
+            "format": "SYSTEM ───────────────────────────",
+            "outputColor": "#e87ea6"
+        },
+        {
+            "type": "os",
+            "key": "os",
+            "keyColor": "#f2a26e",
+            "outputColor": "#f2e9f4"
+        },
+        {
+            "type": "host",
+            "key": "host",
+            "keyColor": "#f2a26e",
+            "outputColor": "#f2e9f4"
+        },
+        {
+            "type": "kernel",
+            "key": "kernel",
+            "keyColor": "#f2a26e",
+            "outputColor": "#f2e9f4"
+        },
+        {
+            "type": "uptime",
+            "key": "uptime",
+            "keyColor": "#f2a26e",
+            "outputColor": "#f2e9f4"
+        },
+        {
+            "type": "packages",
+            "key": "packages",
+            "keyColor": "#f2a26e",
+            "outputColor": "#f2e9f4"
+        },
+        {
+            "type": "custom",
+            "format": "SESSION ──────────────────────────",
+            "outputColor": "#e87ea6"
+        },
+        {
+            "type": "shell",
+            "key": "shell",
+            "keyColor": "#f2a26e",
+            "outputColor": "#f2e9f4"
+        },
+        {
+            "type": "wm",
+            "key": "wm",
+            "keyColor": "#f2a26e",
+            "outputColor": "#f2e9f4"
+        },
+        {
+            "type": "terminal",
+            "key": "terminal",
+            "keyColor": "#f2a26e",
+            "outputColor": "#f2e9f4"
+        },
+        {
+            "type": "custom",
+            "format": "HARDWARE ─────────────────────────",
+            "outputColor": "#e87ea6"
+        },
+        {
+            "type": "cpu",
+            "key": "cpu",
+            "keyColor": "#f2a26e",
+            "outputColor": "#f2e9f4",
+            "format": "{name}"
+        },
+        {
+            "type": "gpu",
+            "key": "gpu",
+            "keyColor": "#f2a26e",
+            "outputColor": "#f2e9f4",
+            "format": "{name}"
+        },
+        {
+            "type": "memory",
+            "key": "memory",
+            "keyColor": "#f2a26e",
+            "outputColor": "#f2e9f4",
+            "percent": {
+                "type": [
+                    "bar"
+                ]
+            }
+        },
+        {
+            "type": "disk",
+            "key": "disk",
+            "keyColor": "#f2a26e",
+            "outputColor": "#f2e9f4",
+            "percent": {
+                "type": [
+                    "bar"
+                ]
+            }
+        },
+        {
+            "type": "custom",
+            "format": "NETWORK ──────────────────────────",
+            "outputColor": "#e87ea6"
+        },
+        {
+            "type": "localip",
+            "key": "local ip",
+            "keyColor": "#f2a26e",
+            "outputColor": "#f2e9f4"
+        },
+        {
+            "type": "custom",
+            "format": "──────────────────────────────────",
+            "outputColor": "#463450"
+        },
+        {
+            "type": "colors",
+            "symbol": "square"
+        }
+    ]
+}

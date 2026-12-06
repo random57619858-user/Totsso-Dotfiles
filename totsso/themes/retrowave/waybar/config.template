@@ -22,7 +22,7 @@
     ],
     "{{WORKSPACES}}": {
         "all-outputs": true,
-        "format": "{name}",
+        "format": "{{WORKSPACE_FORMAT}}",
         "tooltip": false
     },
     "custom/cava": {

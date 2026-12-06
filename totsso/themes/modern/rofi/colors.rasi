@@ -9,10 +9,10 @@
     fg-selected: #dcefbe;
     accent: #a3c472;
     accent-soft: #dd8a72;
-    accent-wash: rgba(163, 196, 114, 0.16);
     accent-alt: #e8c96d;
     outline-soft: #46503f;
     outline: #66745c;
+    hairline: #46503f;
     on-accent: #1b2610;
     error: #e88f8f;
 }

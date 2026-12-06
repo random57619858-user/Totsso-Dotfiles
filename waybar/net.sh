@@ -3,19 +3,6 @@
 mode="${1:-full}"
 cache="${XDG_CACHE_HOME:-$HOME/.cache}/totsso-network"
 
-wifi_icon() {
-    local signal="${1:-0}"
-    if [ "$signal" -ge 75 ] 2>/dev/null; then
-        printf ''
-    elif [ "$signal" -ge 50 ] 2>/dev/null; then
-        printf ''
-    elif [ "$signal" -ge 25 ] 2>/dev/null; then
-        printf ''
-    else
-        printf ''
-    fi
-}
-
 wireless_signal() {
     [ -r /proc/net/wireless ] || return 1
     awk '/:/ {
@@ -55,7 +42,7 @@ signal="${signal:-0}"
 if [ -n "$ssid" ]; then
     printf '%s\n' "$ssid" > "$cache" 2>/dev/null
     ip=$(ip -4 -o addr show scope global 2>/dev/null | awk '{ print $4 }' | cut -d/ -f1 | head -n1)
-    icon="<span font_family='Font Awesome 7 Free' weight='bold'>$(wifi_icon "$signal")</span>"
+    icon="<span font_family='Font Awesome 7 Free' weight='bold'></span>"
     if [ "$mode" = "icon" ]; then
         text="$icon"
     else

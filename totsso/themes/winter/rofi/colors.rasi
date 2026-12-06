@@ -1,0 +1,18 @@
+* {
+    bg-base:      #0d151f;
+    bg-surface:   #152232;
+    bg-field:     #1f2f46;
+    bg-selected:  #23405a;
+    fg-main:      #e7eef2;
+    fg-bright:    #f7fbfd;
+    fg-muted:     #9fb3c6;
+    fg-selected:  #d6ecf7;
+    accent:       #a8cfe8;
+    accent-soft:  #6b96cf;
+    accent-alt:   #bfced9;
+    outline-soft: #2c4055;
+    outline:      #4a6480;
+    hairline:     #2c4055;
+    on-accent:    #0b1a26;
+    error:        #e59a9a;
+}	

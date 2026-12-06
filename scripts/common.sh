@@ -42,7 +42,7 @@ banner() {
     echo -e "${RESET}"
     echo -e "${GRAY}   ──────────────────────────────────────────────────${RESET}"
     echo -e "   ${WHITE}${BOLD} Dotfiles Installer${RESET}"
-    echo -e "   ${DIM}${GRAY}   Sway · Hyprland${RESET}"
+    echo -e "   ${DIM}${GRAY}   Sway · Hyprland · Niri${RESET}"
     echo -e "${GRAY}   ──────────────────────────────────────────────────${RESET}\n"
 }
 
@@ -224,33 +224,6 @@ copy_tree() {
     cp -rf "$src/." "$dest/"
 }
 
-render_template() {
-    local src="$1" dest="$2"
-    shift 2
-    local tmp
-    if [ ! -f "$src" ]; then
-        warn "Template not found: $src"
-        return 0
-    fi
-    tmp="$(mktemp_tracked)/render"
-    cp -f "$src" "$tmp"
-    while [ "$#" -ge 2 ]; do
-        TOKEN="$1" VALUE="$2" awk '
-            {
-                line = $0
-                token = ENVIRON["TOKEN"]
-                value = ENVIRON["VALUE"]
-                while ((pos = index(line, token)) > 0) {
-                    line = substr(line, 1, pos - 1) value substr(line, pos + length(token))
-                }
-                print line
-            }' "$tmp" > "$tmp.new" && mv -f "$tmp.new" "$tmp"
-        shift 2
-    done
-    mkdir -p "$(dirname "$dest")"
-    cp -f "$tmp" "$dest"
-}
-
 install_nerd_font() {
     step "Installing fonts"
     if command -v fc-list >/dev/null 2>&1 && fc-list 2>/dev/null | grep -qi "JetBrainsMono Nerd Font"; then
@@ -342,7 +315,7 @@ apply_default_wallpaper() {
     fi
 
     info "Applying the default wallpaper..."
-    if "$picker" set "$default_wall" >/dev/null 2>&1; then
+    if TOTSSO_FORCE_COMPOSITOR="$COMPOSITOR" "$picker" set "$default_wall" >/dev/null 2>&1; then
         ok "Wallpaper applied: $(basename "$default_wall")"
     else
         warn "Could not apply the wallpaper $(basename "$default_wall")."
@@ -381,6 +354,13 @@ session_command() {
     case "$COMPOSITOR" in
         sway) printf 'dbus-run-session sway' ;;
         hyprland) printf 'dbus-run-session Hyprland' ;;
+        niri)
+            if [ -d /run/systemd/system ] && command -v niri-session >/dev/null 2>&1; then
+                printf 'niri-session'
+            else
+                printf 'dbus-run-session niri'
+            fi
+            ;;
         *) printf 'dbus-run-session sway' ;;
     esac
 }
@@ -389,6 +369,7 @@ installed_sessions() {
     local found=()
     [ -f "$HOME/.config/sway/config" ] && found+=(sway)
     [ -f "$HOME/.config/hypr/hyprland.lua" ] && found+=(hyprland)
+    [ -f "$HOME/.config/niri/config.kdl" ] && found+=(niri)
     if [ "${#found[@]}" -eq 0 ]; then
         printf '%s' "$COMPOSITOR"
         return 0
@@ -418,7 +399,7 @@ finish_install() {
 
     echo -e "\n${GRAY}   ──────────────────────────────────────────────${RESET}"
     printf '   %bStart the session:%b %b%s%b\n' "$WHITE" "$RESET" "$BOLD" "$session_cmd" "$RESET"
-    printf '   %bSwitch session:%b    %b./install.sh --sway%b or %b./install.sh --hyprland%b\n' "$WHITE" "$RESET" "$BOLD" "$RESET" "$BOLD" "$RESET"
+    printf '   %bSwitch session:%b    %b./install.sh --sway%b, %b--hyprland%b or %b--niri%b\n' "$WHITE" "$RESET" "$BOLD" "$RESET" "$BOLD" "$RESET" "$BOLD" "$RESET"
     printf '   %bChange theme:%b      %bSUPER+T%b or %b%s set <theme>%b\n' "$WHITE" "$RESET" "$BOLD" "$RESET" "$BOLD" "$HOME/.config/totsso/scripts/themes.sh" "$RESET"
     echo -e "${GRAY}   ──────────────────────────────────────────────${RESET}"
     if [ -d "$BACKUP_ROOT" ]; then

@@ -2,11 +2,11 @@
 
 # Totsso-Dotfiles (v3)
 
-Mi configuración de escritorio para **Arch Linux** y **Artix Linux** con **Sway** o **Hyprland**.
-La idea es simple: un mismo entorno (barra, lanzador, notificaciones, terminal, atajos) para dos compositores, con tres estilos visuales que no te taladran los ojos a las 3 de la mañana: **Modern**, **Retrowave** y **Aurora**.
+Mi configuración de escritorio para **Arch Linux** y **Artix Linux** con **Sway**, **Hyprland** o **Niri**.
+La idea es simple: un mismo entorno (barra, lanzador, notificaciones, terminal, atajos) para tres compositores, con cuatro estilos visuales que no te taladran los ojos a las 3 de la mañana: **Modern**, **Retrowave**, **Aurora** y **Winter**.
 
 ![Plataformas](https://img.shields.io/badge/plataformas-Arch%20%7C%20Artix-1793D1?style=flat)
-![Compositor](https://img.shields.io/badge/compositor-Sway%20%7C%20Hyprland-4C8BF5?style=flat)
+![Compositor](https://img.shields.io/badge/compositor-Sway%20%7C%20Hyprland%20%7C%20Niri-4C8BF5?style=flat)
 ![Licencia](https://img.shields.io/badge/licencia-GPL--3.0-2E7D32?style=flat)
 ![Version](https://img.shields.io/badge/version-v3-blue?style=flat)
 
@@ -19,6 +19,11 @@ La idea es simple: un mismo entorno (barra, lanzador, notificaciones, terminal, 
 
 Esta es la v3. Trae algunas mejoras y arregla esos bugs que me estaban volviendo loco en la v2:
 
+- **Niri:** tercer compositor soportado, con los mismos temas, barra, lanzador, notificaciones, wallpapers y atajos. Usa columnas desplazables y workspaces dinámicos.
+- **Fastfetch por tema:** el resumen del sistema al abrir la terminal sale con secciones, barras de uso y la paleta del tema activo, sin configurar nada a mano.
+- **Lanzador sólido:** el lanzador usa paneles opacos en todos los temas, sin transparencias ni blur detrás.
+- **Tema Winter:** cuarto estilo, de paleta fría: azul pizarra, hielo y nieve. Barra con degradado, chip activo con degradado hielo→azul, sombras suaves y blur frío; incluye `winter.mp4`, `temple.mp4`, `aper.png` y `wint.jpg` como fondos.
+- **Blur cálido en Hyprland:** un blur sutil con más saturación y brillo, ajustable por tema desde `theme.lua`.
 - **Fondos Animados:** Ahora puedes poner vídeos o gifs de fondo (`.mp4`, `.gif`, `.webm`) usando `mpvpaper`. Si estás en Arch, sale del repo. Si estás en Artix, se compila desde el AUR porque no queda de otra.
 - **Galería de Wallpapers en Rofi:** Un apartado visual en el lanzador para ver miniaturas de tus fondos, saber cuál tienes puesto y cambiar de estilo con un clic.
 - **Script de Desinstalación:** Añadido `uninstall.sh`. Es bastante rudimentario, así que no esperes magia: borra las configs que puse y, si tienes algo guardado en la carpeta `backup/`, te lo devuelve.
@@ -33,7 +38,7 @@ Esta es la v3. Trae algunas mejoras y arregla esos bugs que me estaban volviendo
 - [Requisitos](#requisitos)
 - [Instalación](#instalación)
 - [Primer inicio](#primer-inicio)
-- [Sway o Hyprland](#sway-o-hyprland)
+- [Sway, Hyprland o Niri](#sway-hyprland-o-niri)
 - [Temas](#temas)
 - [Wallpapers y Fondos Animados](#wallpapers-y-fondos-animados)
 - [Atajos](#atajos)
@@ -75,11 +80,11 @@ Esta es la v3. Trae algunas mejoras y arregla esos bugs que me estaban volviendo
 
 Si estás cansado de configurar todo a mano, esto trae lo que necesitas para empezar a trabajar rápido:
 
-- **Compositor:** Sway (si quieres ir ligerito) o Hyprland (si te gustan las animaciones y el blur).
+- **Compositor:** Sway (si quieres ir ligerito), Hyprland (si te gustan las animaciones y el blur) o Niri (si prefieres columnas desplazables y workspaces dinámicos).
 - **Barra (Waybar):** workspaces, Cava, reproductor, reloj, consumo de RAM/CPU, temperatura, volumen, red, batería y un botón para activar el No Molestar.
-- **Lanzador (Rofi):** con pestañas (apps, portapapeles, temas y la nueva galería de fondos). Cambias con `←` y `→`.
+- **Lanzador (Rofi):** con pestañas (apps, portapapeles, temas y la nueva galería de fondos). Cambias con `←` y `→`. Panel opaco y una fila por resultado, con el acento en la pestaña activa.
 - **Notificaciones (Mako):** bonitas y con modo No Molestar.
-- **Terminal y Shell:** Kitty + Fish, con un prompt que te muestra la carpeta, la rama de Git y los colores del tema.
+- **Terminal y Shell:** Kitty + Fish, con un prompt que te muestra la carpeta, la rama de Git y los colores del tema, y Fastfetch con el resumen del sistema en la paleta activa.
 - **Utilidades:** Nautilus para los archivos, nwg-look para los ajustes visuales, cliphist para el portapapeles, grim/slurp para capturas, hyprlock para bloquear y wlogout para apagar.
 - **Colores y wallpapers:** cada tema trae su propia paleta (sacada del fondo) y soporte para fondos animados.
 - **Extras:** Si quieres, instalas CUPS/Avahi para impresoras, Flatpak con Flathub y hasta GDM como pantalla de inicio.
@@ -91,7 +96,7 @@ Si estás cansado de configurar todo a mano, esto trae lo que necesitas para emp
 - Arch Linux (o derivados: EndeavourOS, CachyOS, Manjaro, Garuda) o Artix Linux con OpenRC.
 - `pacman` y un init soportado: **systemd** u **OpenRC**.
 - Internet y acceso a `sudo`.
-- GPU con soporte Wayland y Mesa (y Vulkan si vas a usar Hyprland).
+- GPU con soporte Wayland y Mesa (y Vulkan si vas a usar Hyprland o Niri).
 - **Ojo:** No ejecutes el instalador como root.
 
 ---
@@ -111,6 +116,7 @@ cd Totsso-Dotfiles
 | `-y`, `--yes` | Modo desatendido: no pregunta nada y elige lo recomendado |
 | `--sway` | Instala Sway |
 | `--hyprland` | Instala Hyprland |
+| `--niri` | Instala Niri |
 | `--theme <nombre>` | Elige el tema inicial: `modern`, `retrowave` o `aurora` |
 | `-h`, `--help` | Muestra la ayuda |
 
@@ -118,9 +124,10 @@ Ejemplo:
 
 ```bash
 ./install.sh --yes --sway --theme retrowave
+./install.sh --yes --niri --theme aurora
 ```
 
-Si no le pasas `--sway` ni `--hyprland`, el script detecta tu sistema y te sugiere el que mejor encaja (OpenRC → Sway, systemd → Hyprland).
+Si no le pasas `--sway`, `--hyprland` ni `--niri`, el script detecta tu sistema y te sugiere el que mejor encaja (OpenRC → Sway, systemd → Hyprland). Niri se puede instalar con cualquiera de los dos init.
 
 Durante el proceso se actualiza el sistema, se instalan paquetes, PipeWire, fuentes y se aplica el tema que elijas. Todo queda apuntado en `install.log` por si algo falla.
 
@@ -137,24 +144,33 @@ Cuando termine, o reinicias o cierras la sesión:
 # Arranque manual desde la tty
 dbus-run-session sway
 dbus-run-session Hyprland
+dbus-run-session niri
+# En systemd también puedes usar el wrapper oficial:
+niri-session
 ```
 
 *Tip: `dbus-run-session` es importante. Sin él, no hay notificaciones ni portales.*
 
 ---
 
-## Sway o Hyprland
+## Sway, Hyprland o Niri
 
 Comparten toda la parte visual. Solo cambia el gestor de ventanas.
 
-| | Sway | Hyprland |
-| :--- | :--- | :--- |
-| Encaja mejor con | Artix / OpenRC | Arch / systemd |
-| Estilo | Minimalista | Animaciones y blur |
-| Fondos estáticos | `swaybg` | `hyprpaper` |
-| Configuración | `sway/config` | `hypr/hyprland.lua` |
+| | Sway | Hyprland | Niri |
+| :--- | :--- | :--- | :--- |
+| Encaja mejor con | Artix / OpenRC | Arch / systemd | Cualquiera de los dos |
+| Estilo | Minimalista, tiling clásico | Animaciones y blur cálido | Columnas desplazables, workspaces dinámicos |
+| Fondos estáticos | `swaybg` | `hyprpaper` | `swaybg` |
+| Fondos animados | `mpvpaper` | `mpvpaper` | `mpvpaper` |
+| Bloqueo | `hyprlock` | `hyprlock` | `hyprlock` |
+| Configuración | `sway/config` | `hypr/hyprland.lua` | `niri/config.kdl` |
 
-Puedes tener los dos instalados. Si vuelves a ejecutar el instalador y eliges el otro, se añade sin borrar el primero. Lo único es que el autostart de `tty1` apuntará al último que instalaste.
+Puedes tener los tres instalados. Si vuelves a ejecutar el instalador y eliges otro, se añade sin borrar los anteriores. Lo único es que el autostart de `tty1` apuntará al último que instalaste.
+
+En Niri, `config.kdl` se genera al aplicar el tema: `config.base.kdl` (atajos, entrada, sesión) + `theme.kdl` (gaps, bordes, radios y colores del tema). Niri recarga la configuración automáticamente al guardar; `SUPER + R` fuerza la recarga.
+
+Las ventanas abren a ancho completo con los gaps del tema, así no hay que estirarlas al abrirlas. Para poner dos o más columnas lado a lado, `SUPER + SHIFT + R` cicla el ancho entre 1/3, 1/2, 2/3 y completo. `SUPER + SHIFT + M` maximiza o restaura la ventana.
 
 ---
 
@@ -190,6 +206,11 @@ wallpapers=rainy.png,loop.mp4
 ```
 
 Después: `~/.config/totsso/scripts/themes.sh set mi-tema`. Y ya aparecerá en el selector.
+
+Cada tema puede incluir `niri/theme.kdl` (gaps, radios, colores del compositor), `fastfetch/config.jsonc`
+(logo, colores y módulos del resumen del sistema), y `hypr/hyprlock.conf` y `hypr/hyprlock-colors.conf` (colores del bloqueo), además de los archivos de Waybar, Rofi,
+Kitty, Mako, GTK, Fish, Hyprland y Sway que ya traía. `themes.sh` copia solo lo que
+corresponde a los compositores instalados y limpia lo que sobre.
 
 ---
 
@@ -231,18 +252,23 @@ wallpaper=aventure.mp4
 | :--- | :--- |
 | `SUPER + Q` | Terminal |
 | `SUPER + D` | Lanzador (apps / portapapeles / temas / wallpapers; `←` `→` cambia de pestaña) |
+| `SUPER + W` | Galería de wallpapers |
+| `SUPER + T` | Selector de temas |
+| `SUPER + A` | Portapapeles |
 | `SUPER + C` | Cerrar ventana |
 | `SUPER + M` | Play / pausa |
+| `SUPER + SHIFT + M` | Maximizar / restaurar la ventana (Niri) |
 | `SUPER + L` | Bloquear pantalla |
 | `SUPER + SHIFT + E` | Menú de apagado (también `SUPER + SHIFT + X`) |
 | `SUPER + 1...0` | Ir al workspace |
 | `SUPER + SHIFT + 1...0` | Mover ventana al workspace |
-| `SUPER + SHIFT + ←/→/↑/↓` | Mover ventana al lado (Sway) |
-| `SUPER + Print` | Captura de región al portapapeles |
+| `SUPER + SHIFT + ←/→/↑/↓` | Mover ventana al lado (Sway / Hyprland / Niri) |
+| `SUPER + Print` | Captura al portapapeles (en Niri usa la UI nativa, que también guarda en `~/Pictures/Screenshots`) |
 
 Las teclas de volumen, brillo y reproducción del teclado también están asignadas.
 En Hyprland, además, `SUPER` + arrastrar mueve o redimensiona ventanas y la rueda cambia
-de workspace.
+de workspace. En Niri, `SUPER` + rueda cambia de workspace y `SUPER + SHIFT + R` cicla
+el ancho de la columna.
 
 ---
 
@@ -274,7 +300,11 @@ Con `-y` se instalan las opciones recomendadas.
 | **Al cambiar de tema no cambia el wallpaper** | El tema declara su fondo en `meta.conf` (`wallpaper=`). Comprueba que el archivo existe en `~/Pictures` y que el nombre coincide. |
 | **NVIDIA no arranca o va mal** | El instalador solo avisa, no instala el driver. Necesitas `nvidia-utils` y `nvidia_drm.modeset=1` en la línea de comandos del kernel. |
 | **La sesión no abre en Artix** | Revisa `elogind` y `dbus`: `sudo rc-service elogind status`, `sudo rc-service dbus status` y `loginctl seat-status seat0`. |
-| **Compartir pantalla no muestra el selector de región** | El portal `xdg-desktop-portal-wlr` no incluye selector. En Hyprland usa `xdg-desktop-portal-hyprland`; en Sway, el portal GTK. |
+| **Compartir pantalla no muestra el selector de región** | El portal `xdg-desktop-portal-wlr` no incluye selector. En Hyprland usa `xdg-desktop-portal-hyprland`; en Sway, el portal GTK; en Niri, `xdg-desktop-portal-gnome`. |
+| **Niri no arranca una app X11** | Niri usa `xwayland-satellite` para XWayland. Comprueba que está instalado (`pacman -Q xwayland-satellite`) y reinicia la sesión. |
+| **Niri avisa de un error en `config.kdl`** | Valida con `niri validate -c ~/.config/niri/config.kdl`. Recuerda que `config.kdl` se regenera al aplicar el tema: edita `config.base.kdl` o el `theme.kdl` del tema, no el generado. |
+| **El blur de Niri no aparece** | El blur global de Niri necesita `niri >= 26.04`. Comprueba `niri --version`; el resto del tema funciona igual sin blur. |
+| **El módulo de música no muestra nada** | Waybar usa `playerctl` contra el bus de sesión. Que haya un reproductor MPRIS activo (`playerctl -l`; para mpv instala `mpv-mpris`) y que la sesión de Niri no arranque con `dbus-launch`: el instalador cambia el `Exec` y lo deja en `dbus-run-session -- niri --session`. Si ya habías entrado, revisa `echo $DBUS_SESSION_BUS_ADDRESS` y que el socket exista. |
 | **El audio no funciona** | Comprueba PipeWire: `systemctl --user status pipewire wireplumber` o, en OpenRC, los servicios de usuario `pipewire`, `pipewire-pulse` y `wireplumber`. |
 | **El instalador falla en un paquete** | Revisa la línea exacta en `install.log`; el instalador reintenta paquete por paquete e indica cuál no existe. |
 
@@ -321,10 +351,18 @@ El script es rudimentario: se encarga de borrar los archivos de configuración q
 ## Personalización
 
 - **Layout de teclado:** `latam` por defecto. Cámbialo en el bloque `input "type:keyboard"`
-  de `~/.config/sway/config` o en `input.kb_layout` de `~/.config/hypr/hyprland.lua`.
-- **Modificador:** `$mod` en Sway y `mainMod` en Hyprland (por defecto `Mod4`/`SUPER`).
-- **Terminal:** `$term` en Sway y `terminal` en Hyprland (por defecto `kitty`).
-- **Gaps, bordes y sombras:** `~/.config/sway/theme.conf` o `~/.config/hypr/theme.lua` del tema activo.
+  de `~/.config/sway/config`, en `input.kb_layout` de `~/.config/hypr/hyprland.lua`
+  o en `input { keyboard { xkb { layout ... } } }` de `~/.config/niri/config.base.kdl`.
+- **Modificador:** `$mod` en Sway, `mainMod` en Hyprland y `Mod` en Niri (por defecto `Mod4`/`SUPER`).
+- **Terminal:** `$term` en Sway, `terminal` en Hyprland y `spawn "kitty"` en Niri (por defecto `kitty`).
+- **Gaps, bordes y sombras:** `~/.config/sway/theme.conf`, `~/.config/hypr/theme.lua`
+  o `~/.config/niri/theme.kdl` del tema activo.
+- **Fastfetch:** `~/.config/fastfetch/config.jsonc` (lo escribe el tema). Ahí puedes cambiar el logo,
+  los módulos o los colores: `keyColor` para las etiquetas, `outputColor` para los valores y `logo.color`
+  para el logo.
+- **Blur de Hyprland:** en `~/.config/hypr/theme.lua` puedes ajustar `blur_vibrancy`,
+  `blur_contrast`, `blur_brightness` y `blur_noise`. El valor cálido por defecto está en
+  `hypr/hyprland.lua`.
 - **Colores y wallpaper:** viven en cada tema, en `~/.config/totsso/themes/<tema>/`.
   Edita allí `waybar/colors.css`, `rofi/colors.rasi` o los colores
   del prompt en `fish/conf.d/totsso-theme.fish` (el prompt en sí está en
@@ -344,7 +382,7 @@ El script es rudimentario: se encarga de borrar los archivos de configuración q
 - Sesión y asientos: `loginctl`, `XDG_RUNTIME_DIR`, `elogind` y `pam_elogind` en Artix.
 - Gráficos: nodo DRM, `mesa` y el driver Vulkan/VA-API según la GPU; en NVIDIA revisa
   `nvidia_drm.modeset=1` y avisa en lugar de instalar el módulo.
-- Portal (`xdg-desktop-portal-hyprland` o `-wlr`) y un agente de polkit disponible.
+- Portal (`xdg-desktop-portal-hyprland`, `-wlr` o `-gnome` según el compositor) y un agente de polkit disponible.
 - Internet, espacio libre y bloqueo de `pacman`.
 - Configuraciones existentes en `~/.config`, con respaldo opcional en `backup/<fecha>/`.
 
@@ -364,32 +402,37 @@ Totsso-Dotfiles/
 ├── scripts/               # lógica del instalador (detección, checks, paquetes, despliegue)
 ├── sway/                  # sesión Sway (config)
 ├── hypr/                  # Hyprland (hyprland.lua, hyprpaper.conf, player.sh)
+├── niri/                  # Niri (config.kdl base; los temas añaden theme.kdl)
 ├── fish/                  # config.fish y prompt temático
 ├── totsso/                # ~/.config/totsso
 │   ├── common.sh          # utilidades compartidas
 │   ├── scripts/           # themes.sh, sesión, bloqueo, apagado
-│   └── themes/            # modern/, retrowave/ y aurora/
+│   └── themes/            # modern/, retrowave/, aurora/ y winter/ (waybar, rofi, kitty, fastfetch…)
 ├── waybar/                # scripts de la barra (cava, red, temperatura, DND)
 ├── rofi/                  # lanzador, portapapeles y wallpapers (wallpapers.sh)
 ├── wlogout/               # menú de apagado
 ├── Screenshots/           # capturas para el README
-├── wallpapers/            # 12 wallpapers incluidos
+├── wallpapers/            # 16 wallpapers incluidos
 └── LICENSE
 ```
 
 Todo se despliega en `~/.config`. Los archivos `config.template` de Waybar se renderizan al
-aplicar el tema. Las paletas y los wallpapers están versionados dentro de cada tema.
+aplicar el tema y `niri/config.kdl` se genera a partir de `config.base.kdl` + `theme.kdl`.
+Las paletas y los wallpapers están versionados dentro de cada tema. `themes.sh` guarda la
+lista de archivos que gestiona en `~/.config/totsso/theme-files` y elimina los que sobran
+al cambiar de tema.
 
 ---
 
 ## Créditos y licencia
 
 Este proyecto es GPL-3.0 (ver [LICENSE](LICENSE)). Se apoya en software de otros:
-Sway, Hyprland, Waybar, Rofi, Mako, Kitty, Fish, wlogout, hyprlock, cliphist, mpvpaper,
-Cava, Grim/Slurp, Nautilus, nwg-look, JetBrainsMono Nerd Font y Font Awesome.
+Sway, Hyprland, Niri, Waybar, Rofi, Mako, Kitty, Fish, wlogout, hyprlock,
+cliphist, mpvpaper, Cava, Grim/Slurp, xwayland-satellite, Nautilus, nwg-look,
+JetBrainsMono Nerd Font y Font Awesome.
 
-Desarrollado y probado principalmente en Arch Linux y Artix Linux con Hyprland o Sway. Hyprland
-y Artix/OpenRC reciben el mismo despliegue desde el instalador.
+Desarrollado y probado principalmente en Arch Linux y Artix Linux con Hyprland, Sway o Niri.
+Los tres compositores reciben el mismo despliegue desde el instalador.
 
 ---
 

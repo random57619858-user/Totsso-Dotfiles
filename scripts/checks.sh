@@ -38,28 +38,6 @@ detect_gpu_vendor() {
     printf 'unknown'
 }
 
-installed_layers() {
-    local entry
-    printf '%s\n' "$COMPOSITOR"
-    for entry in sway hyprland; do
-        if [ "$entry" = "$COMPOSITOR" ]; then
-            continue
-        fi
-        case "$entry" in
-            sway)
-                if [ -f "$HOME/.config/sway/config" ]; then
-                    printf 'sway\n'
-                fi
-                ;;
-            hyprland)
-                if [ -f "$HOME/.config/hypr/hyprland.lua" ]; then
-                    printf 'hyprland\n'
-                fi
-                ;;
-        esac
-    done
-}
-
 first_available_package() {
     local pkg
     for pkg in "$@"; do
@@ -180,7 +158,7 @@ check_seat_stack() {
         fi
     fi
 
-    if [ "$COMPOSITOR" = "hyprland" ] && [ "$INIT_SYSTEM" = "openrc" ]; then
+    if [ "$COMPOSITOR" != "sway" ] && [ "$INIT_SYSTEM" = "openrc" ]; then
         if pacman -Qq libseat >/dev/null 2>&1; then
             ok "libseat is installed and will use the elogind backend."
         fi
@@ -207,6 +185,22 @@ select_portal_backend() {
             PORTAL_PACKAGE="xdg-desktop-portal-gtk"
             warn "No Wayland portal backend found; falling back to the GTK portal."
             note "Screensharing needs xdg-desktop-portal-hyprland or xdg-desktop-portal-wlr."
+        fi
+        other="xdg-desktop-portal-wlr"
+    elif [ "$COMPOSITOR" = "niri" ]; then
+        if pick="$(first_available_package xdg-desktop-portal-gnome)"; then
+            PORTAL_BACKEND="gnome"
+            PORTAL_PACKAGE="$pick"
+            ok "Screen sharing backend: $PORTAL_PACKAGE"
+        elif pick="$(first_available_package xdg-desktop-portal-gtk)"; then
+            PORTAL_BACKEND="gtk"
+            PORTAL_PACKAGE="$pick"
+            warn "xdg-desktop-portal-gnome is not available; only the GTK portal will be used."
+            note "Niri: screen sharing needs xdg-desktop-portal-gnome."
+        else
+            PORTAL_BACKEND="gtk"
+            PORTAL_PACKAGE="xdg-desktop-portal-gtk"
+            warn "No portal backend found for Niri; install xdg-desktop-portal-gnome."
         fi
         other="xdg-desktop-portal-wlr"
     else
@@ -274,6 +268,18 @@ check_compositor_extras() {
                 COMPOSITOR_EXTRA_PACKAGES+=(hyprlock)
             fi
             ;;
+        niri)
+            if pacman -Qq xwayland-satellite >/dev/null 2>&1; then
+                ok "XWayland is provided by xwayland-satellite."
+            else
+                note "Niri: xwayland-satellite (installed with the session) is needed for X11 apps."
+            fi
+            if pacman -Qq hyprlock >/dev/null 2>&1; then
+                ok "hyprlock is installed."
+            else
+                COMPOSITOR_EXTRA_PACKAGES+=(hyprlock)
+            fi
+            ;;
     esac
 }
 
@@ -282,14 +288,15 @@ report_existing_sessions() {
 
     [ -f "$HOME/.config/sway/config" ] && found+=(sway)
     [ -f "$HOME/.config/hypr/hyprland.lua" ] && found+=(hyprland)
+    [ -f "$HOME/.config/niri/config.kdl" ] && found+=(niri)
     [ "${#found[@]}" -gt 0 ] || return 0
 
     step "Existing setup"
 
     if [ "${#found[@]}" -gt 1 ]; then
-        info "Sway and Hyprland are both configured on this machine."
+        info "Multiple sessions are configured on this machine (${found[*]})."
         ok "They coexist: the bar, launcher, notifications, themes and scripts are shared."
-        ok "Each session keeps its own files: ~/.config/sway and ~/.config/hypr."
+        ok "Each session keeps its own files: ~/.config/sway, ~/.config/hypr and ~/.config/niri."
     else
         ok "Session already installed: ${found[*]}"
     fi
@@ -298,8 +305,8 @@ report_existing_sessions() {
         ok "Reinstalling $COMPOSITOR: its configuration is refreshed and backed up first."
     else
         warn "Adding $COMPOSITOR alongside ${found[*]}."
-        warn "Both sessions will work; the autostart entry will point to $COMPOSITOR."
-        note "Installed sessions: ${found[*]} and $COMPOSITOR. Switch by re-running with --sway or --hyprland."
+        warn "All sessions will work; the autostart entry will point to $COMPOSITOR."
+        note "Installed sessions: ${found[*]} and $COMPOSITOR. Switch by re-running with --sway, --hyprland or --niri."
     fi
 }
 

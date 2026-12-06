@@ -45,27 +45,36 @@ remove_autostart() {
     fi
 }
 
+latest_backup_for() {
+    local name="$1" candidate
+    [ -d "$BACKUP_DIR" ] || return 1
+    while IFS= read -r candidate; do
+        [ -n "$candidate" ] || continue
+        if [ -d "$candidate/$name" ]; then
+            printf '%s' "$candidate"
+            return 0
+        fi
+    done < <(find "$BACKUP_DIR" -mindepth 1 -maxdepth 1 -type d | sort -r)
+    return 1
+}
+
 uninstall_configs() {
-    local dirs=("hypr" "sway" "waybar" "rofi" "kitty" "mako" "wlogout" "totsso")
+    local dirs=("hypr" "sway" "niri" "waybar" "rofi" "kitty" "fastfetch" "mako" "wlogout" "totsso")
     local target_dir="$HOME/.config"
-    
-    local latest_backup=""
-    if [ -d "$BACKUP_DIR" ]; then
-        latest_backup="$(find "$BACKUP_DIR" -mindepth 1 -maxdepth 1 -type d | sort | tail -n1)"
-    fi
+    local dir backup
 
     info "Removing Totsso-Dotfiles configurations..."
-    
+
     for dir in "${dirs[@]}"; do
         if [ -d "$target_dir/$dir" ]; then
             rm -rf "$target_dir/$dir"
             ok "Removed $dir."
         fi
-        
-        if [ -n "$latest_backup" ] && [ -d "$latest_backup/$dir" ]; then
+
+        if backup="$(latest_backup_for "$dir")"; then
             mkdir -p "$target_dir/$dir"
-            cp -a "$latest_backup/$dir/." "$target_dir/$dir/"
-            ok "Restored $dir from your backup."
+            cp -a "$backup/$dir/." "$target_dir/$dir/"
+            ok "Restored $dir from $backup."
         fi
     done
 }
@@ -78,7 +87,7 @@ echo -e "   ${RED}${BOLD}  Uninstalling Totsso-Dotfiles${RESET}"
 echo -e "${GRAY}   ──────────────────────────────────────────────${RESET}"
 
 echo -e "\n ${YELLOW}${BOLD} WARNING:${RESET} This will remove Totsso configurations from ~/.config."
-echo -e " If you did not have a previous configuration for tools like Waybar or Hyprland,"
+echo -e " If you did not have a previous configuration for tools like Waybar, Hyprland or Niri,"
 echo -e " they may not start or will appear empty after this.\n"
 
 if ! confirm "Are you sure you want to continue?"; then

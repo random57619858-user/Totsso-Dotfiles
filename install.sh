@@ -18,11 +18,13 @@ Options:
   -y, --yes            Unattended mode: accept every prompt and the recommended app
       --sway           Install the Sway session
       --hyprland       Install the Hyprland session
+      --niri           Install the Niri session
       --theme <name>   Default theme: modern (default), retrowave or aurora
   -h, --help           Show this help
 
 Without a compositor option the installer asks, suggesting the one that matches
-the detected init system (OpenRC -> Sway, systemd -> Hyprland).
+the detected init system (OpenRC -> Sway, systemd -> Hyprland). Niri is available
+with --niri on either init.
 EOF
 }
 
@@ -31,6 +33,7 @@ while [ "$#" -gt 0 ]; do
         -y|--yes) AUTO_INSTALL=true ;;
         --sway) COMPOSITOR="sway" ;;
         --hyprland|--hypr) COMPOSITOR="hyprland" ;;
+        --niri) COMPOSITOR="niri" ;;
         --theme)
             shift
             THEME="${1:-}"
