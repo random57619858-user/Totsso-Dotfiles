@@ -17,15 +17,12 @@ La idea es simple: un mismo entorno (barra, lanzador, notificaciones, terminal, 
 
 ## Novedades
 
-Esta es la v4. Añade Niri como tercer compositor, el tema Winter y un Fastfetch propio por tema, además de los arreglos que me estaban volviendo loco en la v3:
+Esta es la v4. Añade Niri como tercer compositor, el tema Winter y un Fastfetch propio por tema:
 
 - **Niri:** tercer compositor soportado, con los mismos temas, barra, lanzador, notificaciones, wallpapers y atajos. Usa columnas desplazables y workspaces dinámicos.
 - **Fastfetch por tema:** el resumen del sistema al abrir la terminal sale con secciones, barras de uso y la paleta del tema activo, sin configurar nada a mano.
-- **Lanzador sólido:** el lanzador usa paneles opacos en todos los temas, sin transparencias ni blur detrás.
 - **Tema Winter:** cuarto estilo, de paleta fría: azul pizarra, hielo y nieve. Barra con degradado, chip activo con degradado hielo→azul, sombras suaves y blur frío; incluye `winter.mp4`, `temple.mp4`, `aper.png` y `wint.jpg` como fondos.
 - **Blur cálido en Hyprland:** un blur sutil con más saturación y brillo, ajustable por tema desde `theme.lua`.
-- **Fondos Animados:** Ahora puedes poner vídeos o gifs de fondo (`.mp4`, `.gif`, `.webm`) usando `mpvpaper`. Si estás en Arch, sale del repo. Si estás en Artix, se compila desde el AUR porque no queda de otra.
-- **Galería de Wallpapers en Rofi:** Un apartado visual en el lanzador para ver miniaturas de tus fondos, saber cuál tienes puesto y cambiar de estilo con un clic.
 - **Script de Desinstalación:** Añadido `uninstall.sh`. Es bastante rudimentario, así que no esperes magia: borra las configs que puse y, si tienes algo guardado en la carpeta `backup/`, te lo devuelve.
 - **Arreglos:** Evitamos que se quede la pantalla en negro si el fondo desaparece de la nada, y ajustamos un par de cosas de los temas en Sway.
 
@@ -151,8 +148,6 @@ Cuando termine, o reinicias o cierras la sesión:
 dbus-run-session sway
 dbus-run-session Hyprland
 dbus-run-session niri
-# En systemd también puedes usar el wrapper oficial:
-niri-session
 ```
 
 *Tip: `dbus-run-session` es importante. Sin él, no hay notificaciones ni portales.*
@@ -173,10 +168,6 @@ Comparten toda la parte visual. Solo cambia el gestor de ventanas.
 | Configuración | `sway/config` | `hypr/hyprland.lua` | `niri/config.kdl` |
 
 Puedes tener los tres instalados. Si vuelves a ejecutar el instalador y eliges otro, se añade sin borrar los anteriores. Lo único es que el autostart de `tty1` apuntará al último que instalaste.
-
-En Niri, `config.kdl` se genera al aplicar el tema: `config.base.kdl` (atajos, entrada, sesión) + `theme.kdl` (gaps, bordes, radios y colores del tema). Niri recarga la configuración automáticamente al guardar; `SUPER + R` fuerza la recarga.
-
-Las ventanas abren a ancho completo con los gaps del tema, así no hay que estirarlas al abrirlas. Para poner dos o más columnas lado a lado, `SUPER + SHIFT + R` cicla el ancho entre 1/3, 1/2, 2/3 y completo. `SUPER + SHIFT + M` maximiza o restaura la ventana.
 
 ---
 
@@ -258,9 +249,6 @@ wallpaper=aventure.mp4
 | :--- | :--- |
 | `SUPER + Q` | Terminal |
 | `SUPER + D` | Lanzador (apps / portapapeles / temas / wallpapers; `←` `→` cambia de pestaña) |
-| `SUPER + W` | Galería de wallpapers |
-| `SUPER + T` | Selector de temas |
-| `SUPER + A` | Portapapeles |
 | `SUPER + C` | Cerrar ventana |
 | `SUPER + M` | Play / pausa |
 | `SUPER + SHIFT + M` | Maximizar / restaurar la ventana (Niri) |
