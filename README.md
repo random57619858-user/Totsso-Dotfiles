@@ -1,16 +1,27 @@
 <div align="center">
 
-# Totsso-Dotfiles
+# Totsso-Dotfiles (v3)
 
-Configuración de escritorio para **Arch Linux** y **Artix Linux** con **Sway** o **Hyprland**.
-Un mismo entorno (barra, lanzador, notificaciones, terminal, atajos) sobre dos compositores,
-con una paleta propia por tema, su wallpaper a juego y tres estilos visuales: **Modern**, **Retrowave** y **Aurora**.
+Mi configuración de escritorio para **Arch Linux** y **Artix Linux** con **Sway** o **Hyprland**.
+La idea es simple: un mismo entorno (barra, lanzador, notificaciones, terminal, atajos) para dos compositores, con tres estilos visuales que no te taladran los ojos a las 3 de la mañana: **Modern**, **Retrowave** y **Aurora**.
 
 ![Plataformas](https://img.shields.io/badge/plataformas-Arch%20%7C%20Artix-1793D1?style=flat)
 ![Compositor](https://img.shields.io/badge/compositor-Sway%20%7C%20Hyprland-4C8BF5?style=flat)
 ![Licencia](https://img.shields.io/badge/licencia-GPL--3.0-2E7D32?style=flat)
+![Version](https://img.shields.io/badge/version-v3-blue?style=flat)
 
 </div>
+
+---
+
+## Novedades
+
+Esta es la v3. Trae algunas mejoras y arregla esos bugs que me estaban volviendo loco en la v2:
+
+- **Fondos Animados:** Ahora puedes poner vídeos o gifs de fondo (`.mp4`, `.gif`, `.webm`) usando `mpvpaper`. Si estás en Arch, sale del repo. Si estás en Artix, se compila desde el AUR porque no queda de otra.
+- **Galería de Wallpapers en Rofi:** Un apartado visual en el lanzador para ver miniaturas de tus fondos, saber cuál tienes puesto y cambiar de estilo con un clic.
+- **Script de Desinstalación:** Añadido `uninstall.sh`. Es bastante rudimentario, así que no esperes magia: borra las configs que puse y, si tienes algo guardado en la carpeta `backup/`, te lo devuelve.
+- **Arreglos:** Evitamos que se quede la pantalla en negro si el fondo desaparece de la nada, y ajustamos un par de cosas de los temas en Sway.
 
 ---
 
@@ -39,17 +50,21 @@ con una paleta propia por tema, su wallpaper a juego y tres estilos visuales: **
 
 <div align="center">
 
-**Retrowave**
-
-<img src="Screenshots/retrowave-theme.png" alt="Tema Retrowave" width="900">
-
 **Modern**
+<br>
+<a href="Screenshots/modern-theme.png"><img src="Screenshots/modern-theme.png" alt="Tema Modern" width="900"></a>
 
-<img src="Screenshots/modern-theme.png" alt="Tema Modern" width="900">
+<br><br>
+
+**Retrowave**
+<br>
+<a href="Screenshots/retrowave-theme.png"><img src="Screenshots/retrowave-theme.png" alt="Tema Retrowave" width="900"></a>
+
+<br><br>
 
 **Aurora**
-
-<img src="Screenshots/aurora-theme.png" alt="Tema Aurora" width="900">
+<br>
+<a href="Screenshots/aurora-theme.png"><img src="Screenshots/aurora-theme.png" alt="Tema Aurora" width="900"></a>
 
 </div>
 
@@ -57,27 +72,26 @@ con una paleta propia por tema, su wallpaper a juego y tres estilos visuales: **
 
 ## Qué incluye
 
-- **Compositor:** Sway (ligero) o Hyprland (animaciones y desenfoque), a elegir al instalar.
-- **Barra (Waybar):** workspaces, Cava, MPRIS, reloj con calendario, CPU/RAM/temperatura, volumen, red con SSID, batería (solo si el equipo tiene una), modo No Molestar y apagado.
-- **Lanzador (Rofi):** pestañas con iconos (apps, portapapeles, temas y wallpapers); `←` `→` cambia de pestaña.
-- **Notificaciones (Mako)** con modo No Molestar desde la barra.
-- **Terminal (Kitty) y Shell (Fish):** prompt con directorio, rama de Git y colores del tema.
-- **Gestor de archivos (Nautilus)** y **nwg-look** para ajustes visuales.
-- **Utilidades del sistema:** **cliphist** (historial de portapapeles), **grim/slurp** (capturas), **hyprlock** (bloqueo) y **wlogout** (menú de apagado).
-- **Portales y polkit:** (`xdg-desktop-portal` + backend del compositor) configurados automáticamente.
-- **Fuentes:** JetBrainsMono Nerd Font (texto, números e iconos de la barra) y Font Awesome.
-- **Colores y wallpapers:** cada tema trae su paleta y sus fondos. Soporte nativo para fondos animados (`.mp4`, `.webm`, `.gif`) usando `mpvpaper`.
-- **Extras opcionales:** soporte de impresoras (CUPS/Avahi), Flatpak con Flathub y GDM como pantalla de inicio de sesión.
+Si estás cansado de configurar todo a mano, esto trae lo que necesitas para empezar a trabajar rápido:
+
+- **Compositor:** Sway (si quieres ir ligerito) o Hyprland (si te gustan las animaciones y el blur).
+- **Barra (Waybar):** workspaces, Cava, reproductor, reloj, consumo de RAM/CPU, temperatura, volumen, red, batería y un botón para activar el No Molestar.
+- **Lanzador (Rofi):** con pestañas (apps, portapapeles, temas y la nueva galería de fondos). Cambias con `←` y `→`.
+- **Notificaciones (Mako):** bonitas y con modo No Molestar.
+- **Terminal y Shell:** Kitty + Fish, con un prompt que te muestra la carpeta, la rama de Git y los colores del tema.
+- **Utilidades:** Nautilus para los archivos, nwg-look para los ajustes visuales, cliphist para el portapapeles, grim/slurp para capturas, hyprlock para bloquear y wlogout para apagar.
+- **Colores y wallpapers:** cada tema trae su propia paleta (sacada del fondo) y soporte para fondos animados.
+- **Extras:** Si quieres, instalas CUPS/Avahi para impresoras, Flatpak con Flathub y hasta GDM como pantalla de inicio.
 
 ---
 
 ## Requisitos
 
-- Arch Linux (o derivada: EndeavourOS, CachyOS, Manjaro, Garuda) o Artix Linux con OpenRC.
+- Arch Linux (o derivados: EndeavourOS, CachyOS, Manjaro, Garuda) o Artix Linux con OpenRC.
 - `pacman` y un init soportado: **systemd** u **OpenRC**.
-- Conexión a internet y acceso a `sudo`.
-- GPU con soporte Wayland y Mesa (VA-API para decodificación). Hyprland necesita además Vulkan.
-- No ejecutar el instalador como root.
+- Internet y acceso a `sudo`.
+- GPU con soporte Wayland y Mesa (y Vulkan si vas a usar Hyprland).
+- **Ojo:** No ejecutes el instalador como root.
 
 ---
 
@@ -93,10 +107,10 @@ cd Totsso-Dotfiles
 
 | Flag | Qué hace |
 | :--- | :--- |
-| `-y`, `--yes` | Modo desatendido: acepta todos los prompts y la app recomendada |
-| `--sway` | Instala la sesión de Sway |
-| `--hyprland` | Instala la sesión de Hyprland |
-| `--theme <nombre>` | Tema inicial: `modern` (por defecto), `retrowave` o `aurora` |
+| `-y`, `--yes` | Modo desatendido: no pregunta nada y elige lo recomendado |
+| `--sway` | Instala Sway |
+| `--hyprland` | Instala Hyprland |
+| `--theme <nombre>` | Elige el tema inicial: `modern`, `retrowave` o `aurora` |
 | `-h`, `--help` | Muestra la ayuda |
 
 Ejemplo:
@@ -105,73 +119,58 @@ Ejemplo:
 ./install.sh --yes --sway --theme retrowave
 ```
 
-Sin `--sway` ni `--hyprland`, el instalador pregunta y sugiere el compositor que encaja
-con el init detectado (OpenRC → Sway, systemd → Hyprland).
+Si no le pasas `--sway` ni `--hyprland`, el script detecta tu sistema y te sugiere el que mejor encaja (OpenRC → Sway, systemd → Hyprland).
 
-Durante la instalación se actualiza el sistema, se instalan paquetes (incluyendo `mpvpaper` para fondos animados), PipeWire, fuentes,
-el portal y el agente de polkit; después se despliegan las configuraciones, se copian los
-wallpapers y se aplica el tema elegido con su fondo y su paleta. Todo queda en `install.log`.
+Durante el proceso se actualiza el sistema, se instalan paquetes, PipeWire, fuentes y se aplica el tema que elijas. Todo queda apuntado en `install.log` por si algo falla.
 
 ---
 
 ## Primer inicio
 
-Al terminar, reinicia o cierra la sesión:
+Cuando termine, o reinicias o cierras la sesión:
 
-- **systemd:** el instalador ofrece instalar y activar **GDM**. Si lo rechazas, arranca a mano.
-- **OpenRC:** ofrece arrancar el compositor automáticamente al entrar por **tty1**. Si lo
-  rechazas, arranca a mano.
+- **systemd:** te preguntará si quieres GDM como pantalla de inicio. Si dices que no, tendrás que arrancar a mano.
+- **OpenRC:** te preguntará si quieres que arranque solo en `tty1`. Si dices que no, a mano.
 
 ```bash
-# Arranque manual desde una tty
+# Arranque manual desde la tty
 dbus-run-session sway
 dbus-run-session Hyprland
 ```
 
-`dbus-run-session` importa: sin él no funcionan notificaciones, portales ni polkit.
+*Tip: `dbus-run-session` es importante. Sin él, no hay notificaciones ni portales.*
 
 ---
 
 ## Sway o Hyprland
 
-Comparten toda la configuración visual; solo cambia el compositor que gestiona las ventanas.
+Comparten toda la parte visual. Solo cambia el gestor de ventanas.
 
 | | Sway | Hyprland |
 | :--- | :--- | :--- |
 | Encaja mejor con | Artix / OpenRC | Arch / systemd |
-| Estilo | minimalista | animaciones y blur |
+| Estilo | Minimalista | Animaciones y blur |
 | Fondos estáticos | `swaybg` | `hyprpaper` |
 | Configuración | `sway/config` | `hypr/hyprland.lua` |
 
-El instalador detecta el sistema y sugiere el que corresponde, pero puedes elegir el otro.
-
-Los dos pueden convivir: si ejecutas el instalador de nuevo y eliges el otro compositor,
-se añade sin borrar el primero. Ambos quedan registrados como sesiones disponibles.
-En OpenRC, el autostart de tty1 apunta al **último compositor instalado**; en systemd sin
-gestor de pantalla, arranca el que quieras a mano (o instala GDM).
+Puedes tener los dos instalados. Si vuelves a ejecutar el instalador y eliges el otro, se añade sin borrar el primero. Lo único es que el autostart de `tty1` apuntará al último que instalaste.
 
 ---
 
 ## Temas
 
-Un tema cambia la forma de la barra, el lanzador, las notificaciones y las ventanas, y
-trae su propia paleta y sus wallpapers. Cada paleta está extraída del fondo que acompaña al
-tema: al aplicarlo se copian sus colores a `~/.config` y se pone el fondo declarado en
-`meta.conf` con `wallpaper=`.
+Un tema no solo cambia los colores; cambia la forma de la barra, el lanzador, las notificaciones y las ventanas. Cada paleta está sacada del fondo que trae, así que todo tiene sentido.
 
 ### Usar un tema
 
 Desde el lanzador, en la pestaña de temas, o con el script:
 
 ```bash
-~/.config/totsso/scripts/themes.sh list      # temas disponibles
-~/.config/totsso/scripts/themes.sh current   # tema activo
+~/.config/totsso/scripts/themes.sh list      # ver temas
+~/.config/totsso/scripts/themes.sh current   # ver el activo
 ~/.config/totsso/scripts/themes.sh set retrowave
 ~/.config/totsso/scripts/themes.sh next      # siguiente tema
 ```
-
-`set` acepta `--no-reload` como segundo argumento para no recargar clientes. Aplicar un
-tema también aplica su wallpaper.
 
 ### Crear un tema
 
@@ -179,7 +178,7 @@ tema también aplica su wallpaper.
 cp -r ~/.config/totsso/themes/modern ~/.config/totsso/themes/mi-tema
 ```
 
-Edita lo que quieras dentro de la carpeta y ajusta `meta.conf`:
+Editas lo que quieras dentro de la carpeta y ajustas el `meta.conf`:
 
 ```ini
 name=Mi Tema
@@ -189,15 +188,7 @@ wallpaper=rainy.png
 wallpapers=rainy.png,loop.mp4
 ```
 
-Después: `~/.config/totsso/scripts/themes.sh set mi-tema`. Aparece solo en el selector.
-
-Cada tema define su parte visual en `waybar/style.css`, `rofi/config.rasi`, `mako/config`,
-`kitty/kitty.conf`, `fish/conf.d/totsso-theme.fish`, `wlogout/style.css`, `sway/theme.conf` y
-`hypr/theme.lua`, y su paleta
-en `waybar/colors.css`, `rofi/colors.rasi`, `kitty/colors.conf`, `mako/colors.conf`,
-`wlogout/colors.css`, `gtk-3.0/gtk.css`, `gtk-4.0/gtk.css` y, según el compositor,
-`sway/colors.conf` o `hypr/colors.lua`. `wallpaper` es el nombre del archivo dentro de
-`~/Pictures`.
+Después: `~/.config/totsso/scripts/themes.sh set mi-tema`. Y ya aparecerá en el selector.
 
 ---
 
@@ -315,17 +306,14 @@ Todo el proceso queda en `install.log`, con la línea exacta del error si algo f
 
 ### Desinstalar
 
-No hay un desinstalador automático. Para quitar solo las configuraciones desplegadas
-(te quedarás con los paquetes instalados y sin configurar):
+El repositorio incluye un script de desinstalación básico (`uninstall.sh`). Para ejecutarlo:
 
 ```bash
-rm -rf ~/.config/{sway,hypr,waybar,rofi,kitty,mako,wlogout,totsso}
+cd Totsso-Dotfiles
+./uninstall.sh
 ```
 
-Esto **no** elimina paquetes ni servicios. Si el instalador añadió el autostart de sesión
-en `~/.bash_profile` o `~/.profile`, borra el bloque delimitado por
-`# >>> totsso session >>>` y `# <<< totsso session <<<`. Si quieres volver atrás, restaura
-tu respaldo antes de borrar nada.
+El script es rudimentario: se encarga de borrar los archivos de configuración que instaló el dotfile y, si encuentra una carpeta en `backup/`, restaura la configuración más reciente que tengas guardada. También limpia las líneas de autostart que el instalador pudo haber añadido a tu perfil de shell.
 
 ---
 
@@ -371,6 +359,7 @@ Al terminar muestra un resumen con compositor, init, tema, portal, polkit y nota
 ```text
 Totsso-Dotfiles/
 ├── install.sh             # instalador
+├── uninstall.sh           # script de desinstalación
 ├── scripts/               # lógica del instalador (detección, checks, paquetes, despliegue)
 ├── sway/                  # sesión Sway (config)
 ├── hypr/                  # Hyprland (hyprland.lua, hyprpaper.conf, player.sh)
@@ -383,7 +372,7 @@ Totsso-Dotfiles/
 ├── rofi/                  # lanzador, portapapeles y wallpapers (wallpapers.sh)
 ├── wlogout/               # menú de apagado
 ├── Screenshots/           # capturas para el README
-├── wallpapers/            # 6 fondos incluidos
+├── wallpapers/            # 12 wallpapers incluidos
 └── LICENSE
 ```
 
