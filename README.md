@@ -12,6 +12,10 @@ La idea es simple: un mismo entorno (barra, lanzador, notificaciones, terminal, 
 
 </div>
 
+Demostracion:
+
+https://github.com/user-attachments/assets/b98ad363-c600-4494-8a02-360fdec61c16
+
 ---
 
 ## Novedades
