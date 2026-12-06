@@ -1,6 +1,6 @@
 <div align="center">
 
-# Totsso-Dotfiles (v3)
+# Totsso-Dotfiles (v4)
 
 Mi configuración de escritorio para **Arch Linux** y **Artix Linux** con **Sway**, **Hyprland** o **Niri**.
 La idea es simple: un mismo entorno (barra, lanzador, notificaciones, terminal, atajos) para tres compositores, con cuatro estilos visuales que no te taladran los ojos a las 3 de la mañana: **Modern**, **Retrowave**, **Aurora** y **Winter**.
@@ -8,7 +8,7 @@ La idea es simple: un mismo entorno (barra, lanzador, notificaciones, terminal, 
 ![Plataformas](https://img.shields.io/badge/plataformas-Arch%20%7C%20Artix-1793D1?style=flat)
 ![Compositor](https://img.shields.io/badge/compositor-Sway%20%7C%20Hyprland%20%7C%20Niri-4C8BF5?style=flat)
 ![Licencia](https://img.shields.io/badge/licencia-GPL--3.0-2E7D32?style=flat)
-![Version](https://img.shields.io/badge/version-v3-blue?style=flat)
+![Version](https://img.shields.io/badge/version-v4-blue?style=flat)
 
 </div>
 
@@ -17,7 +17,7 @@ La idea es simple: un mismo entorno (barra, lanzador, notificaciones, terminal, 
 
 ## Novedades
 
-Esta es la v3. Trae algunas mejoras y arregla esos bugs que me estaban volviendo loco en la v2:
+Esta es la v4. Añade Niri como tercer compositor, el tema Winter y un Fastfetch propio por tema, además de los arreglos que me estaban volviendo loco en la v3:
 
 - **Niri:** tercer compositor soportado, con los mismos temas, barra, lanzador, notificaciones, wallpapers y atajos. Usa columnas desplazables y workspaces dinámicos.
 - **Fastfetch por tema:** el resumen del sistema al abrir la terminal sale con secciones, barras de uso y la paleta del tema activo, sin configurar nada a mano.
@@ -71,6 +71,12 @@ Esta es la v3. Trae algunas mejoras y arregla esos bugs que me estaban volviendo
 **Aurora**
 <br>
 <a href="Screenshots/aurora-theme.png"><img src="Screenshots/aurora-theme.png" alt="Tema Aurora" width="900"></a>
+
+<br><br>
+
+**Winter**
+<br>
+<a href="Screenshots/winter-theme.png"><img src="Screenshots/winter-theme.png" alt="Tema Winter" width="900"></a>
 
 </div>
 
