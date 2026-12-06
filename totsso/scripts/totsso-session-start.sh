@@ -52,7 +52,13 @@ start_polkit_agent() {
 export_activation_env
 launch waybar waybar
 launch mako mako
-[ "$COMPOSITOR" = "hyprland" ] && launch hyprpaper hyprpaper
+if [ "$COMPOSITOR" = "hyprland" ]; then
+    wp_cache="$(cat "$HOME/.cache/current_wallpaper" 2>/dev/null)"
+    case "${wp_cache##*.}" in
+        gif|mp4|mkv|webm|mov) ;;
+        *) launch hyprpaper hyprpaper ;;
+    esac
+fi
 start_polkit_agent
 start_clipboard_watchers
 

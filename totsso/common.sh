@@ -53,6 +53,67 @@ totsso_theme_wallpaper() {
     printf '%s' "$file"
 }
 
+totsso_theme_wallpapers() {
+    local list dir name file
+    list="$(totsso_theme_meta wallpapers 2>/dev/null)" || return 1
+    [ -n "$list" ] || return 1
+    dir="$(totsso_wallpaper_dir)"
+    IFS=',' read -ra names <<< "$list"
+    for name in "${names[@]}"; do
+        name="${name// /}"
+        [ -n "$name" ] || continue
+        file="$dir/$name"
+        [ -f "$file" ] && printf '%s\n' "$file"
+    done
+}
+
+totsso_theme_add_wallpaper() {
+    local theme="$1" name="$2" meta current new
+    [ -n "$theme" ] && [ -n "$name" ] || return 1
+    meta="$(totsso_theme_dir)/$theme/meta.conf"
+    [ -f "$meta" ] || return 2
+
+    current="$(sed -n 's/^wallpapers=//p' "$meta" | head -n1)"
+    case ",$current," in
+        *",$name,"*) return 3 ;;
+    esac
+
+    if [ -n "$current" ]; then
+        new="$current,$name"
+    else
+        new="$name"
+    fi
+
+    if grep -q '^wallpapers=' "$meta"; then
+        sed -i "s|^wallpapers=.*|wallpapers=$new|" "$meta"
+    else
+        printf 'wallpapers=%s\n' "$new" >> "$meta"
+    fi
+    return 0
+}
+
+totsso_theme_remove_wallpaper() {
+    local theme="$1" name="$2" meta current new item
+    [ -n "$theme" ] && [ -n "$name" ] || return 1
+    meta="$(totsso_theme_dir)/$theme/meta.conf"
+    [ -f "$meta" ] || return 2
+
+    current="$(sed -n 's/^wallpapers=//p' "$meta" | head -n1)"
+    new=""
+    IFS=',' read -ra items <<< "$current"
+    for item in "${items[@]}"; do
+        item="${item// /}"
+        [ -n "$item" ] || continue
+        [ "$item" = "$name" ] && continue
+        [ -z "$new" ] && new="$item" || new="$new,$item"
+    done
+
+    if grep -q '^wallpapers=' "$meta"; then
+        sed -i "s|^wallpapers=.*|wallpapers=$new|" "$meta"
+    fi
+    return 0
+}
+
 totsso_compositor() {
     local cache value=""
 

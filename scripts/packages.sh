@@ -22,6 +22,10 @@ HYPRLAND_PACKAGES=(
     wlogout
 )
 
+WALLPAPER_PACKAGES=(
+    mpvpaper
+)
+
 audio_packages() {
     if [ "$INIT_SYSTEM" = "openrc" ]; then
         printf '%s\n' pipewire wireplumber pipewire-pulse-openrc pipewire-openrc wireplumber-openrc
@@ -54,6 +58,9 @@ compositor_package_set() {
     fi
     if [ "${#COMPOSITOR_EXTRA_PACKAGES[@]}" -gt 0 ]; then
         printf '%s\n' "${COMPOSITOR_EXTRA_PACKAGES[@]}"
+    fi
+    if [ "${#WALLPAPER_PACKAGES[@]}" -gt 0 ]; then
+        printf '%s\n' "${WALLPAPER_PACKAGES[@]}"
     fi
     return 0
 }

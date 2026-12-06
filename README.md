@@ -23,6 +23,7 @@ con una paleta propia por tema, su wallpaper a juego y tres estilos visuales: **
 - [Primer inicio](#primer-inicio)
 - [Sway o Hyprland](#sway-o-hyprland)
 - [Temas](#temas)
+- [Wallpapers y Fondos Animados](#wallpapers-y-fondos-animados)
 - [Atajos](#atajos)
 - [Apps opcionales](#apps-opcionales)
 - [Solución de problemas](#solución-de-problemas)
@@ -57,25 +58,16 @@ con una paleta propia por tema, su wallpaper a juego y tres estilos visuales: **
 ## Qué incluye
 
 - **Compositor:** Sway (ligero) o Hyprland (animaciones y desenfoque), a elegir al instalar.
-- **Barra (Waybar):** workspaces, Cava, MPRIS, reloj con calendario, CPU/RAM/temperatura,
-  volumen, red con SSID, batería (solo si el equipo tiene una), modo No Molestar y apagado.
-- **Lanzador (Rofi):** pestañas solo con iconos de Font Awesome (cohete para apps,
-  portapapeles y paleta de temas); `←` `→` cambia de pestaña.
+- **Barra (Waybar):** workspaces, Cava, MPRIS, reloj con calendario, CPU/RAM/temperatura, volumen, red con SSID, batería (solo si el equipo tiene una), modo No Molestar y apagado.
+- **Lanzador (Rofi):** pestañas con iconos (apps, portapapeles, temas y wallpapers); `←` `→` cambia de pestaña.
 - **Notificaciones (Mako)** con modo No Molestar desde la barra.
-- **Kitty** y **Fish** (prompt con directorio, rama de Git y colores del tema), **Nautilus**,
-  **nwg-look** y **fastfetch** (con tu propia configuración: los temas no la tocan).
-- **cliphist** para el historial del portapapeles, **grim/slurp** para capturas,
-  **hyprlock** para bloquear y **wlogout** (o un menú Rofi) para apagar.
-- **Portales** (`xdg-desktop-portal` + backend del compositor) y **polkit** configurados
-  por el instalador.
-- **Fuentes:** JetBrainsMono Nerd Font para texto, números e iconos de la barra, con
-  Font Awesome como apoyo; el instalador las añade siempre, en todos los temas.
-- **Colores y wallpapers:** cada tema trae su propia paleta y su fondo. Al aplicar un tema
-  se despliegan los colores de la barra, terminal, lanzador, notificaciones, wlogout, GTK
-  y se aplica su wallpaper. Sin extracción dinámica ni dependencias externas.
-- **Wallpapers incluidos:** se copian a `~/Pictures` y se aplica el del tema elegido.
-- **Extras opcionales:** soporte de impresoras (CUPS/Avahi), Flatpak con Flathub y GDM
-  como pantalla de inicio de sesión.
+- **Terminal (Kitty) y Shell (Fish):** prompt con directorio, rama de Git y colores del tema.
+- **Gestor de archivos (Nautilus)** y **nwg-look** para ajustes visuales.
+- **Utilidades del sistema:** **cliphist** (historial de portapapeles), **grim/slurp** (capturas), **hyprlock** (bloqueo) y **wlogout** (menú de apagado).
+- **Portales y polkit:** (`xdg-desktop-portal` + backend del compositor) configurados automáticamente.
+- **Fuentes:** JetBrainsMono Nerd Font (texto, números e iconos de la barra) y Font Awesome.
+- **Colores y wallpapers:** cada tema trae su paleta y sus fondos. Soporte nativo para fondos animados (`.mp4`, `.webm`, `.gif`) usando `mpvpaper`.
+- **Extras opcionales:** soporte de impresoras (CUPS/Avahi), Flatpak con Flathub y GDM como pantalla de inicio de sesión.
 
 ---
 
@@ -116,7 +108,7 @@ Ejemplo:
 Sin `--sway` ni `--hyprland`, el instalador pregunta y sugiere el compositor que encaja
 con el init detectado (OpenRC → Sway, systemd → Hyprland).
 
-Durante la instalación se actualiza el sistema, se instalan paquetes, PipeWire, fuentes,
+Durante la instalación se actualiza el sistema, se instalan paquetes (incluyendo `mpvpaper` para fondos animados), PipeWire, fuentes,
 el portal y el agente de polkit; después se despliegan las configuraciones, se copian los
 wallpapers y se aplica el tema elegido con su fondo y su paleta. Todo queda en `install.log`.
 
@@ -138,13 +130,6 @@ dbus-run-session Hyprland
 
 `dbus-run-session` importa: sin él no funcionan notificaciones, portales ni polkit.
 
-En el primer inicio ya tendrás:
-
-- El wallpaper del tema elegido (Kita.png en Modern) y su paleta ya aplicados.
-- El tema que hayas elegido (o **Modern** por defecto).
-- Los atajos y el layout de teclado **latam** (cámbialo en [Personalización](#personalización)).
-- La barra y el lanzador listos; desde el lanzador puedes cambiar de tema.
-
 ---
 
 ## Sway o Hyprland
@@ -155,7 +140,7 @@ Comparten toda la configuración visual; solo cambia el compositor que gestiona 
 | :--- | :--- | :--- |
 | Encaja mejor con | Artix / OpenRC | Arch / systemd |
 | Estilo | minimalista | animaciones y blur |
-| Fondos | `swaybg` | `hyprpaper` |
+| Fondos estáticos | `swaybg` | `hyprpaper` |
 | Configuración | `sway/config` | `hypr/hyprland.lua` |
 
 El instalador detecta el sistema y sugiere el que corresponde, pero puedes elegir el otro.
@@ -170,15 +155,9 @@ gestor de pantalla, arranca el que quieras a mano (o instala GDM).
 ## Temas
 
 Un tema cambia la forma de la barra, el lanzador, las notificaciones y las ventanas, y
-trae su propia paleta y su wallpaper. Cada paleta está extraída del fondo que acompaña al
+trae su propia paleta y sus wallpapers. Cada paleta está extraída del fondo que acompaña al
 tema: al aplicarlo se copian sus colores a `~/.config` y se pone el fondo declarado en
 `meta.conf` con `wallpaper=`.
-
-| Tema | Wallpaper | Estilo |
-| :--- | :--- | :--- |
-| **Modern** | `Kita.png` | Módulos tipo píldora, bordes suaves, Verde de bosque, crema y dorado. |
-| **Retrowave** | `retrowave.jpg` | Barra flotante de una pieza con línea neón, workspaces como celdas de CRT sin números, Magenta, lavanda y naranja. |
-| **Aurora** | `city.jpg` | Barra plana a todo lo ancho y tono sobre tono, Blanco cálido, piedra y luz de farola. |
 
 ### Usar un tema
 
@@ -207,6 +186,7 @@ name=Mi Tema
 description=Mi nuevo tema
 icon=󰏘
 wallpaper=rainy.png
+wallpapers=rainy.png,loop.mp4
 ```
 
 Después: `~/.config/totsso/scripts/themes.sh set mi-tema`. Aparece solo en el selector.
@@ -221,6 +201,36 @@ en `waybar/colors.css`, `rofi/colors.rasi`, `kitty/colors.conf`, `mako/colors.co
 
 ---
 
+## Wallpapers y Fondos Animados
+
+El sistema ahora soporta dos formas de elegir fondos. Cada tema declara su fondo por defecto y una lista de fondos compatibles en su archivo `meta.conf`.
+
+### El menú visual de Wallpapers
+Puedes abrir el lanzador (`SUPER + D`), moverte con las flechas hasta el apartado `󰸉` (Wallpapers) y verás una galería con miniaturas (thumbnails) de todos los fondos disponibles para ese tema. El que tienes activo aparece con un `✓`. Al seleccionar uno, el fondo cambia al instante.
+
+### Añadir nuevos fondos
+Para añadir un fondo nuevo a un tema, debes seguir estos pasos:
+
+1. Copia tu imagen (`.png`, `.jpg`) o vídeo (`.mp4`, `.webm`, `.gif`) a tu carpeta `~/Pictures`.
+2. Abre el archivo `~/.config/totsso/themes/<nombre-del-tema>/meta.conf`.
+3. Añade el nombre del archivo a la línea `wallpapers=`. Por ejemplo:
+   ```ini
+   wallpaper=Kita.png
+   wallpapers=Kita.png,aventure.mp4,city.jpg,car.mp4
+   ```
+4. Vuelve a abrir el menú de wallpapers en Rofi y aparecerá automáticamente.
+
+### Fondos animados
+Para los fondos animados, el sistema usa `mpvpaper`. En Arch Linux se instala directo desde los repositorios oficiales. En Artix Linux, el instalador lo detecta y lo compila automáticamente desde el AUR usando `trizen`. 
+
+### Cambiar el fondo por defecto de un tema
+Si quieres que un tema siempre arranque con un fondo en específico, edita la línea `wallpaper=` en su `meta.conf`. Por ejemplo, para que Modern siempre inicie con el vídeo:
+```ini
+wallpaper=aventure.mp4
+```
+
+---
+
 ## Atajos
 
 `SUPER` es la tecla Windows/⌘.
@@ -228,7 +238,7 @@ en `waybar/colors.css`, `rofi/colors.rasi`, `kitty/colors.conf`, `mako/colors.co
 | Atajo | Acción |
 | :--- | :--- |
 | `SUPER + Q` | Terminal |
-| `SUPER + D` | Lanzador (apps / portapapeles / temas; `←` `→` cambia de pestaña) |
+| `SUPER + D` | Lanzador (apps / portapapeles / temas / wallpapers; `←` `→` cambia de pestaña) |
 | `SUPER + C` | Cerrar ventana |
 | `SUPER + M` | Play / pausa |
 | `SUPER + L` | Bloquear pantalla |
@@ -242,6 +252,7 @@ Las teclas de volumen, brillo y reproducción del teclado también están asigna
 En Hyprland, además, `SUPER` + arrastrar mueve o redimensiona ventanas y la rueda cambia
 de workspace.
 
+---
 
 ## Apps opcionales
 
@@ -266,6 +277,7 @@ Con `-y` se instalan las opciones recomendadas.
 | :--- | :--- |
 | **Barra roja de sway con "errors in your config file"** | La sintaxis del compositor cambió entre versiones. Mira la línea que indica y valida con `sway --validate -c ~/.config/sway/config`. Si vienes de una versión vieja del repo, actualiza con `git pull && ./install.sh`. |
 | **El wallpaper se ve negro tras recargar sway** | Hay un `swaybg` de la config encima del de `wallpaper.sh`. Comprueba con `pgrep -a swaybg` y vuelve a aplicar el tema o ejecuta `~/.config/rofi/wallpaper.sh restore`. No configures `output ... bg` en `sway/config`. |
+| **El fondo animado no se mueve o se ve negro** | Asegúrate de tener `mpvpaper` instalado (`sudo pacman -S mpvpaper`). También comprueba que el archivo exista en `~/Pictures` y que sea un formato soportado. Ejecuta `~/.config/rofi/wallpaper.sh restore` para forzar la recarga. |
 | **No se ven iconos en la barra** | Faltan las fuentes: `ttf-jetbrains-mono-nerd` y `otf-font-awesome`. Reinstálalas o vuelve a ejecutar el instalador. |
 | **Al cambiar de tema no cambia el wallpaper** | El tema declara su fondo en `meta.conf` (`wallpaper=`). Comprueba que el archivo existe en `~/Pictures` y que el nombre coincide. |
 | **NVIDIA no arranca o va mal** | El instalador solo avisa, no instala el driver. Necesitas `nvidia-utils` y `nvidia_drm.modeset=1` en la línea de comandos del kernel. |
@@ -327,7 +339,7 @@ tu respaldo antes de borrar nada.
 - **Colores y wallpaper:** viven en cada tema, en `~/.config/totsso/themes/<tema>/`.
   Edita allí `waybar/colors.css`, `rofi/colors.rasi` o los colores
   del prompt en `fish/conf.d/totsso-theme.fish` (el prompt en sí está en
-  `fish/functions/fish_prompt.fish`), o cambia `wallpaper=` en `meta.conf`, y
+  `fish/functions/fish_prompt.fish`), o cambia `wallpaper=` y `wallpapers=` en `meta.conf`, y
   vuelve a aplicar el tema.
 - **Temas:** crea una carpeta en `~/.config/totsso/themes/` como se explica en [Temas](#temas).
 
@@ -368,7 +380,7 @@ Totsso-Dotfiles/
 │   ├── scripts/           # themes.sh, sesión, bloqueo, apagado
 │   └── themes/            # modern/, retrowave/ y aurora/
 ├── waybar/                # scripts de la barra (cava, red, temperatura, DND)
-├── rofi/                  # lanzador, portapapeles y wallpapers
+├── rofi/                  # lanzador, portapapeles y wallpapers (wallpapers.sh)
 ├── wlogout/               # menú de apagado
 ├── Screenshots/           # capturas para el README
 ├── wallpapers/            # 6 fondos incluidos
@@ -383,7 +395,7 @@ aplicar el tema. Las paletas y los wallpapers están versionados dentro de cada 
 ## Créditos y licencia
 
 Este proyecto es GPL-3.0 (ver [LICENSE](LICENSE)). Se apoya en software de otros:
-Sway, Hyprland, Waybar, Rofi, Mako, Kitty, Fish, wlogout, hyprlock, cliphist,
+Sway, Hyprland, Waybar, Rofi, Mako, Kitty, Fish, wlogout, hyprlock, cliphist, mpvpaper,
 Cava, Grim/Slurp, Nautilus, nwg-look, JetBrainsMono Nerd Font y Font Awesome.
 
 Desarrollado y probado principalmente en Arch Linux y Artix Linux con Hyprland o Sway. Hyprland
