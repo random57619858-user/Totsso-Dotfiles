@@ -1,24 +1,24 @@
 {
     "label" : "logout",
     "action" : "sh -c '~/.config/totsso/scripts/totsso-session-exit.sh'",
-    "text" : "Log out",
+    "text" : "Logout",
     "keybind" : "l"
 }
 {
     "label" : "suspend",
-    "action" : "loginctl suspend",
+    "action" : "systemctl suspend",
     "text" : "Suspend",
     "keybind" : "u"
 }
 {
     "label" : "reboot",
-    "action" : "loginctl reboot",
+    "action" : "systemctl reboot",
     "text" : "Reboot",
     "keybind" : "r"
 }
 {
     "label" : "shutdown",
-    "action" : "loginctl poweroff",
+    "action" : "systemctl poweroff",
     "text" : "Shutdown",
     "keybind" : "s"
 }
