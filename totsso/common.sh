@@ -169,7 +169,7 @@ totsso_notify() {
 totsso_session_exit() {
     case "$(totsso_compositor)" in
         sway) swaymsg exit ;;
-        hyprland) hyprctl dispatch exit ;;
+        hyprland) hyprctl dispatch 'hl.dsp.exit()' ;;
         niri) niri msg action quit ;;
         *) return 1 ;;
     esac
